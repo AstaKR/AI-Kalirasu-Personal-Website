@@ -111,7 +111,7 @@ body {
   .btn-md { min-height: 44px; padding-inline: 1.25rem; font-size: 0.9375rem; }
   .btn-lg { min-height: 52px; padding-inline: 1.5rem; font-size: 1rem; }
   .btn-primary {
-    background: linear-gradient(180deg, #2a78ff, #1565FF);
+    background: linear-gradient(180deg, #1565FF, #0F52D6);
     color: #F5F8FF;
     border: 1px solid rgba(120, 190, 255, 0.6);
     box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.25), 0 8px 30px -6px rgba(21, 101, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -181,5 +181,16 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scroll reveal: hidden only when motion is allowed; JS adds data-shown when in view. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }

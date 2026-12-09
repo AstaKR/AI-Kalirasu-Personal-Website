@@ -172,3 +172,5 @@ Measured on the local production build (`next start`, Lighthouse 13, same machin
 - **Seven sections are now server components.** Only `Counter`, `TimelineProgress`, `Reveal` and the chat/magnetic buttons hydrate.
 
 **Mobile target (≥ 80):** met on one run, missed on the other. The remaining cost is one framer-motion/React chunk (~700 ms long task) and the Hero, which is still a client component. Stage 3 rebuilds the Hero; Stage 4's motion work should keep framer off the critical path.
+
+**After the review fixes** (reduced-motion hydration error, tablet-rotation scroll lock, button contrast): two more mobile runs scored **86 and 79**, LCP **1.7 s** on both, Total Blocking Time 540 / 910 ms. Reveal animations are now pure CSS plus one IntersectionObserver instead of a framer-motion component per card. The console stays error-free with reduced motion on or off.

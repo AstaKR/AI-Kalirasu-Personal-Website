@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { HardDrive, Monitor, Network, SendHorizontal, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
@@ -129,14 +129,13 @@ function OpsView() {
 }
 
 export default function Panels() {
-  const reduce = useReducedMotion();
   return (
     <section aria-label="Expertise, AI assistant and operations" className="relative mx-auto mt-8 max-w-[1500px] px-5 pb-10 lg:px-6 xl:pl-24">
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr_1fr]">
         {[<CoreExpertise key="a" />, <AskPanel key="b" />, <OpsView key="c" />].map((panel, i) => (
           <motion.div
             key={i}
-            initial={reduce ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.8, delay: i * 0.12, ease }}

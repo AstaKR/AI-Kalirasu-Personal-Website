@@ -39,7 +39,7 @@ function HeroVisual() {
   return (
     <motion.div
       // Starts visible (no opacity fade) so the hero image counts as painted for LCP before JS runs.
-      initial={reduce ? false : { scale: 0.96, y: 24 }}
+      initial={{ scale: 0.96, y: 24 }}
       animate={{ scale: 1, y: 0 }}
       transition={{ duration: 1.3, ease }}
       className="relative [perspective:1400px]"
@@ -68,15 +68,13 @@ function HeroVisual() {
             className="pointer-events-none absolute top-0 h-full w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent mix-blend-overlay"
           />
           {/* one-time light sweep on load */}
-          {!reduce && (
             <motion.div
               aria-hidden="true"
               initial={{ x: "-120%" }}
               animate={{ x: "320%" }}
               transition={{ duration: 1.6, delay: 0.9, ease: "easeInOut" }}
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-cyan/25 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-18deg] motion-reduce:hidden bg-gradient-to-r from-transparent via-cyan/25 to-transparent"
             />
-          )}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent" />
         </div>
 
@@ -84,7 +82,7 @@ function HeroVisual() {
         {badges.map(({ icon: Ic, text, pos, z, delay }) => (
           <motion.div
             key={text}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay, ease }}
             style={{ z }}
@@ -102,9 +100,8 @@ function HeroVisual() {
 }
 
 export default function Hero() {
-  const reduce = useReducedMotion();
   const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 24 },
+    initial: { opacity: 0, y: 24 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.9, delay, ease },
   });

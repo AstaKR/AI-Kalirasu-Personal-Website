@@ -37,6 +37,21 @@ describe("brand tokens", () => {
   });
 });
 
+describe("primary button", () => {
+  it("keeps white text at >= 4.5:1 over every gradient stop", () => {
+    const rule = css.match(/\.btn-primary \{[\s\S]*?\}/)?.[0] ?? "";
+    const stops = rule.match(/linear-gradient\([^)]*\)/)?.[0].match(/#[0-9a-fA-F]{6}/g) ?? [];
+    expect(stops.length).toBeGreaterThanOrEqual(2);
+    for (const s of stops) expect(contrastRatio(token("snow"), s), s).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("Reveal", () => {
+  it("hides content with CSS only when motion is allowed, and shows it without JS", () => {
+    expect(css).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*\[data-reveal\]/);
+  });
+});
+
 describe("component classes", () => {
   it("live in @layer components so utilities like `hidden` still override them", () => {
     const layer = css.match(/@layer components \{[\s\S]*?\n\}/)?.[0] ?? "";

@@ -120,8 +120,13 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
       }
     };
     document.addEventListener("keydown", onKey);
+    // The sheet is hidden at lg and up; if the window widens (tablet rotation), close it so the page unlocks.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => desktop.matches && setOpen(false);
+    desktop.addEventListener("change", onWide);
     return () => {
       document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWide);
       document.body.style.overflow = prevOverflow;
     };
   }, [open, setOpen]);

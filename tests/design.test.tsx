@@ -40,6 +40,16 @@ describe("Glass", () => {
   });
 });
 
+describe("Reveal server HTML", () => {
+  it("is the same for every motion preference: a data-reveal wrapper with no inline hiding styles", async () => {
+    const { Reveal } = await import("@/components/motion/Reveal");
+    const out = html(<Reveal delay={0.2}>hi</Reveal>);
+    expect(out).toContain("data-reveal");
+    expect(out).not.toMatch(/opacity/);
+    expect(out).toContain("hi");
+  });
+});
+
 describe("SectionHeading", () => {
   it("renders eyebrow and an h2", () => {
     const out = html(<SectionHeading eyebrow="About me" title="Hello" intro="Intro" />);

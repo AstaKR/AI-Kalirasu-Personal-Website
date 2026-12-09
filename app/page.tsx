@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import SideRail from "@/components/SideRail";
 import SmoothScroll from "@/components/SmoothScroll";
 import { CursorLight, PageIntro } from "@/components/motion";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import ChatWidget from "@/components/chat/ChatWidget";
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
@@ -14,7 +15,7 @@ import { Contact, Hire } from "@/components/sections/Hire";
 
 export default function Home() {
   return (
-    <>
+    <MotionProvider>
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2">
         Skip to content
       </a>
@@ -35,6 +36,6 @@ export default function Home() {
       </main>
       <Contact />
       <ChatWidget />
-    </>
+    </MotionProvider>
   );
 }
