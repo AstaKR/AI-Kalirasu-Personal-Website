@@ -116,3 +116,39 @@ Other checks: HTTPS + HSTS preload ✓, `lang="en"` ✓, one `h1` ✓, no duplic
 
 ### Verification after Stage 0b
 Re-run Lighthouse under the same conditions (mobile + desktop) and compare against §2. Targets: mobile Performance ≥ 85, TBT < 600 ms (lab), Accessibility 100, Agentic Browsing ≥ 90. Field INP/LCP will need 28 days of real traffic in Search Console / CrUX.
+
+---
+
+## 6. Stage 0b results (live, Lighthouse 13, same conditions as §2)
+
+Shipped in commit `af6737b`.
+
+| Metric | Mobile before | Mobile after | Desktop before | Desktop after |
+|---|---|---|---|---|
+| Performance | 64 | **68** | 67 | **69** |
+| Accessibility | 93 | **100** | 93 | **100** |
+| Agentic Browsing | 50 | **100** | 50 | **100** |
+| Best Practices / SEO | 100 / 100 | 100 / 100 | 100 / 100 | 100 / 100 |
+| LCP | 2.6 s | **1.7 s** | 0.4 s | 0.4 s |
+| Total Blocking Time | 5,360 ms | **3,450 ms** | 1,550 ms | **1,070 ms** |
+| JavaScript execution | 10.2 s | **2.1 s** | 3.1 s | 2.7 s |
+| Page weight | 607 KB | **358 KB** | 612 KB | 614 KB |
+
+**What changed:**
+- three.js no longer loads on phones; the robot is an SVG there.
+- On desktop, 3D waits until page load and pauses off-screen.
+- The starfield is GPU-composited.
+- The hero image is visible immediately.
+- The accessibility fixes are in.
+- Person JSON-LD and a canonical URL were added.
+
+**Target not yet met (mobile Performance ≥ 85).** The remaining mobile cost:
+1. **About 2.5 s of browser rendering work, not JavaScript.** Lighthouse labels it "Unattributable" or "Other". It most likely comes from painting the glassmorphism (`backdrop-filter` on the `.holo`/`.glass` panels) and the large glow blurs (`blur-[70px]`, `blur-3xl`) on a 4× throttled CPU.
+2. **About 1.6 s of React hydration.** Every section is a client component, so React hydrates the whole page at once.
+
+Both are architecture-level and belong to **Stage 2**:
+- Make static sections server components (only interactive islands are client).
+- Use cheaper glass on mobile: no `backdrop-filter`, and pre-blurred gradient images instead of live blur filters.
+- Set a "rendering budget" per section.
+
+The new desktop number also includes three.js loading after page load, which Lighthouse still observes; real visitors see content at 0.4 s.
