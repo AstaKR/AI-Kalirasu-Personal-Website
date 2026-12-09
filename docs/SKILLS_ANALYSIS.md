@@ -152,3 +152,23 @@ Both are architecture-level and belong to **Stage 2**:
 - Set a "rendering budget" per section.
 
 The new desktop number also includes three.js loading after page load, which Lighthouse still observes; real visitors see content at 0.4 s.
+
+---
+
+## 7. Stage 2 results (design system, branch `redesign/digital-identity-3`)
+
+Measured on the local production build (`next start`, Lighthouse 13, same machine and flags). Stage 0b's local build scored within 2 points of live, so this compares fairly with §6. The Vercel branch preview is login-protected, so it was not measured.
+
+| Metric | Stage 0b (local) | Stage 2 mobile (2 runs) | Stage 0b desktop (local) | Stage 2 desktop |
+|---|---|---|---|---|
+| Performance | 66 | **75 / 84** | ~64 | **83** |
+| Accessibility / BP / SEO / Agentic | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| LCP | 2.8 s | 2.6 s / **1.7 s** | 0.4 s | 0.5 s |
+| Total Blocking Time | 2,710 ms | **940 / 640 ms** | ~1,950 ms | **380 ms** |
+| "Unattributable" render work | ~2.5 s | **62 ms** | | |
+
+**What did it:**
+- **Phones get no `backdrop-filter`.** Glass on phones is a gradient plus border; real blur is desktop + mouse only. Big glows are radial gradients instead of CSS `blur()`. This removed almost all of the paint cost.
+- **Seven sections are now server components.** Only `Counter`, `TimelineProgress`, `Reveal` and the chat/magnetic buttons hydrate.
+
+**Mobile target (≥ 80):** met on one run, missed on the other. The remaining cost is one framer-motion/React chunk (~700 ms long task) and the Hero, which is still a client component. Stage 3 rebuilds the Hero; Stage 4's motion work should keep framer off the critical path.
