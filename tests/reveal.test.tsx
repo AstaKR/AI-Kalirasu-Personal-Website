@@ -58,3 +58,10 @@ describe("motion index", () => {
     expect(idx).not.toContain("RevealText");
   });
 });
+
+describe("SectionHeading with a fragment of plain text", () => {
+  it("still uses word reveals, since the real section titles are written as <>text</>", () => {
+    expect(html(<SectionHeading eyebrow="E" title={<>From 100 lab PCs to 14 hospitals</>} />)).toContain("data-reveal-words");
+    expect(html(<SectionHeading eyebrow="E" title={<>I don&apos;t just run software</>} />)).toContain("data-reveal-words");
+  });
+});

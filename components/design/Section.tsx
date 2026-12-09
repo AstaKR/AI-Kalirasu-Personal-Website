@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, isValidElement, type ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealWords } from "@/components/motion/RevealWords";
 
@@ -18,6 +18,17 @@ export function Section({ id, className = "", children }: { id: string; classNam
   );
 }
 
+/** The title as plain text if it is only text (a string, or a fragment of strings); otherwise null. */
+function plainText(node: ReactNode): string | null {
+  if (typeof node === "string") return node;
+  if (Array.isArray(node)) {
+    const parts = node.map(plainText);
+    return parts.every((p) => p !== null) ? parts.join("") : null;
+  }
+  if (isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment) return plainText(node.props.children);
+  return null;
+}
+
 /** Eyebrow, then H2, then intro: the one heading pattern used by every section. */
 export function SectionHeading({
   eyebrow,
@@ -31,11 +42,12 @@ export function SectionHeading({
   align?: "center" | "left";
 }) {
   const center = align === "center";
+  const text = plainText(title);
   return (
     <div className={`mb-12 max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-      {typeof title === "string" ? (
-        <RevealWords as="h2" text={title} className="text-h2 text-snow" />
+      {text !== null ? (
+        <RevealWords as="h2" text={text} className="text-h2 text-snow" />
       ) : (
         <Reveal>
           <h2 className="text-h2 text-snow">{title}</h2>
