@@ -32,7 +32,7 @@ export default function About() {
           </div>
         </div>
         <Reveal delay={0.2}>
-          <dl className="holo divide-y divide-cyan/10 rounded-3xl">
+          <div className="holo divide-y divide-cyan/10 rounded-3xl">
             <div className="flex items-center gap-4 p-5">
               <Image
                 src={profile.photo}
@@ -42,20 +42,23 @@ export default function About() {
                 className="h-16 w-16 rounded-full border-2 border-cyan/60 object-cover shadow-[0_0_20px_-4px_#22e1ff]"
               />
               <div>
-                <dt className="font-display text-lg font-semibold text-ice">{profile.name}</dt>
-                <dd className="text-sm text-cyan">{profile.role}, {profile.location.split(",")[0]}</dd>
+                <p className="font-display text-lg font-semibold text-ice">{profile.name}</p>
+                <p className="text-sm text-cyan">{profile.role}, {profile.location.split(",")[0]}</p>
               </div>
             </div>
-            {facts.map(({ icon: Ic, label, value }) => (
-              <div key={label} className="flex items-start gap-4 p-5">
-                <Ic className="mt-0.5 h-6 w-6 shrink-0 text-cyan" strokeWidth={1.6} aria-hidden="true" />
-                <div>
-                  <dt className="text-sm text-mist">{label}</dt>
+            {/* Each row holds only a dt/dd pair (valid <dl> markup); the icon lives inside the dt. */}
+            <dl className="divide-y divide-cyan/10">
+              {facts.map(({ icon: Ic, label, value }) => (
+                <div key={label} className="relative p-5 pl-15">
+                  <dt className="text-sm text-mist">
+                    <Ic className="absolute left-5 top-5.5 h-6 w-6 text-cyan" strokeWidth={1.6} aria-hidden="true" />
+                    {label}
+                  </dt>
                   <dd className="mt-0.5 font-semibold text-ice">{value}</dd>
                 </div>
-              </div>
-            ))}
-          </dl>
+              ))}
+            </dl>
+          </div>
         </Reveal>
       </div>
     </section>

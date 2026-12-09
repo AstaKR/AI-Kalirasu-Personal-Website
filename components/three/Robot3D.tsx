@@ -77,9 +77,15 @@ function Robot() {
   );
 }
 
-export default function Robot3D() {
+/** `active` false pauses rendering (e.g. while the panel is off-screen). */
+export default function Robot3D({ active = true }: { active?: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 0.2, 4.6], fov: 40 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
+    <Canvas
+      camera={{ position: [0, 0.2, 4.6], fov: 40 }}
+      dpr={[1, 2]}
+      frameloop={active ? "always" : "never"}
+      gl={{ alpha: true, antialias: true }}
+    >
       <ambientLight intensity={0.55} />
       <directionalLight position={[2, 3, 4]} intensity={1.6} />
       <pointLight position={[-2, 1, 2]} intensity={14} color="#22e1ff" />

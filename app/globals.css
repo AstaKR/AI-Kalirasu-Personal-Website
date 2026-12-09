@@ -80,7 +80,14 @@ body {
 
 .text-glow { text-shadow: 0 0 24px rgba(34, 225, 255, 0.55); }
 
-.starfield {
+/* Stars live on an oversized ::before layer that moves with transform (GPU-composited),
+   instead of animating background-position, which repaints the whole hero every frame. */
+.starfield { overflow: hidden; }
+.starfield::before {
+  content: "";
+  position: absolute;
+  inset: -600px 0 0 -600px;
+  will-change: transform;
   background-image:
     radial-gradient(1.5px 1.5px at 12% 22%, rgba(140, 220, 255, 0.9), transparent),
     radial-gradient(1px 1px at 32% 68%, rgba(140, 220, 255, 0.7), transparent),
@@ -90,9 +97,10 @@ body {
     radial-gradient(1px 1px at 46% 88%, rgba(140, 220, 255, 0.6), transparent),
     radial-gradient(1.5px 1.5px at 6% 80%, rgba(34, 225, 255, 0.8), transparent);
   background-size: 600px 600px;
-  animation: drift 60s linear infinite;
+  animation: drift 90s linear infinite;
 }
-@keyframes drift { to { background-position: 600px 300px; } }
+/* Moving exactly one tile (600px) on each axis makes the loop seamless. */
+@keyframes drift { to { transform: translate3d(600px, 600px, 0); } }
 
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }

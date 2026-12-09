@@ -93,7 +93,8 @@ export default function ChatWidget() {
   return (
     <>
       <motion.button
-        aria-label={open ? "Close AI chat" : "Open AI chat"}
+        // Starts with the visible text ("Ask AI" / "Close") so voice-control users can say it (WCAG 2.5.3).
+        aria-label={open ? "Close AI chat" : "Ask AI Kalirasu"}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         initial={{ scale: 0 }}

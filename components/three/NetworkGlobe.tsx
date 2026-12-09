@@ -125,12 +125,14 @@ function Network({ nodeCount }: { nodeCount: number }) {
   );
 }
 
-export default function NetworkGlobe() {
+/** `active` false pauses rendering (e.g. while the panel is off-screen). */
+export default function NetworkGlobe({ active = true }: { active?: boolean }) {
   const small = typeof window !== "undefined" && window.innerWidth < 768;
   return (
     <Canvas
       camera={{ position: [0, 0, 5.4], fov: 45 }}
       dpr={[1, small ? 1.5 : 2]}
+      frameloop={active ? "always" : "never"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
       <Network nodeCount={small ? 110 : 160} />

@@ -36,8 +36,9 @@ function HeroVisual() {
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, scale: 0.94, y: 30 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      // Starts visible (no opacity fade) so the hero image counts as painted for LCP before JS runs.
+      initial={reduce ? false : { scale: 0.96, y: 24 }}
+      animate={{ scale: 1, y: 0 }}
       transition={{ duration: 1.3, ease }}
       className="relative [perspective:1400px]"
       onPointerMove={onMove}
@@ -53,7 +54,8 @@ function HeroVisual() {
             alt={`${profile.name}, IT Manager, with servers, cloud, security and network systems`}
             width={1672}
             height={941}
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width:1024px) 58vw, 100vw"
             className="block h-auto w-full"
           />

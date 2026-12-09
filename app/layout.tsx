@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
+import { personJsonLd, toJsonLdScript } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "HMS implementation",
     "Freelance IT consultant Chennai",
   ],
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Kalirasu K | IT Manager",
     description: "Healthcare & multi-site IT: 14 hospital branches, 85+ stores. Hire me or start a project.",
@@ -33,7 +35,13 @@ export const viewport: Viewport = { themeColor: "#030a1a" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${body.variable} ${head.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toJsonLdScript(personJsonLd(siteUrl)) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

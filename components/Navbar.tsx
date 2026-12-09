@@ -31,11 +31,13 @@ export default function Navbar() {
       <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-cyan via-signal to-cyan" />
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1500px] items-center gap-4 px-4 lg:px-6">
         {/* Logo block with angled glowing edge */}
-        <a href="#top" className="relative shrink-0 py-2 pr-10" aria-label="Kalirasu K, home">
+        {/* No aria-label: the accessible name must contain the visible text (WCAG 2.5.3). */}
+        <a href="#top" className="relative shrink-0 py-2 pr-10">
           <span className="block font-display text-2xl font-bold leading-none text-ice">
             Kalirasu <span className="text-cyan text-glow">K</span>
           </span>
           <span className="mt-1 block text-xs text-mist">IT Manager | Healthcare IT</span>
+          <span className="sr-only">, back to top</span>
           <svg aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-0 hidden sm:block h-6 w-[calc(100%+40px)]" viewBox="0 0 300 24" preserveAspectRatio="none">
             <path d="M0 22 H250 L298 1" fill="none" stroke="#22e1ff" strokeWidth="1.5" opacity="0.8" />
           </svg>

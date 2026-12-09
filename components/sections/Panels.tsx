@@ -52,16 +52,7 @@ function AskPanel() {
     <div className="relative flex h-full flex-col items-center rounded-3xl px-4 pt-2 pb-5 text-center">
       <div aria-hidden="true" className="absolute left-1/2 top-[38%] h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/30 blur-3xl" />
       <div className="relative h-[230px] w-full max-w-[320px]" aria-hidden="true">
-        <Scene
-          kind="robot"
-          fallback={
-            <div className="flex h-full items-center justify-center">
-              <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-ice to-signal/60 shadow-[0_0_60px_#22e1ff]">
-                <Sparkles className="h-12 w-12 text-panel" />
-              </div>
-            </div>
-          }
-        />
+        <Scene kind="robot" />
       </div>
       <h2 className="relative font-display text-2xl font-bold text-ice text-glow sm:text-3xl">Ask AI Kalirasu</h2>
       <p className="relative mt-2 max-w-sm text-sm text-ice/80">
@@ -90,7 +81,7 @@ function AskPanel() {
       </form>
       <div className="relative mt-3 flex flex-wrap justify-center gap-2">
         {chips.map((c) => (
-          <button key={c} onClick={() => openChat(c)} className="min-h-9 cursor-pointer rounded-full border border-cyan/25 px-3 text-xs text-ice/85 hover:border-cyan/60 hover:text-cyan">
+          <button key={c} onClick={() => openChat(c)} className="min-h-11 cursor-pointer rounded-full border border-cyan/25 px-4 text-xs text-ice/85 hover:border-cyan/60 hover:text-cyan">
             {c}
           </button>
         ))}
@@ -119,7 +110,7 @@ function OpsView() {
         Operations view
       </PanelTitle>
       <div className="relative h-[190px] overflow-hidden rounded-2xl border border-cyan/10 bg-ink/50" aria-hidden="true">
-        <Scene kind="globe" fallback={<div className="h-full bg-[radial-gradient(circle,rgba(34,225,255,0.25),transparent_65%)]" />} />
+        <Scene kind="globe" />
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         {status.map(({ icon: Ic, label, value, note }) => (
