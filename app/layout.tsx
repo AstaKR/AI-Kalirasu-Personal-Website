@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
 const head = Sora({ variable: "--font-head", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
