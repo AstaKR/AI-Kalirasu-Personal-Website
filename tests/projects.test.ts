@@ -5,7 +5,8 @@ import About from "@/components/sections/About";
 import { profile } from "@/lib/profile";
 import { projects, PUBLISHED_OUTCOMES, workHeading } from "@/lib/projects";
 
-const norm = (s: string) => s.replace(/\s+/g, " ").toLowerCase();
+// Tags become spaces, which leaves "system ," where bold text meets a comma; close those gaps.
+const norm = (s: string) => s.replace(/\s+/g, " ").replace(/ ([,.;:)])/g, "$1").toLowerCase();
 const resume = norm(
   readFileSync("../resume/Kalirasu_K_IT_Manager_Resume_2026.html", "utf8")
     .replace(/<style[\s\S]*?<\/style>/g, "")
