@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import SideRail from "@/components/SideRail";
 import SmoothScroll from "@/components/motion/engine/SmoothScroll";
 import { CursorLight } from "@/components/motion";
+import HoverGlow from "@/components/motion/HoverGlow";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import ChatWidget from "@/components/chat/ChatWidget";
 import Hero from "@/components/sections/Hero";
@@ -20,6 +21,7 @@ export default function Home() {
         Skip to content
       </a>
       <CursorLight />
+      <HoverGlow />
       <SmoothScroll />
       <Navbar />
       <SideRail />

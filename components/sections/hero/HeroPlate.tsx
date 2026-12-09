@@ -89,9 +89,9 @@ export default function HeroPlate() {
           <div data-hero-glare="" aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-1/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 mix-blend-overlay" />
         </div>
 
-        {badges.map(({ icon: Ic, text, pos }) => (
+        {badges.map(({ icon: Ic, text, pos }, i) => (
           <div key={text} data-hero-step="copy" className={`absolute hidden sm:block ${pos}`}>
-            <div className="glass floaty flex items-center gap-2.5 rounded-2xl !bg-[#0A142E]/85 px-4 py-2.5">
+            <div className="glass float-soft flex items-center gap-2.5 rounded-2xl !bg-[#0A142E]/85 px-4 py-2.5" style={{ animationDelay: `${i * 1.3}s` }}>
               <Ic className="h-5 w-5 text-cyan" strokeWidth={1.7} aria-hidden="true" />
               <span className="whitespace-nowrap text-sm font-semibold text-snow">{text}</span>
             </div>

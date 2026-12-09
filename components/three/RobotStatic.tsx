@@ -28,7 +28,7 @@ export default function RobotStatic() {
       </svg>
 
       {/* head (floats) */}
-      <div className="floaty absolute inset-0 will-change-transform">
+      <div className="float-soft absolute inset-0">
         <svg viewBox="0 0 320 230" className="h-full w-full">
           <defs>
             <radialGradient id="rs-shell" cx="38%" cy="30%" r="75%">

@@ -88,10 +88,12 @@ body {
   .glass-tile {
     transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
   }
-  .glass-tile:hover {
-    border-color: rgba(25, 182, 255, 0.55);
-    box-shadow: 0 0 32px -10px rgba(25, 182, 255, 0.6);
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .glass-tile:hover {
+      border-color: rgba(25, 182, 255, 0.55);
+      box-shadow: 0 0 32px -10px rgba(25, 182, 255, 0.6);
+      transform: translateY(-2px);
+    }
   }
 
   /* ---------- Buttons ---------- */
@@ -116,19 +118,19 @@ body {
     border: 1px solid rgba(120, 190, 255, 0.6);
     box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.25), 0 8px 30px -6px rgba(21, 101, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
-  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.5), 0 10px 40px -4px rgba(25, 182, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+  @media (hover: hover) { .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.5), 0 10px 40px -4px rgba(25, 182, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28); } }
   .btn-secondary {
     background: rgba(5, 11, 24, 0.6);
     color: #F5F8FF;
     border: 1px solid rgba(245, 248, 255, 0.5);
   }
-  .btn-secondary:hover { border-color: #19B6FF; color: #19B6FF; box-shadow: 0 0 24px -8px rgba(25, 182, 255, 0.8); }
+  @media (hover: hover) { .btn-secondary:hover { border-color: #19B6FF; color: #19B6FF; box-shadow: 0 0 24px -8px rgba(25, 182, 255, 0.8); } }
   .btn-ghost {
     background: transparent;
     color: #19B6FF;
     border: 1px solid transparent;
   }
-  .btn-ghost:hover { color: #F5F8FF; background: rgba(25, 182, 255, 0.08); }
+  @media (hover: hover) { .btn-ghost:hover { color: #F5F8FF; background: rgba(25, 182, 255, 0.08); } }
 }
 
 /* ---------- Desktop-only effects (wide screen + mouse) ---------- */
@@ -165,8 +167,22 @@ body {
 /* Moving exactly one tile (600px) on each axis makes the loop seamless. */
 @keyframes drift { to { transform: translate3d(600px, 600px, 0); } }
 
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.floaty { animation: floaty 6s ease-in-out infinite; }
+/* Floating glass panels: desktop with a mouse, motion on. Slow and small on purpose. */
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .float-soft { animation: float-soft 7s ease-in-out infinite; will-change: transform; }
+}
+
+/* Pointer hover glow: HoverGlow sets --mx/--my and data-glow-on on the hovered tile. */
+@layer components { .glass-tile, [data-glow] { position: relative; } }
+@media (hover: hover) {
+  .glass-tile::after, [data-glow]::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(25, 182, 255, 0.18), transparent 70%);
+    opacity: 0; transition: opacity 250ms ease;
+  }
+  [data-glow-on]::after { opacity: 1; }
+}
 
 @keyframes dash { to { stroke-dashoffset: -200; } }
 .flow-line { stroke-dasharray: 6 10; animation: dash 6s linear infinite; }

@@ -1,14 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { HardDrive, Monitor, Network, SendHorizontal, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { Reveal } from "@/components/motion/Reveal";
 import { openChat } from "@/components/nav";
 import { Scene } from "@/components/three/Lazy3D";
 import { profile } from "@/lib/profile";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 function PanelTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
@@ -133,16 +131,11 @@ export default function Panels() {
     <section aria-label="Expertise, AI assistant and operations" className="relative mx-auto mt-8 max-w-[1500px] px-5 pb-10 lg:px-6 xl:pl-24">
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr_1fr]">
         {[<CoreExpertise key="a" />, <AskPanel key="b" />, <OpsView key="c" />].map((panel, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: i * 0.12, ease }}
-            className={i === 1 ? "order-first lg:order-none" : ""}
-          >
-            {panel}
-          </motion.div>
+          <Reveal key={i} delay={i * 0.12} className={i === 1 ? "order-first lg:order-none" : ""}>
+            <div className="float-soft h-full" style={{ animationDelay: `${i * 1.2}s` }}>
+              {panel}
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>
