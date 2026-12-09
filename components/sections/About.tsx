@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import { Clock, GraduationCap, Languages, MapPin } from "lucide-react";
-import { Reveal } from "@/components/ui";
+import { Reveal } from "@/components/motion/Reveal";
 import { profile } from "@/lib/profile";
 
 const facts = [
@@ -14,12 +12,12 @@ const facts = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24">
-      <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 xl:pl-24 lg:grid-cols-[1.2fr_0.8fr]">
+    <section id="about" className="section-y relative">
+      <div className="container-x grid items-start gap-12 lg:grid-cols-[1.2fr_0.8fr]">
         <div>
           <Reveal>
-            <p className="mb-3 text-sm font-semibold text-cyan">About me</p>
-            <h2 className="font-display text-3xl font-bold leading-tight text-snow sm:text-5xl">
+            <p className="eyebrow mb-4">About me</p>
+            <h2 className="text-h2 text-snow">
               I keep every branch online, so the people inside can focus on patients and customers.
             </h2>
           </Reveal>

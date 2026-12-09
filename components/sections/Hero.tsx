@@ -4,6 +4,8 @@ import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { Activity, ArrowRight, HardDrive, Hospital, MessageCircle, Rocket, ShieldCheck } from "lucide-react";
 import type { PointerEvent } from "react";
+import { Button } from "@/components/design";
+import { MagneticButton } from "@/components/design/MagneticButton";
 import { openChat } from "@/components/nav";
 import { profile } from "@/lib/profile";
 
@@ -45,7 +47,7 @@ function HeroVisual() {
       onPointerLeave={reset}
     >
       {/* glow behind the frame */}
-      <div aria-hidden="true" className="absolute inset-[6%] rounded-[40px] bg-blue/40 blur-[70px]" />
+      <div aria-hidden="true" className="absolute -inset-[8%] bg-[radial-gradient(closest-side,rgba(21,101,255,0.45),transparent)]" />
 
       <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }} className="relative">
         <div className="relative overflow-hidden rounded-[28px] border border-cyan/40 shadow-[0_0_0_1px_rgba(25,182,255,0.15),0_30px_80px_-20px_rgba(21,101,255,0.8)]">
@@ -128,15 +130,17 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...rise(0.6)} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a href="#experience" className="btn btn-primary inline-flex min-h-12 items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
-              <Rocket className="h-5 w-5" aria-hidden="true" />
+            <MagneticButton
+              href="#experience"
+              size="lg"
+              icon={<Rocket className="h-5 w-5" aria-hidden="true" />}
+              iconRight={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+            >
               Explore experience
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <button onClick={() => openChat()} className="btn btn-secondary inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            </MagneticButton>
+            <Button variant="secondary" size="lg" onClick={() => openChat()} icon={<MessageCircle className="h-5 w-5" aria-hidden="true" />}>
               Ask AI Kalirasu
-            </button>
+            </Button>
           </motion.div>
 
           <motion.p {...rise(0.75)} className="mt-6 inline-flex items-center gap-2 text-sm text-mist">
