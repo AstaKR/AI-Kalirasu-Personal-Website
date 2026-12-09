@@ -3,12 +3,7 @@ import { Clock, GraduationCap, Languages, MapPin } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { profile } from "@/lib/profile";
 
-const facts = [
-  { icon: MapPin, label: "Based in", value: "Chennai, Tamil Nadu" },
-  { icon: Languages, label: "Languages", value: "Tamil and English" },
-  { icon: GraduationCap, label: "Education", value: "Diploma in Computer Engg.; B.Sc. CS (pursuing)" },
-  { icon: Clock, label: "Availability", value: "Full-time, part-time or freelance" },
-];
+const factIcons = { pin: MapPin, languages: Languages, education: GraduationCap, clock: Clock } as const;
 
 export default function About() {
   return (
@@ -17,9 +12,7 @@ export default function About() {
         <div>
           <Reveal>
             <p className="eyebrow mb-4">About me</p>
-            <h2 className="text-h2 text-snow">
-              I keep every branch online, so the people inside can focus on patients and customers.
-            </h2>
+            <h2 className="text-h2 text-snow">{profile.aboutHeading}</h2>
           </Reveal>
           <div className="mt-6 max-w-[62ch] space-y-4 text-base leading-relaxed text-snow/80 sm:text-lg">
             {profile.about.map((para, i) => (
@@ -46,7 +39,9 @@ export default function About() {
             </div>
             {/* Each row holds only a dt/dd pair (valid <dl> markup); the icon lives inside the dt. */}
             <dl className="divide-y divide-cyan/10">
-              {facts.map(({ icon: Ic, label, value }) => (
+              {profile.aboutFacts.map(({ icon, label, value }) => {
+                const Ic = factIcons[icon];
+                return (
                 <div key={label} className="relative p-5 pl-15">
                   <dt className="text-sm text-mist">
                     <Ic className="absolute left-5 top-5.5 h-6 w-6 text-cyan" strokeWidth={1.6} aria-hidden="true" />
@@ -54,7 +49,8 @@ export default function About() {
                   </dt>
                   <dd className="mt-0.5 font-semibold text-snow">{value}</dd>
                 </div>
-              ))}
+                );
+              })}
             </dl>
           </div>
         </Reveal>
