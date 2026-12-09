@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
+import { introBootScript } from "@/lib/heroIntro";
 import { personJsonLd, toJsonLdScript } from "@/lib/jsonld";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -34,7 +35,11 @@ export const viewport: Viewport = { themeColor: "#050B18" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${head.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${head.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Marks <html data-intro="pending"> before first paint when the hero intro should play. */}
+        <script dangerouslySetInnerHTML={{ __html: introBootScript() }} />
+      </head>
       <body className="min-h-screen">
         <script
           type="application/ld+json"

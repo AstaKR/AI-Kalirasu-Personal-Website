@@ -194,3 +194,25 @@ body {
     transform: translateY(24px);
   }
 }
+
+/* ---------- Hero ---------- */
+.hero-veil { opacity: 0; }
+.hero-ring-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hero-ring-ripple.ripple { animation: hero-ripple 900ms ease-out; }
+@keyframes hero-ripple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ring-pulse { transform-box: fill-box; transform-origin: center; animation: hero-pulse 3.6s ease-in-out infinite; }
+  .hero-orbit-spin { animation: hero-orbit 18s linear infinite; }
+}
+@keyframes hero-pulse { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.03); } }
+@keyframes hero-orbit { to { transform: rotate(360deg); } }
+
+/* Intro starting state: only while <html data-intro="pending"> (set by the inline head script).
+   The failsafe reveals everything at 4 s even if JavaScript never finishes. */
+html[data-intro="pending"] .hero-veil { opacity: 0.85; animation: hero-failsafe-out 0.01s 4s forwards; }
+html[data-intro="pending"] [data-hero-step]:not([data-hero-step="portrait"]):not([data-hero-step="veil"]) {
+  opacity: 0;
+  animation: hero-failsafe 0.01s 4s forwards;
+}
+@keyframes hero-failsafe { to { opacity: 1; } }
+@keyframes hero-failsafe-out { to { opacity: 0; } }
