@@ -11,10 +11,10 @@ import HeroPlate from "./hero/HeroPlate";
 const INTRO_LINE =
   "Leading IT operations, infrastructure, security and digital systems across multi-location healthcare and retail environments.";
 
-/** Splits a word into letter spans for the staggered reveal; screen readers get the word once. */
+/** Splits a word into letter spans for the staggered reveal (the h1 carries the full name as its label). */
 function Letters({ text, className }: { text: string; className?: string }) {
   return (
-    <span aria-hidden="true" className={className}>
+    <span className={className}>
       {Array.from(text).map((ch, i) => (
         <span key={i} className="hero-letter inline-block">
           {ch}
@@ -46,8 +46,7 @@ export default function Hero() {
         <HeroPlate />
 
         <div className="text-center lg:text-left">
-          <h1 data-hero-step="name" className="font-display text-[clamp(2.75rem,3.6vw+1rem,4.75rem)] font-extrabold leading-none tracking-tight text-snow">
-            <span className="sr-only">{profile.name}</span>
+          <h1 data-hero-step="name" aria-label={profile.name} className="font-display text-[clamp(2.75rem,3.6vw+1rem,4.75rem)] font-extrabold leading-none tracking-tight text-snow">
             <Letters text="Kalirasu" />{" "}
             <Letters text="K" className="text-cyan text-glow" />
           </h1>

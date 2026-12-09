@@ -46,3 +46,18 @@ describe("Hero intro CSS", () => {
     expect(Number(delay![1])).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe("hero name text", () => {
+  it("reads 'Kalirasu K' once for crawlers and copy-paste", () => {
+    const h1 = out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, "");
+    expect(h1.replace(/\s+/g, " ").trim()).toBe("Kalirasu K");
+  });
+});
+
+describe("failsafe coverage", () => {
+  it("also reveals the letters and the buttons GSAP hides individually", () => {
+    const block = css.slice(css.indexOf('html[data-intro="pending"] [data-hero-step]'));
+    expect(block).toMatch(/\.hero-letter/);
+    expect(block).toMatch(/\[data-hero-step="ctas"\] \.btn/);
+  });
+});

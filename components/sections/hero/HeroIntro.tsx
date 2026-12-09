@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { HERO_STEPS, INTRO_KEY, type HeroStepId } from "@/lib/heroIntro";
+import { FAILSAFE_MS, HERO_STEPS, INTRO_KEY, introAction, type HeroStepId } from "@/lib/heroIntro";
 
 gsap.registerPlugin(useGSAP);
 
@@ -21,7 +21,7 @@ export default function HeroIntro() {
     if (html.dataset.intro !== "pending" || !root) return;
 
     const step = (id: HeroStepId) => root.querySelectorAll<HTMLElement | SVGElement>(`[data-hero-step="${id}"]`);
-    const touched = root.querySelectorAll("[data-hero-step], .hero-letter, .hero-ring-draw");
+    const touched = root.querySelectorAll('[data-hero-step], .hero-letter, .hero-ring-draw, [data-hero-step="ctas"] .btn');
     const ease = "power3.out";
 
     const finish = () => {
@@ -33,6 +33,12 @@ export default function HeroIntro() {
       }
       gsap.set(touched, { clearProps: "opacity,transform,strokeDasharray,strokeDashoffset" });
     };
+
+    // Too late to play before the CSS failsafe reveals the hero: show it at rest instead.
+    if (introAction(performance.now()) === "finish") {
+      finish();
+      return;
+    }
 
     const tl = gsap.timeline({ defaults: { ease }, onComplete: finish });
 
@@ -55,13 +61,19 @@ export default function HeroIntro() {
     tl.fromTo(step("copy"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09 }, at.copy);
     // 8. buttons
     tl.set(step("ctas"), { opacity: 1 }, at.ctas);
-    tl.fromTo(step("ctas")[0]?.children ?? [], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, at.ctas);
+    tl.fromTo(step("ctas")[0]?.querySelectorAll(".btn") ?? [], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.08 }, at.ctas);
     // 9. orbit around the globe starts (its rotation is a CSS loop)
-    tl.fromTo(step("orbit"), { opacity: 0 }, { opacity: 1, duration: 0.8 }, at.orbit);
+    tl.fromTo(step("orbit"), { opacity: 0 }, { opacity: 1, duration: 0.4 }, at.orbit);
 
     const skip = () => tl.progress(1);
+    // If the timeline stalls (background tab: rAF pauses, the CSS clock does not), finish it just
+    // before the failsafe fires so the two never fight.
+    const guard = window.setTimeout(skip, Math.max(0, FAILSAFE_MS - 150 - performance.now()));
     SKIP_EVENTS.forEach((e) => window.addEventListener(e, skip, { passive: true, once: true }));
-    return () => SKIP_EVENTS.forEach((e) => window.removeEventListener(e, skip));
+    return () => {
+      window.clearTimeout(guard);
+      SKIP_EVENTS.forEach((e) => window.removeEventListener(e, skip));
+    };
   });
   return null;
 }

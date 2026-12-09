@@ -28,3 +28,18 @@ export function shouldPlayIntro({ reduced, played }: { reduced: boolean; played:
 export function introBootScript(): string {
   return `try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("${INTRO_KEY}")){document.documentElement.dataset.intro="pending"}}catch(e){}`;
 }
+
+/** The CSS failsafe (globals.css, hero-failsafe) reveals everything at this time after navigation. */
+export const FAILSAFE_MS = 4000;
+/** The whole intro lasts 2.6 s; keep a little margin before the failsafe. */
+const INTRO_MS = 2600;
+const MARGIN_MS = 300;
+
+/**
+ * Decides at hydration time whether the intro can still play before the CSS failsafe would
+ * reveal the hero. If not (slow device, background tab), the hero is shown at rest instead of
+ * being hidden again and replayed.
+ */
+export function introAction(nowMs: number): "play" | "finish" {
+  return nowMs + INTRO_MS + MARGIN_MS <= FAILSAFE_MS ? "play" : "finish";
+}

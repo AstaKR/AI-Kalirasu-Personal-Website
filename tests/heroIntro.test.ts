@@ -41,3 +41,14 @@ describe("hero copy", () => {
     expect(profile.heroSubtitle).toBe("IT Manager | Technology Architect | Founder, LEVELUP SYSTEMS");
   });
 });
+
+describe("intro vs the 4 s CSS failsafe", () => {
+  it("skips the timeline when hydration arrives too late to finish before the failsafe", async () => {
+    const { FAILSAFE_MS, introAction } = await import("@/lib/heroIntro");
+    expect(FAILSAFE_MS).toBe(4000);
+    expect(introAction(300)).toBe("play");
+    expect(introAction(1000)).toBe("play");
+    expect(introAction(1500)).toBe("finish"); // 1.5 s + 2.6 s intro would cross the failsafe
+    expect(introAction(5000)).toBe("finish");
+  });
+});

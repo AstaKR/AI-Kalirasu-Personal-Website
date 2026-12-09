@@ -210,7 +210,9 @@ body {
 /* Intro starting state: only while <html data-intro="pending"> (set by the inline head script).
    The failsafe reveals everything at 4 s even if JavaScript never finishes. */
 html[data-intro="pending"] .hero-veil { opacity: 0.85; animation: hero-failsafe-out 0.01s 4s forwards; }
-html[data-intro="pending"] [data-hero-step]:not([data-hero-step="portrait"]):not([data-hero-step="veil"]) {
+html[data-intro="pending"] [data-hero-step]:not([data-hero-step="portrait"]):not([data-hero-step="veil"]),
+html[data-intro="pending"] .hero-letter,
+html[data-intro="pending"] [data-hero-step="ctas"] .btn {
   opacity: 0;
   animation: hero-failsafe 0.01s 4s forwards;
 }
