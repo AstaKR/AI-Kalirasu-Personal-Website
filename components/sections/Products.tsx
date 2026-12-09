@@ -1,6 +1,7 @@
 import { GlassTile, Section, SectionHeading } from "@/components/design";
 import { Reveal } from "@/components/motion/Reveal";
 import { profile } from "@/lib/profile";
+import { ProjectLink } from "./projects/ProjectLink";
 
 export default function Products() {
   return (
@@ -10,6 +11,17 @@ export default function Products() {
         title={<>I don&apos;t just run software. I build it.</>}
         intro="Products from my company, LevelUp Systems, built from real problems I've solved in the field."
       />
+      <Reveal>
+        <div className="glass mb-6 flex flex-col items-start justify-between gap-3 rounded-2xl p-5 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-display text-xl font-bold text-snow">LevelUp Systems</p>
+            <p className="text-sm text-mist">A software and IT services company for healthcare, retail and SMB clients.</p>
+          </div>
+          <a href={profile.contact.website} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan hover:text-snow">
+            levelupsystems.in <span aria-hidden="true">&nbsp;↗</span>
+          </a>
+        </div>
+      </Reveal>
       <ul className="grid gap-5 md:grid-cols-3">
         {profile.products.map((p, i) => (
           <li key={p.name}>
@@ -27,28 +39,28 @@ export default function Products() {
                 </div>
                 <h3 className="mt-6 font-display text-3xl font-bold text-cyan text-glow">{p.name}</h3>
                 <p className="mt-3 text-sm text-snow/80">{p.description}</p>
+                <div className="mt-auto flex flex-wrap gap-x-5 pt-4">
+                <ProjectLink id={p.id} className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan hover:text-snow">
+                  See the project <span aria-hidden="true">&nbsp;→</span>
+                  <span className="sr-only">: {p.name}</span>
+                </ProjectLink>
                 {p.link && (
                   <a
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex min-h-11 items-center pt-4 text-sm font-semibold text-cyan hover:text-snow"
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan hover:text-snow"
                   >
                     View product <span aria-hidden="true">&nbsp;→</span>
                     <span className="sr-only">: {p.name}</span>
                   </a>
                 )}
+                </div>
               </GlassTile>
             </Reveal>
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-center text-sm text-mist">
-        More at{" "}
-        <a href={profile.contact.website} target="_blank" rel="noopener noreferrer" className="text-cyan hover:underline">
-          levelupsystems.in
-        </a>
-      </p>
     </Section>
   );
 }

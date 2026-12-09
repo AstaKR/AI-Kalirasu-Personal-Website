@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Code2, Download } from "lucide-react";
+import { BarChart3, Code2, Download, Rocket } from "lucide-react";
 import { navItems, useActiveSection } from "@/components/nav";
 import { profile } from "@/lib/profile";
 
@@ -9,7 +9,8 @@ const items = [
   navItems[1],
   navItems[2],
   navItems[4],
-  { id: "products", label: "Projects", icon: Code2 },
+  { id: "projects", label: "Projects", icon: Code2 },
+  { id: "products", label: "LevelUp", icon: Rocket },
   { id: "stats", label: "Impact", icon: BarChart3 },
   navItems[5],
 ];

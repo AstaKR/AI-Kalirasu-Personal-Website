@@ -279,3 +279,27 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 }
 @keyframes hero-failsafe { to { opacity: 1; } }
 @keyframes hero-failsafe-out { to { opacity: 0; } }
+
+/* ---- Stage 5: project switcher ---- */
+.project-switcher { display: grid; gap: 1.25rem; }
+.project-tabs {
+  display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity;
+  padding-bottom: 0.25rem; scrollbar-width: thin;
+}
+.project-tab {
+  display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 0.125rem;
+  min-height: 44px; padding: 0.6rem 1rem; border-radius: 1rem; text-align: left;
+  white-space: nowrap; scroll-snap-align: start; cursor: pointer;
+}
+.project-tab[aria-selected="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 22px -8px #19B6FF; }
+.project-tab[aria-selected="true"] > span:first-child { color: #19B6FF; }
+.project-h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #19B6FF; }
+@media (min-width: 1024px) {
+  .project-switcher { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
+  .project-tabs { flex-direction: column; overflow: visible; padding-bottom: 0; }
+  .project-tab { white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-panel:not([hidden]) { animation: project-in 300ms ease-out both; }
+}
+@keyframes project-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

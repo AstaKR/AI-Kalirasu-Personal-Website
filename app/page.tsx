@@ -13,6 +13,7 @@ import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import { Services } from "@/components/sections/Cards";
 import Products from "@/components/sections/Products";
+import Projects from "@/components/sections/Projects";
 import { Contact, Hire } from "@/components/sections/Hire";
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
         <Panels />
         <About />
         <Experience />
+        <Projects />
         <Services />
         <Products />
         <Hire />

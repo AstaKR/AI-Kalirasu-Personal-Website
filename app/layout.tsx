@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: toJsonLdScript(personJsonLd(siteUrl)) }}
         />
         <noscript>
-          <style>{"[data-reveal],[data-reveal-words] .rw,.section-seam{opacity:1!important;transform:none!important}"}</style>
+          <style>{"[data-reveal],[data-reveal-words] .rw,.section-seam{opacity:1!important;transform:none!important}[data-project-tabs]{display:none!important}[data-project-panel][hidden]{display:block!important}"}</style>
         </noscript>
         {children}
       </body>
