@@ -22,6 +22,8 @@ export const profile = {
   name: "Kalirasu K",
   role: "IT Manager",
   headline: "Healthcare & Multi-Site IT Infrastructure",
+  heroHeadline: "I BUILD. I MANAGE. I TRANSFORM TECHNOLOGY.",
+  heroSubtitle: "IT Manager | Technology Architect | Founder, LEVELUP SYSTEMS",
   tagline:
     "I keep hospitals and retail networks running: 14 hospital branches, 85+ stores, secure, backed up and always on.",
   location: "Chennai, Tamil Nadu, India",
