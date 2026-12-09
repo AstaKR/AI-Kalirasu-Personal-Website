@@ -25,21 +25,21 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-[#030a1a]/80 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "bg-[#050B18]/80 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-cyan via-signal to-cyan" />
+      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-cyan via-blue to-cyan" />
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1500px] items-center gap-4 px-4 lg:px-6">
         {/* Logo block with angled glowing edge */}
         {/* No aria-label: the accessible name must contain the visible text (WCAG 2.5.3). */}
         <a href="#top" className="relative shrink-0 py-2 pr-10">
-          <span className="block font-display text-2xl font-bold leading-none text-ice">
+          <span className="block font-display text-2xl font-bold leading-none text-snow">
             Kalirasu <span className="text-cyan text-glow">K</span>
           </span>
           <span className="mt-1 block text-xs text-mist">IT Manager | Healthcare IT</span>
           <span className="sr-only">, back to top</span>
           <svg aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-0 hidden sm:block h-6 w-[calc(100%+40px)]" viewBox="0 0 300 24" preserveAspectRatio="none">
-            <path d="M0 22 H250 L298 1" fill="none" stroke="#22e1ff" strokeWidth="1.5" opacity="0.8" />
+            <path d="M0 22 H250 L298 1" fill="none" stroke="#19B6FF" strokeWidth="1.5" opacity="0.8" />
           </svg>
         </a>
 
@@ -53,8 +53,8 @@ export default function Navbar() {
                   aria-current={isActive ? "true" : undefined}
                   className={`flex min-h-11 items-center gap-2 rounded-xl px-4 text-[15px] transition-colors duration-200 ${
                     isActive
-                      ? "border border-cyan/60 bg-signal/15 text-ice shadow-[0_0_20px_-6px_#22e1ff]"
-                      : "border border-transparent text-ice/80 hover:text-cyan"
+                      ? "border border-cyan/60 bg-blue/15 text-snow shadow-[0_0_20px_-6px_#19B6FF]"
+                      : "border border-transparent text-snow/80 hover:text-cyan"
                   }`}
                 >
                   <Ic className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" />
@@ -67,7 +67,7 @@ export default function Navbar() {
 
         <button
           onClick={() => openChat()}
-          className="btn-glow ml-auto hidden min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl px-5 font-display text-[15px] font-semibold sm:flex lg:ml-0"
+          className="btn btn-primary ml-auto hidden min-h-12 cursor-pointer items-center gap-2.5 rounded-2xl px-5 font-display text-[15px] font-semibold sm:flex lg:ml-0"
         >
           <AskIcon className="h-5 w-5" aria-hidden="true" />
           Ask AI Kalirasu
@@ -76,7 +76,7 @@ export default function Navbar() {
         <button
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="ml-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-cyan/30 text-ice sm:ml-0 lg:hidden"
+          className="ml-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-cyan/30 text-snow sm:ml-0 lg:hidden"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -84,22 +84,22 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="holo mx-4 mb-3 rounded-2xl p-2 lg:hidden">
+        <div className="glass mx-4 mb-3 rounded-2xl p-2 lg:hidden">
           {navItems.map(({ id, label, icon: Ic }) => (
             <a
               key={id}
               href={`#${id}`}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-ice/90 hover:bg-white/5 hover:text-cyan"
+              className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-snow/90 hover:bg-white/5 hover:text-cyan"
             >
               <Ic className="h-5 w-5" aria-hidden="true" /> {label}
             </a>
           ))}
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <button onClick={() => { setOpen(false); openChat(); }} className="btn-glow min-h-11 cursor-pointer rounded-xl font-semibold">
+            <button onClick={() => { setOpen(false); openChat(); }} className="btn btn-primary min-h-11 cursor-pointer rounded-xl font-semibold">
               Ask AI
             </button>
-            <a href={profile.contact.resume} download className="btn-ghost flex min-h-11 items-center justify-center gap-2 rounded-xl font-semibold">
+            <a href={profile.contact.resume} download className="btn btn-secondary flex min-h-11 items-center justify-center gap-2 rounded-xl font-semibold">
               <Download className="h-4 w-4" aria-hidden="true" /> Resume
             </a>
           </div>

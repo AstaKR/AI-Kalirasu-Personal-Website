@@ -100,7 +100,7 @@ export default function ChatWidget() {
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1.6, type: "spring" }}
-        className="btn-glow fixed bottom-5 right-5 z-50 flex h-14 cursor-pointer items-center gap-2 rounded-full px-5 font-display font-semibold"
+        className="btn btn-primary fixed bottom-5 right-5 z-50 flex h-14 cursor-pointer items-center gap-2 rounded-full px-5 font-display font-semibold"
       >
         {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Bot className="h-6 w-6" aria-hidden="true" />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask AI"}</span>
@@ -116,14 +116,14 @@ export default function ChatWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.97, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             data-lenis-prevent
-            className="holo fixed bottom-24 left-3 right-3 z-50 flex max-h-[74svh] flex-col overflow-hidden rounded-3xl !bg-[#061428]/95 sm:left-auto sm:right-5 sm:w-[410px]"
+            className="glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[74svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
           >
             <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-ice to-signal shadow-[0_0_20px_-2px_#22e1ff]">
-                <Bot className="h-6 w-6 text-ink" aria-hidden="true" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-snow to-blue shadow-[0_0_20px_-2px_#19B6FF]">
+                <Bot className="h-6 w-6 text-bg" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-display font-semibold text-ice">Ask AI Kalirasu</p>
+                <p className="font-display font-semibold text-snow">Ask AI Kalirasu</p>
                 <p className="text-xs text-mist">Answers from his real experience</p>
               </div>
             </div>
@@ -131,7 +131,7 @@ export default function ChatWidget() {
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm" aria-live="polite">
               {messages.length === 0 && (
                 <div className="space-y-4">
-                  <p className="text-ice/85">Ask anything about Kalirasu&apos;s experience, skills, services or availability.</p>
+                  <p className="text-snow/85">Ask anything about Kalirasu&apos;s experience, skills, services or availability.</p>
                   {Object.entries(starters).map(([group, qs]) => (
                     <div key={group}>
                       <p className="mb-2 text-xs text-mist">{group}</p>
@@ -140,7 +140,7 @@ export default function ChatWidget() {
                           <button
                             key={q}
                             onClick={() => send(q)}
-                            className="holo-tile min-h-11 cursor-pointer rounded-xl px-3 py-2 text-left text-ice/90"
+                            className="glass glass-tile min-h-11 cursor-pointer rounded-xl px-3 py-2 text-left text-snow/90"
                           >
                             {q}
                           </button>
@@ -158,7 +158,7 @@ export default function ChatWidget() {
                         ? "bg-gradient-to-b from-[#2b8cff] to-[#1260d6] text-white"
                         : m.error
                           ? "border border-amber-400/30 bg-amber-400/10 text-amber-100"
-                          : "border border-cyan/10 bg-white/5 text-ice/90"
+                          : "border border-cyan/10 bg-white/5 text-snow/90"
                     }`}
                   >
                     {m.content || (
@@ -181,13 +181,13 @@ export default function ChatWidget() {
 
             {messages.length > 0 && (
               <div className="flex gap-2 overflow-x-auto px-4 pb-2 text-xs">
-                <a href={profile.contact.resume} download className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-ice/85 hover:text-cyan">
+                <a href={profile.contact.resume} download className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-snow/85 hover:text-cyan">
                   <FileDown className="h-3.5 w-3.5" aria-hidden="true" /> Resume
                 </a>
-                <a href={whatsappLink(profile.hireOptions[0].message)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-ice/85 hover:text-cyan">
+                <a href={whatsappLink(profile.hireOptions[0].message)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-snow/85 hover:text-cyan">
                   <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" /> Hire me
                 </a>
-                <a href={whatsappLink(profile.hireOptions[2].message)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-ice/85 hover:text-cyan">
+                <a href={whatsappLink(profile.hireOptions[2].message)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-snow/85 hover:text-cyan">
                   <Rocket className="h-3.5 w-3.5" aria-hidden="true" /> Start a project
                 </a>
               </div>
@@ -207,13 +207,13 @@ export default function ChatWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value.slice(0, MAX))}
                 placeholder="Ask about experience, skills, services…"
-                className="min-h-11 flex-1 rounded-full border border-cyan/20 bg-ink/60 px-4 text-sm text-ice placeholder:text-mist focus:border-cyan/60 focus:outline-none"
+                className="min-h-11 flex-1 rounded-full border border-cyan/20 bg-bg/60 px-4 text-sm text-snow placeholder:text-mist focus:border-cyan/60 focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Send"
                 disabled={loading || !input.trim()}
-                className="btn-glow flex h-11 w-11 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn btn-primary flex h-11 w-11 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <SendHorizontal className="h-5 w-5" aria-hidden="true" />
               </button>

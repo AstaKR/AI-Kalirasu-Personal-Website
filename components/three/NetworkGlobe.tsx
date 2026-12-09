@@ -110,7 +110,7 @@ function Network({ nodeCount }: { nodeCount: number }) {
       {hubs.map((h, i) => (
         <mesh key={i} position={h}>
           <sphereGeometry args={[0.055, 16, 16]} />
-          <meshBasicMaterial color="#22d3ee" />
+          <meshBasicMaterial color="#19B6FF" />
         </mesh>
       ))}
       <instancedMesh ref={pulses} args={[undefined, undefined, pulseState.length]}>

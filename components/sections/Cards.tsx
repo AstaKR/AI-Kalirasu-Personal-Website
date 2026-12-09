@@ -10,14 +10,14 @@ function CardGrid({ items, action }: { items: Card[]; action?: (c: Card) => Reac
       {items.map((c, i) => (
         <Reveal key={c.title} delay={(i % 3) * 0.1}>
           <TiltCard className="h-full">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/25 bg-signal/15 text-cyan shadow-[0_0_20px_-6px_#22e1ff]">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/25 bg-blue/15 text-cyan shadow-[0_0_20px_-6px_#19B6FF]">
               <Icon name={c.icon} className="h-6 w-6" />
             </div>
             <h3 className="font-display text-lg font-bold text-white">{c.title}</h3>
-            <p className="mt-2 text-sm text-ice/75">{c.description}</p>
+            <p className="mt-2 text-sm text-snow/75">{c.description}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {c.tags.map((t) => (
-                <span key={t} className="rounded-md border border-cyan/20 px-2 py-0.5 text-xs text-ice/80">
+                <span key={t} className="rounded-md border border-cyan/20 px-2 py-0.5 text-xs text-snow/80">
                   {t}
                 </span>
               ))}
@@ -48,7 +48,7 @@ export function Services() {
               href={whatsappLink(`Hi Kalirasu, I saw your website. I need help with: ${c.title}.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cyan hover:text-ice"
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cyan hover:text-snow"
             >
               Start a project →
             </a>

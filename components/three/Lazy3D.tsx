@@ -10,7 +10,7 @@ const NetworkGlobe = dynamic(() => import("./NetworkGlobe"), { ssr: false, loadi
 
 /** Default globe placeholder: a soft cyan glow. */
 function GlobeGlow() {
-  return <div className="h-full bg-[radial-gradient(circle,rgba(34,225,255,0.25),transparent_65%)]" />;
+  return <div className="h-full bg-[radial-gradient(circle,rgba(25,182,255,0.25),transparent_65%)]" />;
 }
 
 type Capability = "none" | "lite" | "full";

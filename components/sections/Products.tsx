@@ -27,9 +27,9 @@ export default function Products() {
                   </span>
                 </div>
                 <h3 className="mt-6 font-display text-3xl font-bold text-cyan text-glow">{p.name}</h3>
-                <p className="mt-3 text-sm text-ice/80">{p.description}</p>
+                <p className="mt-3 text-sm text-snow/80">{p.description}</p>
                 {p.link && (
-                  <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-cyan hover:text-ice">
+                  <a href={p.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm font-semibold text-cyan hover:text-snow">
                     View product →
                   </a>
                 )}

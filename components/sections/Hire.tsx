@@ -22,20 +22,20 @@ export function Hire() {
                     For HR & recruiters
                   </span>
                 )}
-                <h3 className="font-display text-2xl font-bold text-ice">{h.title}</h3>
+                <h3 className="font-display text-2xl font-bold text-snow">{h.title}</h3>
                 <p className="mt-2 min-h-12 text-sm text-mist">{h.description}</p>
                 <div className="mt-6 flex flex-col gap-2">
                   <a
                     href={whatsappLink(h.message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-glow flex min-h-12 items-center justify-center rounded-xl px-5 text-center font-semibold transition hover:scale-[1.02]"
+                    className="btn btn-primary flex min-h-12 items-center justify-center rounded-xl px-5 text-center font-semibold transition hover:scale-[1.02]"
                   >
                     {h.cta} on WhatsApp
                   </a>
                   <a
                     href={emailLink(`${h.title} opportunity: from your website`, h.message)}
-                    className="btn-ghost flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold text-ice hover:text-cyan"
+                    className="btn btn-secondary flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-semibold text-snow hover:text-cyan"
                   >
                     Email instead
                   </a>
@@ -52,10 +52,10 @@ export function Hire() {
 export function Contact() {
   return (
     <footer id="contact" className="relative overflow-hidden pt-24 pb-10">
-      <div className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-signal/15 blur-3xl" />
+      <div className="absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-blue/15 blur-3xl" />
       <div className="relative mx-auto max-w-5xl px-5 text-center">
         <Reveal>
-          <h2 className="font-display text-4xl font-bold leading-tight text-ice sm:text-6xl">
+          <h2 className="font-display text-4xl font-bold leading-tight text-snow sm:text-6xl">
             Let&apos;s build something reliable.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-mist">
@@ -64,16 +64,16 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.15}>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={whatsappLink("Hi Kalirasu, I saw your website.")} target="_blank" rel="noopener noreferrer" className="btn-glow inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
+            <a href={whatsappLink("Hi Kalirasu, I saw your website.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
               WhatsApp me
             </a>
-            <a href={emailLink("Hello from your website")} className="btn-ghost inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
+            <a href={emailLink("Hello from your website")} className="btn btn-secondary inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
               {profile.contact.email}
             </a>
-            <a href={profile.contact.resume} download className="btn-ghost inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
+            <a href={profile.contact.resume} download className="btn btn-secondary inline-flex min-h-12 items-center rounded-xl px-6 font-semibold">
               Download resume
             </a>
-            <button onClick={() => openChat()} className="btn-ghost inline-flex min-h-12 cursor-pointer items-center rounded-xl px-6 font-semibold">
+            <button onClick={() => openChat()} className="btn btn-secondary inline-flex min-h-12 cursor-pointer items-center rounded-xl px-6 font-semibold">
               Ask AI Kalirasu
             </button>
           </div>

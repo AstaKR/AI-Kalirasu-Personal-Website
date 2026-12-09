@@ -33,7 +33,7 @@ function Robot() {
         {/* glossy shell */}
         <mesh>
           <sphereGeometry args={[1, 64, 64]} />
-          <meshPhysicalMaterial color="#dcefff" roughness={0.18} metalness={0.15} clearcoat={1} clearcoatRoughness={0.1} emissive="#1d7cf2" emissiveIntensity={0.18} />
+          <meshPhysicalMaterial color="#dcefff" roughness={0.18} metalness={0.15} clearcoat={1} clearcoatRoughness={0.1} emissive="#1565FF" emissiveIntensity={0.18} />
         </mesh>
         {/* dark face visor */}
         <mesh position={[0, -0.02, 0.42]} scale={[0.8, 0.6, 0.62]}>
@@ -62,15 +62,15 @@ function Robot() {
       <group position={[0, -1.35, 0]} rotation={[-Math.PI / 2.25, 0, 0]}>
         <mesh ref={ring1}>
           <torusGeometry args={[1.25, 0.025, 16, 120]} />
-          <meshBasicMaterial color="#22e1ff" />
+          <meshBasicMaterial color="#19B6FF" />
         </mesh>
         <mesh ref={ring2}>
           <torusGeometry args={[1.7, 0.012, 16, 120, Math.PI * 1.6]} />
-          <meshBasicMaterial color="#1d7cf2" transparent opacity={0.8} />
+          <meshBasicMaterial color="#1565FF" transparent opacity={0.8} />
         </mesh>
         <mesh>
           <circleGeometry args={[1.2, 64]} />
-          <meshBasicMaterial color="#22e1ff" transparent opacity={0.18} />
+          <meshBasicMaterial color="#19B6FF" transparent opacity={0.18} />
         </mesh>
       </group>
     </>
@@ -88,7 +88,7 @@ export default function Robot3D({ active = true }: { active?: boolean }) {
     >
       <ambientLight intensity={0.55} />
       <directionalLight position={[2, 3, 4]} intensity={1.6} />
-      <pointLight position={[-2, 1, 2]} intensity={14} color="#22e1ff" />
+      <pointLight position={[-2, 1, 2]} intensity={14} color="#19B6FF" />
       <pointLight position={[2, -1, 2]} intensity={10} color="#8b5cf6" />
       <Robot />
     </Canvas>

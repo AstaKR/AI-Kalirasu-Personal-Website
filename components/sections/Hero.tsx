@@ -45,10 +45,10 @@ function HeroVisual() {
       onPointerLeave={reset}
     >
       {/* glow behind the frame */}
-      <div aria-hidden="true" className="absolute inset-[6%] rounded-[40px] bg-signal/40 blur-[70px]" />
+      <div aria-hidden="true" className="absolute inset-[6%] rounded-[40px] bg-blue/40 blur-[70px]" />
 
       <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }} className="relative">
-        <div className="relative overflow-hidden rounded-[28px] border border-cyan/40 shadow-[0_0_0_1px_rgba(34,225,255,0.15),0_30px_80px_-20px_rgba(29,124,242,0.8)]">
+        <div className="relative overflow-hidden rounded-[28px] border border-cyan/40 shadow-[0_0_0_1px_rgba(25,182,255,0.15),0_30px_80px_-20px_rgba(21,101,255,0.8)]">
           <Image
             src="/hero.webp"
             alt={`${profile.name}, IT Manager, with servers, cloud, security and network systems`}
@@ -75,7 +75,7 @@ function HeroVisual() {
               className="pointer-events-none absolute inset-y-0 left-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-cyan/25 to-transparent"
             />
           )}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 via-transparent to-transparent" />
         </div>
 
         {/* floating badges at different depths */}
@@ -88,9 +88,9 @@ function HeroVisual() {
             style={{ z }}
             className={`absolute hidden sm:block ${pos}`}
           >
-            <div className="holo floaty flex items-center gap-2.5 rounded-2xl !bg-[#061428]/85 px-4 py-2.5" style={{ animationDelay: `${delay}s` }}>
+            <div className="glass floaty flex items-center gap-2.5 rounded-2xl !bg-[#0A142E]/85 px-4 py-2.5" style={{ animationDelay: `${delay}s` }}>
               <Ic className="h-5 w-5 text-cyan" strokeWidth={1.7} aria-hidden="true" />
-              <span className="whitespace-nowrap text-sm font-semibold text-ice">{text}</span>
+              <span className="whitespace-nowrap text-sm font-semibold text-snow">{text}</span>
             </div>
           </motion.div>
         ))}
@@ -114,26 +114,26 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-[1500px] items-center gap-10 px-5 pb-14 pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-12 lg:px-6 lg:pb-16 lg:pt-14 xl:pl-24">
         {/* Text */}
         <div className="relative z-10 order-2 text-center lg:order-1 lg:text-left">
-          <motion.h1 {...rise(0.15)} className="font-display text-5xl font-bold tracking-tight text-ice sm:text-6xl xl:text-7xl">
+          <motion.h1 {...rise(0.15)} className="font-display text-5xl font-bold tracking-tight text-snow sm:text-6xl xl:text-7xl">
             Kalirasu <span className="text-cyan text-glow">K</span>
           </motion.h1>
 
           <motion.div {...rise(0.3)} className="mt-6 inline-block text-left lg:border-l-4 lg:border-cyan lg:pl-5">
-            <p className="font-display text-2xl font-semibold text-ice sm:text-4xl">{profile.role}</p>
-            <p className="mt-1 text-lg text-ice/85 sm:text-2xl">{profile.headline}</p>
+            <p className="font-display text-2xl font-semibold text-snow sm:text-4xl">{profile.role}</p>
+            <p className="mt-1 text-lg text-snow/85 sm:text-2xl">{profile.headline}</p>
           </motion.div>
 
-          <motion.p {...rise(0.45)} className="mx-auto mt-6 max-w-[34rem] text-base leading-relaxed text-ice/80 sm:text-lg lg:mx-0 lg:border-l-4 lg:border-cyan/60 lg:pl-5">
+          <motion.p {...rise(0.45)} className="mx-auto mt-6 max-w-[34rem] text-base leading-relaxed text-snow/80 sm:text-lg lg:mx-0 lg:border-l-4 lg:border-cyan/60 lg:pl-5">
             Leading IT operations, infrastructure, security and digital systems across multi-location healthcare and retail environments.
           </motion.p>
 
           <motion.div {...rise(0.6)} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <a href="#experience" className="btn-glow inline-flex min-h-12 items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
+            <a href="#experience" className="btn btn-primary inline-flex min-h-12 items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
               <Rocket className="h-5 w-5" aria-hidden="true" />
               Explore experience
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <button onClick={() => openChat()} className="btn-ghost inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
+            <button onClick={() => openChat()} className="btn btn-secondary inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl px-6 font-display font-semibold">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               Ask AI Kalirasu
             </button>
