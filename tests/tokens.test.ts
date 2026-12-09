@@ -37,6 +37,17 @@ describe("brand tokens", () => {
   });
 });
 
+describe("component classes", () => {
+  it("live in @layer components so utilities like `hidden` still override them", () => {
+    const layer = css.match(/@layer components \{[\s\S]*?\n\}/)?.[0] ?? "";
+    for (const cls of [".btn {", ".btn-primary {", ".glass {", ".glass-tile {"]) {
+      expect(layer, cls).toContain(cls);
+    }
+    const outside = css.replace(/@layer components \{[\s\S]*?\n\}/, "");
+    expect(outside).not.toMatch(/^\.btn \{/m);
+  });
+});
+
 describe("contrastRatio", () => {
   it("is 21 for black on white and symmetric", () => {
     expect(contrastRatio("#000000", "#FFFFFF")).toBeCloseTo(21, 1);
