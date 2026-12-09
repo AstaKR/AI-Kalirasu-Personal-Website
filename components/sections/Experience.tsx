@@ -1,5 +1,6 @@
 import { GlassPanel, Section, SectionHeading } from "@/components/design";
 import { Reveal } from "@/components/motion/Reveal";
+import { PinnedScene } from "@/components/motion/engine/PinnedScene";
 import { profile } from "@/lib/profile";
 import TimelineProgress from "./TimelineProgress";
 
@@ -12,6 +13,7 @@ export default function Experience() {
         intro="10+ years of keeping critical systems running for education, retail and healthcare."
       />
       <div className="mx-auto max-w-5xl">
+        <PinnedScene steps={profile.experience.length} labels={profile.experience.map((e) => e.period)}>
         <TimelineProgress>
           <ol className="space-y-12">
             {profile.experience.map((e, i) => {
@@ -47,6 +49,7 @@ export default function Experience() {
             })}
           </ol>
         </TimelineProgress>
+        </PinnedScene>
       </div>
     </Section>
   );

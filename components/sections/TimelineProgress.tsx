@@ -10,10 +10,10 @@ export default function TimelineProgress({ children }: { children: ReactNode }) 
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
   return (
     <div ref={ref} className="relative">
-      <div className="absolute left-4 top-0 h-full w-px bg-white/10 md:left-1/2" />
+      <div className="timeline-line absolute left-4 top-0 h-full w-px bg-white/10 md:left-1/2" />
       <motion.div
         style={{ scaleY }}
-        className="absolute left-4 top-0 h-full w-px origin-top bg-gradient-to-b from-cyan via-blue to-cyan md:left-1/2"
+        className="timeline-line absolute left-4 top-0 h-full w-px origin-top bg-gradient-to-b from-cyan via-blue to-cyan md:left-1/2"
       />
       {children}
     </div>

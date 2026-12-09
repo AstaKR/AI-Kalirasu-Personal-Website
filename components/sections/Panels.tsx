@@ -48,7 +48,9 @@ function AskPanel() {
   const [q, setQ] = useState("");
   return (
     <div className="relative flex h-full flex-col items-center rounded-3xl px-4 pt-2 pb-5 text-center">
-      <div aria-hidden="true" className="absolute left-1/2 top-[38%] h-80 w-80 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.3),transparent)]" />
+      <div data-depth="2" aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-[38%] h-80 w-80 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.3),transparent)]" />
+      </div>
       <div className="relative h-[230px] w-full max-w-[320px]" aria-hidden="true">
         <Scene kind="robot" />
       </div>
