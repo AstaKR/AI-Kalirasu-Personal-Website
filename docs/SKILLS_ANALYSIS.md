@@ -200,21 +200,22 @@ Local production build, Lighthouse 13, same flags as §7.
 
 ## 9. Stage 4 results (motion engine)
 
-Local production build, Lighthouse 13, same flags as §7. Mobile was run 5 times because single runs varied widely on this machine.
+Local production build, Lighthouse 13, same flags as §7. Single runs on this machine vary widely (one Stage 3 run scored 71, another 90), so both stages were measured 5 times back to back.
 
-| Metric | Stage 3 | Stage 4 mobile (5 runs) | Stage 3 desktop | Stage 4 desktop |
+| Metric | Stage 3 (5 runs) | Stage 4 (5 runs) | Stage 3 desktop | Stage 4 desktop |
 |---|---|---|---|---|
-| Performance | 85 / 82 | median **83** (82, 89, 92, 75, 83) | 77 | **86** |
-| LCP | 1.8 s | 1.7 s in 4 runs, 2.5 s in 1 | 0.5 s | 0.5 s |
-| Total Blocking Time | 540 / 670 ms | median **570 ms** (570, 400, 340, 1,180, 620) | 460 ms | 300 ms |
+| Performance | median 83 (71–90) | median **88** (81–91) | 77 | **92** |
+| LCP | 1.7 s (one 2.4 s) | **1.7 s** all runs | 0.5 s | 0.5 s |
+| Total Blocking Time | median 632 ms (391–1,459) | median **445 ms** (344–771) | 460 ms | 205 ms |
 | Layout shift | 0 | 0 | 0 | 0 |
 | Accessibility / BP / SEO / Agentic | 100 | 100 | 100 | 100 |
 | Console errors (reduced motion on / off) | none | none / none | | |
 
-**A regression caught and fixed during the stage:**
-- **Before the fix:** the first Stage 4 build measured mobile median 78 / TBT 930 ms.
-- **Cause:** page hydration had become a single ~650 ms React task.
-- **Fix:** every section below the hero is wrapped in its own `<Suspense>`, so React 19 yields between them. The server HTML is unchanged.
+**A wrong turn, corrected:**
+- **What happened:** the first Stage 4 runs looked like a mobile regression. I wrapped each section in `<Suspense>` to split hydration.
+- **Why it was wrong:** with `cacheComponents` on, that moved every section below the hero into hidden blocks that only JavaScript reveals. Visitors and crawlers without JS would have seen only the hero.
+- **The fix:** the final review caught it and it was reverted. A test now forbids Suspense around sections.
+- **What the "regression" really was:** measurement noise, as the 5-run comparison above shows.
 
 **What the engine does now:**
 - **One shared clock.** Lenis runs on GSAP's ticker. ScrollTrigger loads only on large, mouse-driven screens (after `load` + idle), so phones never download it.
@@ -225,4 +226,7 @@ Local production build, Lighthouse 13, same flags as §7. Mobile was run 5 times
   - A pointer glow follows the mouse on glass tiles.
   - Panels float on desktop only.
   - Hover effects no longer stick after a tap.
-- **Scroll lock.** The menu and the phone chat lock the page through one counter.
+- **Scroll lock and anchors.**
+  - The menu and the phone chat lock the page through one counter.
+  - The chat's lock follows the window width.
+  - Sections keep clear of the header on native anchor jumps.
