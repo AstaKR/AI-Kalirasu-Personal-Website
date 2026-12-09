@@ -1,0 +1,118 @@
+# Skills-based project analysis
+
+Date: 2026-12-09. Target: https://ai-kalirasu-personal-website.vercel.app/ (commit `d0d603c`).
+Method: the newly installed skills (web-quality-audit, performance, core-web-vitals, accessibility, seo, best-practices, three.js, GSAP), Lighthouse 13 live runs (mobile + desktop), HTTP header checks and source inspection. No application code was changed.
+
+---
+
+## 1. Skills installed
+
+`vercel-labs/skills` is the **`npx skills` CLI** (the package manager for agent skills). Its only skill, `find-skills`, was already installed globally and has been **updated to the latest version**. The CLI was then used to search skills.sh and install these into the project (`site/.claude/skills/`, recorded in `site/skills-lock.json`):
+
+| Source (GitHub stars) | Skills | Used for |
+|---|---|---|
+| `greensock/gsap-skills` (19.7K, official GSAP) | gsap-core, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-performance, gsap-plugins | Stage 3 hero intro timeline, Stage 4 motion engine, SplitText staggered reveals |
+| `cloudai-x/threejs-skills` (5K) | threejs-react-three-fiber, threejs-performance, threejs-postprocessing, threejs-shaders, threejs-asset-pipeline | Stage 3 hero scene, energy-ring shader, bloom, GLB/texture compression |
+| `addyosmani/web-quality-skills` (3.2K, Chrome team) | web-quality-audit, performance, core-web-vitals, accessibility, seo, best-practices | This audit; Stage 7–8 QA |
+| `vercel-labs/agent-skills` (35.7K) | vercel-composition-patterns | Stage 2 design-system components |
+
+Already available globally and still relevant: `vercel-react-best-practices`, `web-design-guidelines`, `frontend-design`, `ui-ux-pro-max`.
+
+The skills.sh security scan marked all of them **Safe, 0 alerts**. `best-practices`, `seo` and `find-skills` carry a "Medium" note only because they contain example code or tell an agent to run `npx skills` commands. None of them contains scripts that run on their own.
+
+**Not installed:** `huggingface/skills`. It covers the HF Hub CLI, SageMaker, training and Gradio, with no skill for calling Inference Providers from a web app. Stage 6 will follow the HF Inference Providers docs directly.
+
+---
+
+## 2. Measured evidence (Lighthouse 13, live site)
+
+| Category | Mobile | Desktop |
+|---|---|---|
+| Performance | **64** | **67** |
+| Accessibility | 93 | 93 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic Browsing | 50 | 50 |
+
+| Metric (lab) | Mobile | Desktop | Target |
+|---|---|---|---|
+| LCP | 2.6 s | 0.4 s | < 2.5 s |
+| **Total Blocking Time** | **5,360 ms** | **1,550 ms** | < 200 ms |
+| CLS | 0 | 0 | < 0.1 |
+| Time to Interactive | 8.9 s | 2.5 s | n/a |
+| JS execution | 10.2 s | 3.1 s | n/a |
+| Page weight | 607 KB | 612 KB | fine |
+
+Lab TBT is a proxy for **INP** (how fast the page reacts to taps). No field (CrUX) data exists yet for this new domain.
+
+Other checks: HTTPS + HSTS preload ✓, `lang="en"` ✓, one `h1` ✓, no duplicate IDs ✓, robots.txt + sitemap ✓ (fixed in Stage 0), CLS 0 ✓.
+
+---
+
+## 3. Findings
+
+### High: 3D scenes block the main thread (Performance / INP)
+- **Evidence:**
+  - One chunk (923 KB raw, about 217 KB transferred) contains three.js, R3F, Robot3D and NetworkGlobe. It costs **5.3 s of script execution** on mobile.
+  - Long tasks of up to 1.7 s.
+  - 51 % of that chunk is unused at load.
+- **Cause:**
+  - [Lazy3D.tsx](../components/three/Lazy3D.tsx) imports both scenes dynamically, but [Panels.tsx:55](../components/sections/Panels.tsx:55) and [Panels.tsx:122](../components/sections/Panels.tsx:122) mount them **straight away**, just below the hero.
+  - Both canvases use the default `frameloop="always"`, so they render every frame even off-screen.
+  - Robot3D uses `dpr={[1, 2]}` on mobile too.
+- **Fix** (threejs-react-three-fiber, threejs-performance, core-web-vitals skills):
+  1. Mount each scene only when it is near the viewport (IntersectionObserver), and after `requestIdleCallback`.
+  2. Pause scenes when off-screen: switch `frameloop` to `"never"`/`"demand"` when not visible.
+  3. Cap mobile DPR at 1.5 and drive it from `PerformanceMonitor`.
+  4. On coarse-pointer or low-memory devices, show a static robot image instead of the WebGL robot.
+  5. Long term (Stage 3), use one shared canvas for all 3D.
+- **Expected result:** mobile TBT drops from about 5 s to well under 1 s, and Performance rises to about 85–95.
+
+### Medium: LCP image is not marked high priority
+- **Evidence:** Lighthouse `lcp-discovery`: "fetchpriority=high should be applied". Mobile LCP is 2.6 s, just over the target.
+- **Cause:** [Hero.tsx:56](../components/sections/Hero.tsx:56) uses `priority`, which is **deprecated in Next.js 16**.
+- **Fix:** replace it with `preload` (Next 16 docs) and add `fetchPriority="high"`. Also give the hero image accurate `sizes` so phones download the smaller variant.
+
+### Medium: Accessibility (score 93)
+1. **Invalid `<dl>` structure.** [About.tsx:35](../components/sections/About.tsx:35) wraps `dt`/`dd` pairs in `<div>`s that contain an icon and an inner `<div>`. Screen readers can't pair the terms with their values. **Fix:** make each row `<div><dt/><dd/></div>` with the icon inside `dt`, or use a `<ul>`.
+2. **Label/content mismatch.** On the logo link, [Navbar.tsx:34](../components/Navbar.tsx:34), the visible text "Kalirasu K, IT Manager | Healthcare IT" is not contained in `aria-label="Kalirasu K, home"`. Voice-control users who say what they see can't activate it (WCAG 2.5.3). **Fix:** remove the aria-label or start it with the visible text.
+3. The "Agentic Browsing 50" score has the same causes as items 1 and 2 (`agent-accessibility-tree`). Fixing them raises it.
+
+### Medium: SEO and agentic discovery
+- **No JSON-LD `Person` schema** (seo skill). Add `name`, `jobTitle`, `worksFor` (Deepam Hospitals), `founder` of (LevelUp Systems), `address` (Chennai), `sameAs` (LinkedIn/GitHub/levelupsystems.in) and `url`.
+- **No canonical URL.** Add `alternates: { canonical: "/" }` in metadata.
+- **No `llms.txt`.** Optional; a short factual summary helps AI tools describe you correctly. Lighthouse notes that it doesn't prove AI products will use it.
+- **OG image is WebP at 1672×941.** For best support across platforms, use a 1200×630 JPG/PNG via `app/opengraph-image`.
+
+### Low: best practices
+- **No Content-Security-Policy header** (best-practices skill). Add a CSP with `next.config` headers, using a nonce or a strict policy. Test it carefully with three.js and Vercel analytics.
+- **Legacy JavaScript polyfills (14 KB).** Set a modern `browserslist` in package.json.
+- **Render-blocking CSS (10 KB, ~150 ms).** Small; acceptable.
+- **Source maps not shipped.** This is intentional for security; Lighthouse only flags it for debugging. No change.
+
+---
+
+## 4. How the skills change the Stage 2–8 plan
+
+| Stage | Skill guidance to apply |
+|---|---|
+| 2 Design system | **vercel-composition-patterns**: compound components (`GlassPanel.Header/Body`), no boolean-prop sprawl, and React 19 `ref` as a prop. |
+| 3 Hero | **gsap-timeline**: one master intro timeline with labels for the 9 steps, using the position parameter (not chained delays). **gsap-react**: `useGSAP` with a `scope`, and `contextSafe` for pointer handlers. **threejs-shaders**: energy ring as a custom `ShaderMaterial` (cheap). **threejs-postprocessing**: bloom on desktop only. **threejs-react-three-fiber**: `frameloop="demand"` + `invalidate()` after the intro. |
+| 4 Motion | **gsap-scrolltrigger**: `pin` with `pinSpacing`, `ScrollTrigger.batch` for card entrances, `refresh()` after fonts load. **gsap-core**: `gsap.matchMedia()` handles both breakpoints and `prefers-reduced-motion` in one place. **gsap-plugins**: SplitText (free) for staggered name reveals with its built-in a11y (`aria-label` on the original text). **gsap-performance**: animate transforms/opacity only. |
+| 6 AI | No matching skill; follow the HF Inference Providers docs. Keep the existing tested `lib/chat.ts` guards. |
+| 7 Optimisation | **threejs-asset-pipeline**: `gltf-transform` with Draco/Meshopt + KTX2 for any GLB (server racks). **threejs-performance**: instancing for particles and icons, draw-call budget. **core-web-vitals**: re-measure TBT and LCP after each 3D addition. |
+| 8 QA | **web-quality-audit**: Lighthouse mobile + desktop for the before/after table, plus manual keyboard and screen-reader passes. |
+
+---
+
+## 5. Recommended priority
+
+1. **Stage 0b, performance and a11y fixes on the current site** (about 1 hour, low risk; also lays the groundwork for the Stage 3 hero):
+   - Lazy-mount and pause the two 3D scenes; static robot on phones.
+   - `preload` + `fetchPriority` on the hero image.
+   - Fix the About `<dl>` and the logo aria-label.
+   - JSON-LD Person + canonical.
+2. Then continue with **Stage 2** (design system) as planned.
+
+### Verification after Stage 0b
+Re-run Lighthouse under the same conditions (mobile + desktop) and compare against §2. Targets: mobile Performance ≥ 85, TBT < 600 ms (lab), Accessibility 100, Agentic Browsing ≥ 90. Field INP/LCP will need 28 days of real traffic in Search Console / CrUX.
