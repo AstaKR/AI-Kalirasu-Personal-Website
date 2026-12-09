@@ -174,3 +174,24 @@ Measured on the local production build (`next start`, Lighthouse 13, same machin
 **Mobile target (≥ 80):** met on one run, missed on the other. The remaining cost is one framer-motion/React chunk (~700 ms long task) and the Hero, which is still a client component. Stage 3 rebuilds the Hero; Stage 4's motion work should keep framer off the critical path.
 
 **After the review fixes** (reduced-motion hydration error, tablet-rotation scroll lock, button contrast): two more mobile runs scored **86 and 79**, LCP **1.7 s** on both, Total Blocking Time 540 / 910 ms. Reveal animations are now pure CSS plus one IntersectionObserver instead of a framer-motion component per card. The console stays error-free with reduced motion on or off.
+
+---
+
+## 8. Stage 3 results (cinematic hero)
+
+Local production build, Lighthouse 13, same flags as §7.
+
+| Metric | Stage 2 | Stage 3 mobile (2 runs) | Stage 2 desktop | Stage 3 desktop |
+|---|---|---|---|---|
+| Performance | 79–86 | **85 / 82** | 83 | 77 |
+| Accessibility / BP / SEO / Agentic | 100 | 100 / 100 / 100 / 100 | 100 | 100 / 100 / 100 / 100 |
+| LCP | 1.7 s | 1.8 s / 1.8 s | 0.5 s | 0.5 s |
+| Total Blocking Time | 540–910 ms | 540 / 670 ms | 380 ms | 460 ms |
+| Layout shift | 0 | 0 | 0 | 0 |
+| Console errors (reduced motion on / off) | none | none / none | | |
+
+**What the hero does now:**
+- It is server-rendered, so the portrait never waits for JavaScript.
+- The 9-step intro is driven by GSAP and gated by `html[data-intro="pending"]`, which an inline head script sets. Because of that there is no hydration mismatch, no-JS and reduced-motion visitors see the hero at rest, and a 4 s CSS failsafe covers the case where the intro breaks.
+
+**Desktop:** the drop from 83 to 77 is the WebGL particle field. It loads after `load` + idle, but Lighthouse still observes its script and compile time. Real visitors see the hero at 0.5 s. If needed, Stage 7 (device optimisation) can defer the particles further (for example, until first pointer movement).
