@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #030a1a;
+  --color-panel: #071a33;
+  --color-cyan: #22e1ff;
+  --color-signal: #1d7cf2;
+  --color-ice: #e8f3ff;
+  --color-mist: #8fb0d0;
+  --color-ok: #34d399;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-head);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: #030a1a;
+  color: #e8f3ff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 620px at 78% 8%, rgba(29, 124, 242, 0.28), transparent 60%),
+    radial-gradient(800px 500px at 8% 35%, rgba(34, 225, 255, 0.1), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(29, 124, 242, 0.18), transparent 60%),
+    #030a1a;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(34, 225, 255, 0.35); }
+
+.font-display { font-family: var(--font-head), var(--font-body), sans-serif; }
+
+/* Holographic glass panel with glowing edge (no position here, so utilities like `fixed` still work) */
+.holo {
+  background: linear-gradient(160deg, rgba(14, 44, 86, 0.55), rgba(5, 18, 40, 0.7));
+  border: 1px solid rgba(34, 225, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(160, 230, 255, 0.12),
+    0 0 0 1px rgba(29, 124, 242, 0.08),
+    0 20px 60px -25px rgba(34, 225, 255, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.holo-tile {
+  background: linear-gradient(160deg, rgba(20, 62, 110, 0.45), rgba(6, 22, 46, 0.6));
+  border: 1px solid rgba(34, 225, 255, 0.18);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.holo-tile:hover {
+  border-color: rgba(34, 225, 255, 0.55);
+  box-shadow: 0 0 24px -6px rgba(34, 225, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+.glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn-glow {
+  background: linear-gradient(180deg, #2b8cff, #1260d6);
+  color: #fff;
+  border: 1px solid rgba(120, 200, 255, 0.6);
+  box-shadow: 0 0 0 1px rgba(34, 225, 255, 0.25), 0 8px 30px -6px rgba(29, 124, 242, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.btn-glow:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(34, 225, 255, 0.5), 0 10px 40px -4px rgba(34, 225, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+
+.btn-ghost {
+  background: rgba(3, 10, 26, 0.55);
+  color: #e8f3ff;
+  border: 1px solid rgba(232, 243, 255, 0.55);
+  transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.btn-ghost:hover { border-color: #22e1ff; color: #22e1ff; box-shadow: 0 0 24px -8px rgba(34, 225, 255, 0.8); }
+
+.text-glow { text-shadow: 0 0 24px rgba(34, 225, 255, 0.55); }
+
+.starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(140, 220, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 32% 68%, rgba(140, 220, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 58% 14%, rgba(140, 220, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 74% 52%, rgba(140, 220, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 88% 30%, rgba(34, 225, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 46% 88%, rgba(140, 220, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 6% 80%, rgba(34, 225, 255, 0.8), transparent);
+  background-size: 600px 600px;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift { to { background-position: 600px 300px; } }
+
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes dash { to { stroke-dashoffset: -200; } }
+.flow-line { stroke-dasharray: 6 10; animation: dash 6s linear infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+
+:focus-visible { outline: 2px solid #22e1ff; outline-offset: 3px; border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
