@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import SideRail from "@/components/SideRail";
 import SmoothScroll from "@/components/motion/engine/SmoothScroll";
@@ -29,15 +30,31 @@ export default function Home() {
       <SideRail />
       <main>
         <Hero />
-        <Stats />
-        <Panels />
-        <About />
-        <Experience />
-        <Services />
-        <Products />
-        <Hire />
+        <Suspense>
+          <Stats />
+        </Suspense>
+        <Suspense>
+          <Panels />
+        </Suspense>
+        <Suspense>
+          <About />
+        </Suspense>
+        <Suspense>
+          <Experience />
+        </Suspense>
+        <Suspense>
+          <Services />
+        </Suspense>
+        <Suspense>
+          <Products />
+        </Suspense>
+        <Suspense>
+          <Hire />
+        </Suspense>
       </main>
-      <Contact />
+      <Suspense>
+        <Contact />
+      </Suspense>
       <ChatWidget />
     </MotionProvider>
   );
