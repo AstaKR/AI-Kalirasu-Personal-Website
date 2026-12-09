@@ -1,13 +1,18 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/Reveal";
+import { RevealWords } from "@/components/motion/RevealWords";
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`eyebrow ${className}`.trim()}>{children}</p>;
 }
 
-/** Shared section shell: anchor id, vertical rhythm and the page container. */
+/** Shared section shell: anchor id, vertical rhythm, the page container and a seam that draws in at the top. */
 export function Section({ id, className = "", children }: { id: string; className?: string; children: ReactNode }) {
   return (
     <section id={id} className={`section-y relative ${className}`.trim()}>
+      <Reveal className="section-seam-wrap">
+        <span aria-hidden="true" className="section-seam" />
+      </Reveal>
       <div className="container-x">{children}</div>
     </section>
   );
@@ -29,7 +34,13 @@ export function SectionHeading({
   return (
     <div className={`mb-12 max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-      <h2 className="text-h2 text-snow">{title}</h2>
+      {typeof title === "string" ? (
+        <RevealWords as="h2" text={title} className="text-h2 text-snow" />
+      ) : (
+        <Reveal>
+          <h2 className="text-h2 text-snow">{title}</h2>
+        </Reveal>
+      )}
       {intro && <p className={`mt-5 max-w-2xl text-mist sm:text-lg ${center ? "mx-auto" : ""}`}>{intro}</p>}
     </div>
   );

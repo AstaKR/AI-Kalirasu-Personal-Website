@@ -7,13 +7,14 @@ import { Button, type ButtonProps } from "./Button";
 
 const MAX = 8;
 
-/** Button that leans up to 8px toward the mouse. Plain Button on touch or reduced motion. */
+/**
+ * Button that leans up to 8px toward the mouse. The wrapper is always rendered so server and
+ * client markup match; on touch or reduced motion it simply has no pointer handlers.
+ */
 export function MagneticButton(props: ButtonProps) {
   const { rich } = useMotionPrefs();
   const x = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
   const y = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
-
-  if (!rich) return <Button {...props} />;
 
   const onMove = (e: PointerEvent<HTMLSpanElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -25,7 +26,7 @@ export function MagneticButton(props: ButtonProps) {
     y.set(0);
   };
   return (
-    <motion.span className="inline-flex" style={{ x, y }} onPointerMove={onMove} onPointerLeave={reset}>
+    <motion.span className="inline-flex" style={{ x, y }} onPointerMove={rich ? onMove : undefined} onPointerLeave={rich ? reset : undefined}>
       <Button {...props} />
     </motion.span>
   );

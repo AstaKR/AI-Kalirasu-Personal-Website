@@ -54,7 +54,7 @@ describe("SectionHeading", () => {
   it("renders eyebrow and an h2", () => {
     const out = html(<SectionHeading eyebrow="About me" title="Hello" intro="Intro" />);
     expect(out).toContain("About me");
-    expect(out).toMatch(/<h2[^>]*>Hello<\/h2>/);
+    expect(out.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)![1].replace(/<[^>]+>/g, "")).toBe("Hello");
     expect(out).toContain("Intro");
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { useRevealOnce } from "./useRevealOnce";
 
 /**
  * Fades and lifts its children into view once.
@@ -10,20 +11,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  */
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        el.dataset.shown = "";
-        io.disconnect();
-      },
-      { rootMargin: "0px 0px -80px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  useRevealOnce(ref);
   return (
     <div ref={ref} data-reveal="" className={className} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}

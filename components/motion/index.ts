@@ -1,5 +1,6 @@
 export { CursorLight } from "./CursorLight";
 export { getMotionPrefs, type MotionPrefs } from "./prefs";
 export { Reveal } from "./Reveal";
-export { RevealText } from "./RevealText";
+export { RevealWords } from "./RevealWords";
 export { useMotionPrefs } from "./useMotionPrefs";
+export { useRevealOnce } from "./useRevealOnce";

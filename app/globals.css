@@ -195,6 +195,21 @@ body {
   }
 }
 
+/* Word-by-word heading reveal (RevealWords) and the section seam. Hidden only when motion is allowed. */
+.rw { display: inline-block; }
+.section-seam-wrap { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: center; pointer-events: none; }
+.section-seam {
+  display: block; height: 1px; width: 60%;
+  background: linear-gradient(90deg, transparent, rgba(25, 182, 255, 0.55), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rw { transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
+  [data-reveal-words]:not([data-shown]) .rw { opacity: 0; transform: translateY(0.35em); }
+  .section-seam { transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .section-seam-wrap:not([data-shown]) .section-seam { transform: scaleX(0); }
+  .section-seam-wrap[data-reveal] { opacity: 1; transform: none; }
+}
+
 /* ---------- Hero ---------- */
 .hero-veil { opacity: 0; }
 .hero-ring-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; }
