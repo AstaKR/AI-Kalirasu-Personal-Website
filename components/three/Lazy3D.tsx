@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { getMotionPrefs } from "@/components/motion/prefs";
 import RobotStatic from "./RobotStatic";
 
 // While the 3D chunk downloads, keep showing a placeholder instead of an empty box.
@@ -27,11 +28,13 @@ function detectCapability(): Capability {
       webgl = false;
     }
     const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-    const lowEnd =
-      window.matchMedia("(pointer: coarse)").matches ||
-      (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) ||
-      nav.connection?.saveData === true;
-    capability = !webgl ? "none" : lowEnd ? "lite" : "full";
+    const { lite } = getMotionPrefs({
+      reduced: false,
+      finePointer: window.matchMedia("(pointer: fine)").matches,
+      deviceMemory: nav.deviceMemory,
+      saveData: nav.connection?.saveData,
+    });
+    capability = !webgl ? "none" : lite ? "lite" : "full";
   }
   return capability;
 }
