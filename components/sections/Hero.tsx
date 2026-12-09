@@ -31,14 +31,15 @@ function Letters({ text, className }: { text: string; className?: string }) {
 export default function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-svh items-center overflow-hidden pt-[72px]">
-      <div data-hero-step="particles" aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div data-parallax="3" className="starfield absolute inset-0 opacity-70" />
+      <div data-hero-step="particles" data-parallax="3" aria-hidden="true" className="pointer-events-none absolute -inset-8">
+        <div className="starfield absolute inset-0 opacity-70" />
         <HeroParticles />
       </div>
       <div
         data-hero-step="illuminate"
+        data-parallax="2"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_600px_at_32%_45%,rgba(21,101,255,0.30),transparent_65%),radial-gradient(700px_500px_at_85%_30%,rgba(25,182,255,0.12),transparent_60%)]"
+        className="pointer-events-none absolute -inset-8 bg-[radial-gradient(900px_600px_at_32%_45%,rgba(21,101,255,0.30),transparent_65%),radial-gradient(700px_500px_at_85%_30%,rgba(25,182,255,0.12),transparent_60%)]"
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1500px] items-center gap-10 px-5 pb-16 pt-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-12 lg:px-6 lg:pb-20 xl:pl-24">
