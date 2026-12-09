@@ -195,3 +195,34 @@ Local production build, Lighthouse 13, same flags as §7.
 - The 9-step intro is driven by GSAP and gated by `html[data-intro="pending"]`, which an inline head script sets. Because of that there is no hydration mismatch, no-JS and reduced-motion visitors see the hero at rest, and a 4 s CSS failsafe covers the case where the intro breaks.
 
 **Desktop:** the drop from 83 to 77 is the WebGL particle field. It loads after `load` + idle, but Lighthouse still observes its script and compile time. Real visitors see the hero at 0.5 s. If needed, Stage 7 (device optimisation) can defer the particles further (for example, until first pointer movement).
+
+---
+
+## 9. Stage 4 results (motion engine)
+
+Local production build, Lighthouse 13, same flags as §7. Mobile was run 5 times because single runs varied widely on this machine.
+
+| Metric | Stage 3 | Stage 4 mobile (5 runs) | Stage 3 desktop | Stage 4 desktop |
+|---|---|---|---|---|
+| Performance | 85 / 82 | median **83** (82, 89, 92, 75, 83) | 77 | **86** |
+| LCP | 1.8 s | 1.7 s in 4 runs, 2.5 s in 1 | 0.5 s | 0.5 s |
+| Total Blocking Time | 540 / 670 ms | median **570 ms** (570, 400, 340, 1,180, 620) | 460 ms | 300 ms |
+| Layout shift | 0 | 0 | 0 | 0 |
+| Accessibility / BP / SEO / Agentic | 100 | 100 | 100 | 100 |
+| Console errors (reduced motion on / off) | none | none / none | | |
+
+**A regression caught and fixed during the stage:**
+- **Before the fix:** the first Stage 4 build measured mobile median 78 / TBT 930 ms.
+- **Cause:** page hydration had become a single ~650 ms React task.
+- **Fix:** every section below the hero is wrapped in its own `<Suspense>`, so React 19 yields between them. The server HTML is unchanged.
+
+**What the engine does now:**
+- **One shared clock.** Lenis runs on GSAP's ticker. ScrollTrigger loads only on large, mouse-driven screens (after `load` + idle), so phones never download it.
+- **Pinned Experience scene.** It steps through the five roles while the stage is held 88 px from the top. It tears down cleanly on resize, and is skipped when the window is under 720 px tall.
+- **Reveals and finish.**
+  - Section titles reveal word by word, with the text rendered once.
+  - Seams draw in at the top of each section.
+  - A pointer glow follows the mouse on glass tiles.
+  - Panels float on desktop only.
+  - Hover effects no longer stick after a tap.
+- **Scroll lock.** The menu and the phone chat lock the page through one counter.
