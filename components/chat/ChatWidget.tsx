@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, BriefcaseBusiness, FileDown, Rocket, SendHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -39,6 +40,13 @@ export default function ChatWidget() {
     window.addEventListener("open-chat", handler);
     return () => window.removeEventListener("open-chat", handler);
   }, []);
+
+  // On phones the panel covers the screen, so the page behind it stops scrolling.
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 639px)").matches) return;
+    lockScroll();
+    return () => unlockScroll();
+  }, [open]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();

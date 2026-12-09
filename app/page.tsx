@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import SideRail from "@/components/SideRail";
-import SmoothScroll from "@/components/SmoothScroll";
+import SmoothScroll from "@/components/motion/engine/SmoothScroll";
 import { CursorLight } from "@/components/motion";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import ChatWidget from "@/components/chat/ChatWidget";

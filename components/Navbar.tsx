@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -98,8 +99,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
     const el = sheet.current;
     const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
     focusables()[0]?.focus();
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    lockScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -127,7 +127,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
     return () => {
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onWide);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [open, setOpen]);
 
