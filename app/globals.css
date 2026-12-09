@@ -226,6 +226,9 @@ body {
   .section-seam-wrap[data-reveal] { opacity: 1; transform: none; }
 }
 
+/* Native anchor jumps (menu open, reduced motion: no Lenis) land below the fixed 72px header. */
+section[id] { scroll-margin-top: 72px; }
+
 /* ---------- Pinned scene (PinnedScene): plain list unless [data-pinned] on large screens ---------- */
 .pin-aside, .pin-glow { display: none; }
 @media (min-width: 1024px) {

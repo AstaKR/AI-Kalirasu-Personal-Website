@@ -61,3 +61,14 @@ describe("hover glow", () => {
     blocks.forEach((b) => expect(b.join(" ")).toContain("hover: hover"));
   });
 });
+
+describe("anchor offset without Lenis", () => {
+  it("sections keep clear of the fixed header when the browser jumps natively (menu open, reduced motion)", () => {
+    expect(css).toMatch(/section\[id\][^{]*{[^}]*scroll-margin-top:\s*72px/);
+  });
+  it("the chat lock follows the phone breakpoint while open", () => {
+    const chat = readFileSync(join(root, "components/chat/ChatWidget.tsx"), "utf8");
+    expect(chat).toMatch(/addEventListener\("change"/);
+    expect(chat).toContain("syncLock");
+  });
+});

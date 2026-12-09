@@ -1,6 +1,7 @@
 "use client";
 
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
+import { syncLock } from "@/lib/motion";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, BriefcaseBusiness, FileDown, Rocket, SendHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -41,11 +42,18 @@ export default function ChatWidget() {
     return () => window.removeEventListener("open-chat", handler);
   }, []);
 
-  // On phones the panel covers the screen, so the page behind it stops scrolling.
+  // On phones the panel covers the screen, so the page behind it stops scrolling. The lock
+  // follows the breakpoint while open (rotating or widening the window releases it).
   useEffect(() => {
-    if (!open || !window.matchMedia("(max-width: 639px)").matches) return;
-    lockScroll();
-    return () => unlockScroll();
+    if (!open) return;
+    const phone = window.matchMedia("(max-width: 639px)");
+    let held = syncLock(phone.matches, false, lockScroll, unlockScroll);
+    const onChange = () => (held = syncLock(phone.matches, held, lockScroll, unlockScroll));
+    phone.addEventListener("change", onChange);
+    return () => {
+      phone.removeEventListener("change", onChange);
+      syncLock(false, held, lockScroll, unlockScroll);
+    };
   }, [open]);
 
   useEffect(() => {

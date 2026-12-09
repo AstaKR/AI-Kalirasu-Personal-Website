@@ -44,3 +44,10 @@ export function createLockCounter(onLock: () => void, onUnlock: () => void) {
     count: () => n,
   };
 }
+
+/** Brings a held lock in line with whether it should be held. Returns the new held state. */
+export function syncLock(shouldHold: boolean, held: boolean, lock: () => void, unlock: () => void): boolean {
+  if (shouldHold && !held) lock();
+  if (!shouldHold && held) unlock();
+  return shouldHold;
+}

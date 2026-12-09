@@ -63,3 +63,20 @@ describe("createLockCounter", () => {
     expect(c.count()).toBe(0);
   });
 });
+
+describe("syncLock", () => {
+  it("takes the lock when it should hold, releases it when it should not, and never double-locks", async () => {
+    const { syncLock } = await import("@/lib/motion");
+    const lock = vi.fn();
+    const unlock = vi.fn();
+    let held = syncLock(true, false, lock, unlock);
+    expect(held).toBe(true);
+    held = syncLock(true, held, lock, unlock);
+    expect(lock).toHaveBeenCalledTimes(1);
+    held = syncLock(false, held, lock, unlock);
+    expect(held).toBe(false);
+    expect(unlock).toHaveBeenCalledTimes(1);
+    held = syncLock(false, held, lock, unlock);
+    expect(unlock).toHaveBeenCalledTimes(1);
+  });
+});
