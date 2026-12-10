@@ -324,3 +324,10 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 @media (prefers-reduced-motion: reduce) {
   .service-orb { transition: none; }
 }
+
+/* Digital twin ring: a slow pulse while speaking or listening. */
+@media (prefers-reduced-motion: no-preference) {
+  .twin-ring-speak { animation: twin-pulse 1.4s ease-in-out infinite; }
+  .twin-ring-listen { animation: twin-pulse 1s ease-in-out infinite; }
+}
+@keyframes twin-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
