@@ -47,7 +47,7 @@ export default function ChatPanel({ messages, status, onSend, onRetry, draft }: 
         {messages.length === 0 && (
           <div className="space-y-4">
             <p className="text-snow/85">
-              Ask me anything about my experience, projects, skills, services or availability, in English or Tamil.
+              Ask anything about Kalirasu&apos;s experience, projects, skills, services or availability, in English or Tamil.
             </p>
             {suggestionGroups.map((g) => (
               <div key={g.label}>

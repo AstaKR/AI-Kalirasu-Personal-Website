@@ -111,7 +111,7 @@ export default function ChatWidget() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="Chat with Kalirasu's AI twin"
+            aria-label="Chat with Kalirasu's AI assistant"
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97, transition: { duration: 0.15 } }}
@@ -121,8 +121,8 @@ export default function ChatWidget() {
           >
             <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-3">
               <div className="min-w-0 flex-1">
-                <p className="font-display font-semibold text-snow">Talk to Kalirasu&apos;s AI twin</p>
-                <p className="text-xs text-mist">Answers from my real experience</p>
+                <p className="font-display font-semibold text-snow">Ask AI Kalirasu</p>
+                <p className="text-xs text-mist">Answers from his real experience</p>
               </div>
               {messages.length > 0 && (
                 <button

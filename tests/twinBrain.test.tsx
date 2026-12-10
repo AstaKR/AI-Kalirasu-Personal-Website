@@ -8,28 +8,29 @@ import { buildKnowledge, buildSystemPrompt } from "../lib/ai/knowledge";
 import { profile } from "../lib/profile";
 import { projects } from "../lib/projects";
 
-const REFUSAL = "I don't have that detail here. Please contact me on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
+const REFUSAL = "I don't have that detail. Please contact Kalirasu on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
 const VOICE = "Answer in 2–4 short spoken sentences, no lists.";
 const k = buildKnowledge(profile, projects);
 
-describe("first-person brain", () => {
-  it("speaks as Kalirasu with the new refusal and salary lines", () => {
+describe("assistant brain", () => {
+  it("speaks about Kalirasu as his assistant, shown as a fox", () => {
     const p = buildSystemPrompt(k, "en");
-    expect(p).toContain("Speak as Kalirasu in the first person");
+    expect(p).toContain("You are Kalirasu's AI assistant on his website, shown as a friendly 3D fox.");
+    expect(p).toContain("Speak about him in the third person");
     expect(p).toContain(REFUSAL);
-    expect(p).toContain("say I will discuss that directly on WhatsApp (+91 88701 46788)");
-    expect(p).not.toContain("third person");
+    expect(p).toContain("say he will discuss that directly on WhatsApp (+91 88701 46788)");
+    expect(p).not.toContain("first person");
   });
   it("adds the voice-mode line only in voice mode", () => {
     expect(buildSystemPrompt(k, "en", { voice: true })).toContain(VOICE);
     expect(buildSystemPrompt(k, "en")).not.toContain(VOICE);
   });
-  it("route errors end with first-person contacts", async () => {
+  it("route errors end with the contacts", async () => {
     delete process.env.GROQ_API_KEY;
     delete process.env.HF_TOKEN;
     const { POST } = await import("../app/api/chat/route");
     const res = await POST(new Request("http://x/api/chat", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", content: "hi" }] }) }));
-    expect(await res.text()).toMatch(/reach me on WhatsApp \(\+91 88701 46788\) or email \(astakr108@gmail\.com\)\.$/);
+    expect(await res.text()).toMatch(/reach Kalirasu on WhatsApp \(\+91 88701 46788\) or email \(astakr108@gmail\.com\)\.$/);
   });
 });
 
@@ -44,12 +45,12 @@ describe("requestBody", () => {
 });
 
 describe("panel copy", () => {
-  it("is first person", () => {
+  it("speaks about him", () => {
     const html = renderToStaticMarkup(<ChatPanel messages={[]} status="idle" onSend={() => {}} onRetry={() => {}} />);
-    expect(html).toContain("Ask me anything about my experience");
+    expect(html).toContain("Ask anything about Kalirasu");
     const widget = readFileSync(join(__dirname, "..", "components/chat/ChatWidget.tsx"), "utf8");
-    expect(widget).toMatch(/Talk to Kalirasu(&apos;|')s AI twin/);
-    expect(widget).toContain("Answers from my real experience");
-    expect(widget).toContain(`aria-label="Chat with Kalirasu's AI twin"`);
+    expect(widget).toContain(">Ask AI Kalirasu<");
+    expect(widget).toContain("Answers from his real experience");
+    expect(widget).toContain(`aria-label="Chat with Kalirasu's AI assistant"`);
   });
 });

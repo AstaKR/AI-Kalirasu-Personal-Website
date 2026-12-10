@@ -168,3 +168,37 @@ The budget is **zero**. Paid real-time lip-sync and voice-clone services (Simli,
    - **A setting, not a hidden choice:** `twin/face/config.ts` has `mouth: true | false`. When it is false, the renderer skips the mouth warp (tested), leaving breathing, blink, sway and the ring.
    - **Kalirasu decides:** during the build, screenshots of the mouth in motion go to him, and he chooses on or off.
    - **The photo:** `hero.webp` was checked. It is front-facing with the mouth closed and even light, so the jaw-shift approach is possible.
+
+## Change, 10 Dec 2026: a dancing 3D fox instead of the photo (Kalirasu's decision)
+
+**What changed:** after seeing the photo twin, Kalirasu chose a cute 3D animal, shown full body with movement and dance, speaking **as his assistant** (third person) rather than as him. This replaces:
+- the face, landmarks and shader sections;
+- the "first person" decision. The Stage 6 assistant wording returns, keeping the voice-mode line.
+
+Everything else stays: voice, mic, sentence streaming, Escape, mute, the label, the lazy loading and the limits.
+
+**The model:**
+- **File:** the glTF sample **Fox** (`public/twin/fox.glb`, 159 KB).
+- **Licences:** the model is CC0 (PixelMannen). Rigging and animation are CC BY 4.0 (tomkranis); the glTF conversion is CC BY 4.0 (AsoboStudio, scurest).
+- **Credit:** a credit line sits at the foot of the panel.
+
+**Moves** (three clips, Survey / Walk / Run, plus procedural motion on the root, head and tail):
+
+| When | What the fox does |
+|---|---|
+| Idle | Survey (looking around), with gentle breathing |
+| Greeting | Trots in a short arc (Walk), then faces the visitor |
+| Speaking | Survey, plus head nods and small bounces driven by the mouth driver; the tail sways |
+| Listening | Holds still, head tilted, ears toward the visitor |
+| Dance | About 3.5 s of hops, side sways, one full spin and a fast tail wag (Run clip slowed under it) |
+
+**When it dances:** after each finished spoken answer, and when the visitor clicks a **Dance** button.
+
+**Fallbacks:**
+- **Reduced motion:** a still, posed frame; no dance or bounce. The Dance button is hidden.
+- **No WebGL:** a static poster image of the fox.
+
+**Copy:**
+- Label: "Kalirasu's AI assistant · AI voice"
+- Greeting: "Hi! I'm Kalirasu's AI assistant. Ask me about his experience, his projects or how he can help you."
+- Panel title: "Ask AI Kalirasu". Subline: "Answers from his real experience".
