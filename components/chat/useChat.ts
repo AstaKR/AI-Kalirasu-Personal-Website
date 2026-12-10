@@ -10,7 +10,7 @@ import {
   persistable,
   readStream,
   saveHistory,
-  toHistory,
+  requestBody,
   type Action,
   type State,
 } from "./chatState";
@@ -25,7 +25,20 @@ const session = (): Storage | undefined => {
 };
 
 /** Conversation state + the /api/chat request. One conversation per browser tab. */
-export function useChat(endpoint = "/api/chat") {
+export type ChatHooks = {
+  /** Read when each request starts: true asks for short spoken answers. */
+  voice?: () => boolean;
+  /** Each streamed piece of the answer. */
+  onDelta?: (text: string) => void;
+  /** Once per request: true after a full answer, false after a failure or abort. */
+  onSettled?: (ok: boolean) => void;
+};
+
+export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
+  const hooksRef = useRef(hooks);
+  useEffect(() => {
+    hooksRef.current = hooks;
+  });
   const [state, setState] = useState<State>(initialChat);
   const ref = useRef(state);
   const ctrl = useRef<AbortController | null>(null);
@@ -63,11 +76,12 @@ export function useChat(endpoint = "/api/chat") {
     const controller = new AbortController();
     ctrl.current = controller;
     const live = () => id === gen.current;
+    let ok = false;
     try {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: toHistory(ref.current.messages) }),
+        body: JSON.stringify(requestBody(ref.current.messages, hooksRef.current.voice?.() ? "voice" : undefined)),
         signal: controller.signal,
       });
       if (!live()) return;
@@ -80,15 +94,21 @@ export function useChat(endpoint = "/api/chat") {
           if (!live()) return;
           answer += d;
           apply({ type: "delta", text: d });
+          hooksRef.current.onDelta?.(d);
         });
         if (!live()) return;
         if (interrupted) apply({ type: "fail", text: answer.trim() ? `${answer.trimEnd()}\n\n${INTERRUPTED_TEXT}` : INTERRUPTED_TEXT });
         else if (!answer.trim()) apply({ type: "fail", text: "The AI didn't send an answer. Please try again." });
-        else apply({ type: "done" });
+        else {
+          ok = true;
+          apply({ type: "done" });
+        }
       }
     } catch {
       if (!live() || controller.signal.aborted) return;
       apply({ type: "fail", text: "Connection problem. Please try again." });
+    } finally {
+      hooksRef.current.onSettled?.(ok);
     }
     if (!live()) return;
     const next = ref.current.queued;

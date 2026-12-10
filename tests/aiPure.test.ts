@@ -49,7 +49,7 @@ describe("knowledge", () => {
     expect(ta).toContain("Tamil script");
     expect(en).not.toContain("Tamil script");
     for (const p of [ta, en]) {
-      expect(p).toContain("I don't have that detail");
+      expect(p).toContain("I don't have that detail here");
       expect(p).toContain("+91 88701 46788");
       expect(p.toLowerCase()).toContain("never give salary");
       expect(p).toContain(k);

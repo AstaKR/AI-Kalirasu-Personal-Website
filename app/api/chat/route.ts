@@ -13,7 +13,7 @@ const limit = createRateLimiter(20, 10 * 60 * 1000);
 const breaker = createBreaker();
 let dailyCap: ReturnType<typeof createDailyCap> | undefined;
 
-const CONTACT = " You can also reach Kalirasu on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
+const CONTACT = " You can also reach me on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
 const errorText = (text: string, status: number) =>
   new Response(text + CONTACT, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     const { provider, stream } = await chatStream({
       order: config.order,
       providers: providersFrom(config),
-      messages: [{ role: "system", content: buildSystemPrompt(KNOWLEDGE, lang) }, ...messages],
+      messages: [{ role: "system", content: buildSystemPrompt(KNOWLEDGE, lang, { voice: (body as { mode?: unknown })?.mode === "voice" }) }, ...messages],
       signal: request.signal,
       breaker,
     });
