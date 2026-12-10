@@ -230,3 +230,41 @@ Local production build, Lighthouse 13, same flags as §7. Single runs on this ma
   - The menu and the phone chat lock the page through one counter.
   - The chat's lock follows the window width.
   - Sections keep clear of the header on native anchor jumps.
+
+## 10. Stage 5 results (story and projects)
+
+**Measured under heavy machine load.**
+- **The load.** Other programs (two VS Code processes, browsers, remote desktop) held the CPU at 76–88%. Lighthouse's machine-speed score was about 530, against about 2,470 in §9, so these numbers are **not comparable with §9**.
+- **The fair comparison.** Stage 4 (port 3101) and Stage 5 (port 3100) were served side by side, and runs alternated between them so both saw the same load.
+
+| Metric (mobile, 5 alternating pairs) | Stage 4 | Stage 5 |
+|---|---|---|
+| Performance (median) | 62 | 62 |
+| Total Blocking Time (median) | 4,650 ms (3,313–6,553) | 5,426 ms (4,040–7,674) |
+| LCP | 2.0 s | 2.0 s |
+| Layout shift | 0 | 0 |
+| Accessibility / Best practices / SEO | 100 | 100 |
+| Console errors (reduced motion on / off) | | none / none |
+
+**Reading:**
+- The performance score is unchanged.
+- Stage 5's blocking time is about 17% higher. That is inside this run's noise: the spread is 3.3–7.7 s, and Stage 5 drew the slower machine slices in 3 of 5 pairs.
+- **Before Stage 8, re-run both on an idle machine.** If the gap holds, the cheapest fix is to render the project panels on the server and keep only the tab state in the client.
+
+**No-JS check** (production HTML):
+- all 7 project articles and all 6 skill details are present
+- no Suspense-outlined blocks
+- the noscript rules show every panel and hide the tablist
+
+**What Stage 5 adds:**
+- **Projects:** seven project showcases in an accessible tab switcher. Every line is quoted from the resume or `lib/profile.ts`, and a test checks each one against those sources.
+- **LevelUp block:** links each ASTA product to its showcase.
+- **Skill objects:** replace the Core expertise tiles. They tilt toward the mouse, can be selected, and show their details below. The grid sizes from the panel's own width.
+- **Service panels:** glow on hover and focus.
+- **Contact:** a tap-to-call phone link.
+
+**Empty slots waiting for Kalirasu** (in `lib/projects.ts`; nothing shows until they are filled):
+- a challenge for each of the 7 projects
+- screenshots for each project, especially ASTA Desk, ASTA One and ASTA AI Translator
+- outcomes (only 2 published claims exist: 99%+ availability at OTTO, and faster incident response from monitoring)
+- tech stack for ASTA One and ASTA AI Translator
