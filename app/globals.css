@@ -303,3 +303,23 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
   .project-panel:not([hidden]) { animation: project-in 300ms ease-out both; }
 }
 @keyframes project-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---- Stage 5: skill objects and service panels ---- */
+.skill-orb {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 9999px;
+  background: radial-gradient(circle, rgb(25 182 255 / 0.22), transparent 70%);
+  box-shadow: 0 0 18px -6px #19B6FF;
+}
+.skill-object[aria-pressed="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 24px -8px #19B6FF; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] { transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 180ms ease-out; }
+  [data-tilt]:hover { transition-duration: 60ms; }
+}
+.service-orb { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.service-panel:focus-within .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #19B6FF; }
+@media (hover: hover) {
+  .service-panel:hover .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #19B6FF; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-orb { transition: none; }
+}

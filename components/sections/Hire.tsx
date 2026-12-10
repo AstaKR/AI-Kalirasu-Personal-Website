@@ -77,7 +77,10 @@ export function Contact() {
           </span>
           <span className="font-semibold tracking-wide text-snow/80">{TAGLINE}</span>
           <span>
-            {profile.contact.phone} ·{" "}
+            <a href={`tel:+${profile.contact.whatsapp}`} className="hover:text-cyan">
+              {profile.contact.phone}
+            </a>{" "}
+            ·{" "}
             <a href={profile.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-cyan">
               LevelUp Systems
             </a>

@@ -2,11 +2,11 @@
 
 import { HardDrive, Monitor, Network, SendHorizontal, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Icon } from "@/components/icons";
 import { Reveal } from "@/components/motion/Reveal";
 import { openChat } from "@/components/nav";
 import { Scene } from "@/components/three/Lazy3D";
 import { profile } from "@/lib/profile";
+import { SkillObjects } from "./SkillObjects";
 
 function PanelTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
   return (
@@ -24,20 +24,7 @@ function CoreExpertise() {
   return (
     <div className="glass flex h-full flex-col rounded-3xl p-5 sm:p-6">
       <PanelTitle>Core expertise</PanelTitle>
-      <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3">
-        {profile.expertise.map((e) => (
-          <button
-            key={e.title}
-            onClick={() => openChat(`What experience does Kalirasu have in ${e.title}?`)}
-            title={`Ask the AI about ${e.title}`}
-            className="glass glass-tile flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl p-3 text-center"
-          >
-            <Icon name={e.icon} className="h-8 w-8 text-cyan" />
-            <span className="text-sm font-semibold leading-tight text-snow">{e.title}</span>
-          </button>
-        ))}
-      </div>
-      <p className="mt-3 text-xs text-mist">Tap a skill to ask the AI about it.</p>
+      <SkillObjects items={profile.expertise} />
     </div>
   );
 }
