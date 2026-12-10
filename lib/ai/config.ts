@@ -13,7 +13,7 @@ type Env = Record<string, string | undefined>;
 
 export function readConfig(env: Env = process.env): AiConfig {
   const hf = env.HF_TOKEN ? { token: env.HF_TOKEN, model: env.HF_MODEL || "meta-llama/Llama-3.3-70B-Instruct" } : undefined;
-  const groq = env.GROQ_API_KEY ? { key: env.GROQ_API_KEY, model: env.GROQ_MODEL || "llama-3.3-70b-versatile" } : undefined;
+  const groq = env.GROQ_API_KEY ? { key: env.GROQ_API_KEY, model: env.GROQ_MODEL || "openai/gpt-oss-120b" } : undefined;
   const configured = (id: string): id is ProviderId => (id === "hf" && !!hf) || (id === "groq" && !!groq);
   const wanted = env.CHAT_PROVIDER_ORDER ? env.CHAT_PROVIDER_ORDER.split(",").map((s) => s.trim()) : ["hf", "groq"];
   const order = [...new Set(wanted)].filter(configured);

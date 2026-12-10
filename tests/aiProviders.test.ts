@@ -202,7 +202,7 @@ describe("readConfig", () => {
   it("uses default models and a daily cap of 300", () => {
     const c = readConfig({ GROQ_API_KEY: "k", HF_TOKEN: "t" });
     expect(c.hf?.model).toBe("meta-llama/Llama-3.3-70B-Instruct");
-    expect(c.groq?.model).toBe("llama-3.3-70b-versatile");
+    expect(c.groq?.model).toBe("openai/gpt-oss-120b");
     expect(c.dailyCap).toBe(300);
     expect(readConfig({ CHAT_DAILY_CAP: "50" }).dailyCap).toBe(50);
   });

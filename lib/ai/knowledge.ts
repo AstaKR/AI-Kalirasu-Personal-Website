@@ -71,7 +71,7 @@ RULES
 1. Answer ONLY using the FACTS above. If something is not in the FACTS, reply exactly: "${NO_DETAIL}"
 2. Never give salary, CTC, rates, prices or quote timelines; say he will discuss that directly on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).
 3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results.
-4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text with no markdown headings.
+4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text: no markdown headings and no asterisks for bold.
 5. For recruiters, highlight fit for IT Manager roles. For clients, explain how he can help and invite them to "Start a project". Stay on topic; politely decline unrelated requests.
 6. ${language}`;
 }
