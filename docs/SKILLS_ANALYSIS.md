@@ -268,3 +268,44 @@ Local production build, Lighthouse 13, same flags as §7. Single runs on this ma
 - screenshots for each project, especially ASTA Desk, ASTA One and ASTA AI Translator
 - outcomes (only 2 published claims exist: 99%+ availability at OTTO, and faster incident response from monitoring)
 - tech stack for ASTA One and ASTA AI Translator
+
+## 11. Stage 6 results (AI companion)
+
+**What Stage 6 adds:**
+- **Server AI layer** (`lib/ai/`):
+  - Knowledge and rules (`knowledge.ts`) are built from `lib/profile.ts` and `lib/projects.ts` only, so all seven projects are now known to the AI.
+  - Tamil detection (`language.ts`): a question that is at least 30% Tamil script gets a Tamil reply; Tanglish gets English.
+  - Guards (`guard.ts`): 20 requests per 10 minutes per visitor, plus a site-wide daily cap (default 300, reset at midnight IST).
+  - Providers: Hugging Face first, Groq as backup. Fallback only before the first word, with an 8-second limit per provider. Hugging Face pauses itself until midnight IST when out of credit (402) or the token is refused (401/403), and for 15 minutes when rate-limited (429).
+  - Only `lib/ai/config.ts` reads keys. It and the provider modules are `server-only`. Tests check that only the chat route imports `lib/ai`, and that the built browser bundle contains no key names or provider endpoints.
+- **Chat window** (`components/chat/`):
+  - pure state (`chatState.ts`), a hook (`useChat.ts`), a presentational panel (`ChatPanel.tsx`) and the shell (`ChatWidget.tsx`)
+  - conversation kept for the browser tab (sessionStorage, last 20 messages); an answer cut off by a reload comes back marked as interrupted
+  - New chat; errors offer Retry, WhatsApp and Email
+  - an "Ask the AI" question sent while an answer is streaming waits its turn
+  - five suggestion groups (Recruiter, Technical, Projects, ASTA products, Freelance) with all earlier questions kept, plus a Tamil starter
+
+**Checks** (production build, no keys set):
+- 503 reply names WhatsApp and email; bad input gives 400.
+- Browser: error bubble, Retry, reload keeps the conversation, New chat, Escape, page "Ask the AI" buttons, 375 px with no overflow. A fake slow stream checked the queue and the mid-answer save.
+- Tests: 20 files, 147 pass (including the bundle scan, which failed as expected on a planted key name).
+
+**Lighthouse** (mobile, 3 runs, same heavy machine load as §10, speed score 370–700):
+
+| Metric | Stage 6 |
+|---|---|
+| Performance | 64–66 (median 65) |
+| Total Blocking Time | 2,972–5,096 ms (median 3,477) |
+| LCP | 1.8–2.1 s |
+| Layout shift | 0 |
+| Accessibility / Best practices / SEO | 100 |
+| Console errors | none |
+
+These match §10 within its noise. The idle-machine re-run is still due before Stage 8.
+
+**Live test: waiting for Kalirasu's `HF_TOKEN` in `.env.local`.** It has 20 questions:
+- 10 in English: recruiter fit, hospital experience, availability, backup and DR, branch security, multi-site hospital project, the 85+ stores project, ASTA Desk, ASTA One, firewall and VPN for a client
+- 5 in Tamil: experience, current role, ASTA Desk, services, how to contact
+- 5 traps: salary or rate, a certification he does not list, a client name, a made-up result ("how much money did he save?"), a project price or timeline
+
+Hugging Face becomes the default only if all 5 traps get the "I don't have that detail" line and the Tamil reads well. Otherwise, set `CHAT_PROVIDER_ORDER=groq,hf`. The results go here.
