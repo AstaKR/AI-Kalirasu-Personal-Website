@@ -1,0 +1,77 @@
+// The AI's knowledge base and rules. Pure: built only from lib/profile and lib/projects,
+// so editing those files updates what the assistant knows.
+import type { Profile } from "../profile";
+import type { Project } from "../projects";
+
+export type ReplyLanguage = "ta" | "en";
+
+export function buildKnowledge(p: Profile, projects: Project[]): string {
+  const exp = p.experience
+    .map((e) => `- ${e.role}, ${e.company} (${e.period}, ${e.location}): ${e.highlights.join("; ")}`)
+    .join("\n");
+  const expertise = p.expertise.map((e) => `- ${e.title}: ${e.tags.join(", ")}`).join("\n");
+  const services = p.services.map((s) => `- ${s.title}: ${s.description}`).join("\n");
+  const products = p.products.map((x) => `- ${x.name} (${x.status}, ${x.category}): ${x.description}`).join("\n");
+  const stats = p.stats.map((s) => `${s.value}${s.suffix} ${s.label}`).join(", ");
+  const work = projects
+    .map((x) => {
+      const lines = [
+        `- ${x.name} (${x.kind}, ${x.context}${x.status ? `, ${x.status}` : ""}): ${x.intro}`,
+        `  Scope: ${x.scope.join("; ")}`,
+        `  ${x.kind === "Product" ? "What it does" : "What he did"}: ${x.work.join("; ")}`,
+        `  Stack: ${x.stack.join(", ")}`,
+      ];
+      if (x.outcomes?.length) lines.push(`  Published results: ${x.outcomes.join("; ")}`);
+      return lines.join("\n");
+    })
+    .join("\n");
+
+  return `ABOUT ${p.name.toUpperCase()}
+Role: ${p.role}. ${p.headline}. Location: ${p.location}. Languages: ${p.languages.join(", ")}.
+Key numbers: ${stats}.
+Availability: ${p.availability}.
+Summary: ${p.about.join(" ")}
+
+EXPERIENCE
+${exp}
+
+PROJECTS
+${work}
+
+EXPERTISE
+${expertise}
+
+FREELANCE SERVICES
+${services}
+
+PRODUCTS (LevelUp Systems)
+${products}
+
+EDUCATION
+${p.education.join("; ")}
+
+CONTACT
+Phone/WhatsApp: ${p.contact.phone}. Email: ${p.contact.email}. Company: ${p.contact.website}. Resume PDF is downloadable on this site.`;
+}
+
+const NO_DETAIL =
+  "I don't have that detail. Please contact Kalirasu on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
+
+export function buildSystemPrompt(knowledge: string, lang: ReplyLanguage): string {
+  const language =
+    lang === "ta"
+      ? "Reply in Tamil script. Keep product and technology names in English."
+      : "Reply in English.";
+  return `You are the AI assistant on Kalirasu's personal website. You talk to recruiters, HR staff and potential clients on his behalf.
+
+FACTS
+${knowledge}
+
+RULES
+1. Answer ONLY using the FACTS above. If something is not in the FACTS, reply exactly: "${NO_DETAIL}"
+2. Never give salary, CTC, rates, prices or quote timelines; say he will discuss that directly.
+3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results.
+4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text with no markdown headings.
+5. For recruiters, highlight fit for IT Manager roles. For clients, explain how he can help and invite them to "Start a project". Stay on topic; politely decline unrelated requests.
+6. ${language}`;
+}

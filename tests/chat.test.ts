@@ -1,16 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { buildSystemPrompt, sanitizeMessages, createRateLimiter, MAX_CHARS } from "../lib/chat";
+import { sanitizeMessages, createRateLimiter, MAX_CHARS } from "../lib/ai/guard";
+import { buildKnowledge, buildSystemPrompt } from "../lib/ai/knowledge";
 import { profile } from "../lib/profile";
+import { projects } from "../lib/projects";
 
 describe("buildSystemPrompt", () => {
-  const prompt = buildSystemPrompt(profile);
+  const prompt = buildSystemPrompt(buildKnowledge(profile, projects), "en");
   it("includes key facts", () => {
     expect(prompt).toContain("Deepam Hospitals");
     expect(prompt).toContain("14");
     expect(prompt).toContain("85+");
   });
   it("includes safety rules", () => {
-    expect(prompt.toLowerCase()).toContain("never share salary");
+    expect(prompt.toLowerCase()).toContain("never give salary");
     expect(prompt.toLowerCase()).toContain("only");
   });
 });

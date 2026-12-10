@@ -1,8 +1,10 @@
 import Groq from "groq-sdk";
-import { buildSystemPrompt, createRateLimiter, sanitizeMessages } from "@/lib/chat";
+import { createRateLimiter, sanitizeMessages } from "@/lib/ai/guard";
+import { buildKnowledge, buildSystemPrompt } from "@/lib/ai/knowledge";
 import { profile } from "@/lib/profile";
+import { projects } from "@/lib/projects";
 
-const SYSTEM_PROMPT = buildSystemPrompt(profile);
+const SYSTEM_PROMPT = buildSystemPrompt(buildKnowledge(profile, projects), "en");
 const limit = createRateLimiter(20, 10 * 60 * 1000);
 
 const errorText = (text: string, status: number) =>
