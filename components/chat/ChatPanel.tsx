@@ -11,10 +11,17 @@ const MAX = 1000;
 const chip =
   "inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-snow/85 hover:text-cyan";
 
-type Props = { messages: Msg[]; status: Status; onSend: (text: string) => void; onRetry: () => void };
+type Props = {
+  messages: Msg[];
+  status: Status;
+  onSend: (text: string) => void;
+  onRetry: () => void;
+  /** Words being heard by the mic, shown in the input while listening. */
+  draft?: string;
+};
 
 /** The chat's body: messages, suggestions, quick actions and the input. No network or storage here. */
-export default function ChatPanel({ messages, status, onSend, onRetry }: Props) {
+export default function ChatPanel({ messages, status, onSend, onRetry, draft }: Props) {
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -133,7 +140,7 @@ export default function ChatPanel({ messages, status, onSend, onRetry }: Props) 
         <input
           id="chat-input"
           ref={inputRef}
-          value={input}
+          value={draft ?? input}
           onChange={(e) => setInput(e.target.value.slice(0, MAX))}
           placeholder="Ask in English or தமிழ்…"
           className="min-h-11 flex-1 rounded-full border border-cyan/20 bg-bg/60 px-4 text-sm text-snow placeholder:text-mist focus:border-cyan/60 focus:outline-none"

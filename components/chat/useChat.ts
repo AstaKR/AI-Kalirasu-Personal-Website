@@ -30,8 +30,9 @@ export type ChatHooks = {
   voice?: () => boolean;
   /** Each streamed piece of the answer. */
   onDelta?: (text: string) => void;
-  /** Once per request: true after a full answer, false after a failure or abort. */
-  onSettled?: (ok: boolean) => void;
+  /** Once per request that is still current: true after a full answer, false after a failure
+   *  (with the short failure text to speak, when there is one). */
+  onSettled?: (ok: boolean, failText?: string) => void;
 };
 
 export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
@@ -77,6 +78,7 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
     ctrl.current = controller;
     const live = () => id === gen.current;
     let ok = false;
+    let failText: string | undefined;
     try {
       const res = await fetch(endpoint, {
         method: "POST",
@@ -87,7 +89,8 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
       if (!live()) return;
       if (!res.ok || !res.body) {
         const text = await res.text().catch(() => "");
-        if (live()) apply({ type: "fail", text: text || "The AI is busy right now. Please try again." });
+        failText = text || "The AI is busy right now. Please try again.";
+        if (live()) apply({ type: "fail", text: failText });
       } else {
         let answer = "";
         const { interrupted } = await readStream(res.body, (d) => {
@@ -97,6 +100,7 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
           hooksRef.current.onDelta?.(d);
         });
         if (!live()) return;
+        if (interrupted) failText = INTERRUPTED_TEXT;
         if (interrupted) apply({ type: "fail", text: answer.trim() ? `${answer.trimEnd()}\n\n${INTERRUPTED_TEXT}` : INTERRUPTED_TEXT });
         else if (!answer.trim()) apply({ type: "fail", text: "The AI didn't send an answer. Please try again." });
         else {
@@ -108,7 +112,7 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
       if (!live() || controller.signal.aborted) return;
       apply({ type: "fail", text: "Connection problem. Please try again." });
     } finally {
-      hooksRef.current.onSettled?.(ok);
+      if (live()) hooksRef.current.onSettled?.(ok, ok ? undefined : failText);
     }
     if (!live()) return;
     const next = ref.current.queued;

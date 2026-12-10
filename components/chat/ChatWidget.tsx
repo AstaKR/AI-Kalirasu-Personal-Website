@@ -2,15 +2,57 @@
 
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
 import { syncLock } from "@/lib/motion";
+import type { TwinBridge } from "@/components/twin/useTwin";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, SquarePen, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ChatPanel from "./ChatPanel";
 import { useChat } from "./useChat";
 
+// The digital twin loads only when the panel opens.
+const TwinDock = dynamic(() => import("@/components/twin/TwinDock"), {
+  ssr: false,
+  loading: () => <div className="h-24 border-b border-cyan/15" aria-hidden="true" />,
+});
+
+const PHONE = "(max-width: 639px)";
+const subscribePhone = (cb: () => void) => {
+  const m = window.matchMedia(PHONE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+const isPhone = () => window.matchMedia(PHONE).matches;
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const { messages, status, send, retry, reset } = useChat();
+  const twin = useRef<TwinBridge | null>(null);
+  const [draft, setDraft] = useState("");
+  const onBridge = useCallback((b: TwinBridge | null) => {
+    twin.current = b;
+  }, []);
+  const compact = useSyncExternalStore(subscribePhone, isPhone, () => false);
+  const { messages, status, send, retry, reset } = useChat("/api/chat", {
+    voice: () => twin.current?.voiceOn() ?? false,
+    onDelta: (d) => twin.current?.onDelta(d),
+    onSettled: (ok, failText) => twin.current?.onSettled(ok, failText),
+  });
+  // A new question, a retry or a new chat stops the twin mid-sentence first.
+  const ask = useCallback(
+    (q: string) => {
+      twin.current?.stopSpeech();
+      send(q);
+    },
+    [send],
+  );
+  const again = () => {
+    twin.current?.stopSpeech();
+    retry();
+  };
+  const fresh = () => {
+    twin.current?.stopSpeech();
+    reset();
+  };
 
   // "Ask the AI" buttons across the page open the chat with a question. A question that
   // arrives while an answer is still streaming waits its turn.
@@ -18,11 +60,11 @@ export default function ChatWidget() {
     const handler = (e: Event) => {
       setOpen(true);
       const q = (e as CustomEvent<{ question?: string }>).detail?.question;
-      if (q) send(q);
+      if (q) ask(q);
     };
     window.addEventListener("open-chat", handler);
     return () => window.removeEventListener("open-chat", handler);
-  }, [send]);
+  }, [ask]);
 
   // On phones the panel covers the screen, so the page behind it stops scrolling. The lock
   // follows the breakpoint while open (rotating or widening the window releases it).
@@ -39,7 +81,12 @@ export default function ChatWidget() {
   }, [open]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // If the twin is talking, Escape stops it first; otherwise Escape closes the panel.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (twin.current?.escape() === "stopSpeech") return;
+      setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -70,12 +117,9 @@ export default function ChatWidget() {
             exit={{ opacity: 0, y: 16, scale: 0.97, transition: { duration: 0.15 } }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             data-lenis-prevent
-            className="glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[74svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
+            className="glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[86svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
           >
-            <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-snow to-blue shadow-[0_0_20px_-2px_#19B6FF]">
-                <Bot className="h-6 w-6 text-bg" aria-hidden="true" />
-              </div>
+            <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-3">
               <div className="min-w-0 flex-1">
                 <p className="font-display font-semibold text-snow">Talk to Kalirasu&apos;s AI twin</p>
                 <p className="text-xs text-mist">Answers from my real experience</p>
@@ -83,7 +127,7 @@ export default function ChatWidget() {
               {messages.length > 0 && (
                 <button
                   type="button"
-                  onClick={reset}
+                  onClick={fresh}
                   aria-label="Start a new chat"
                   className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-cyan/20 px-3 text-xs text-snow/85 hover:text-cyan"
                 >
@@ -91,7 +135,8 @@ export default function ChatWidget() {
                 </button>
               )}
             </div>
-            <ChatPanel messages={messages} status={status} onSend={send} onRetry={retry} />
+            <TwinDock onBridge={onBridge} onHeard={ask} onInterim={setDraft} compact={compact} />
+            <ChatPanel messages={messages} status={status} onSend={ask} onRetry={again} draft={draft || undefined} />
           </motion.div>
         )}
       </AnimatePresence>
