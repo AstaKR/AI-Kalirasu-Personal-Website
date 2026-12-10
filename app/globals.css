@@ -293,6 +293,7 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 }
 .project-tab[aria-selected="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 22px -8px #19B6FF; }
 .project-tab[aria-selected="true"] > span:first-child { color: #19B6FF; }
+.project-panel { scroll-margin-top: 88px; }
 .project-h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #19B6FF; }
 @media (min-width: 1024px) {
   .project-switcher { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }

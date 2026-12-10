@@ -51,3 +51,36 @@ export function syncLock(shouldHold: boolean, held: boolean, lock: () => void, u
   if (!shouldHold && held) unlock();
   return shouldHold;
 }
+
+/**
+ * Lets layout-changing work (the pinned scene inserting its spacer) hold back things that
+ * scroll to a measured position (a deep link), so they measure the final layout.
+ */
+export function createLayoutGate() {
+  let n = 0;
+  let waiters: (() => void)[] = [];
+  const flush = () => {
+    if (n > 0) return;
+    const w = waiters;
+    waiters = [];
+    w.forEach((f) => f());
+  };
+  return {
+    hold() {
+      n++;
+      let released = false;
+      return () => {
+        if (released) return;
+        released = true;
+        n--;
+        flush();
+      };
+    },
+    settled(): Promise<void> {
+      return new Promise((resolve) => {
+        waiters.push(resolve);
+        flush();
+      });
+    },
+  };
+}

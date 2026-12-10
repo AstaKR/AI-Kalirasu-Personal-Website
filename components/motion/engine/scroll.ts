@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import type Lenis from "lenis";
-import { createLockCounter } from "@/lib/motion";
+import { createLayoutGate, createLockCounter } from "@/lib/motion";
 
 let lenis: Lenis | null = null;
 let stPromise: Promise<typeof import("gsap/ScrollTrigger").ScrollTrigger> | null = null;
@@ -50,3 +50,9 @@ export function loadScrollTrigger() {
   }
   return stPromise.catch(() => null);
 }
+
+const layoutGate = createLayoutGate();
+/** Hold while changing page layout; call the returned function when done. */
+export const holdLayout = () => layoutGate.hold();
+/** Resolves once no layout change is in progress. */
+export const layoutSettled = () => layoutGate.settled();

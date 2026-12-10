@@ -16,5 +16,8 @@ export function scrollToProject(id: string) {
   if (!el) return;
   const lenis = getLenis();
   if (lenis) lenis.scrollTo(el, { offset: -88 });
-  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  else {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
 }

@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { canPin, fitsPin, pinLength, sceneIndex } from "@/lib/motion";
 import { useMotionPrefs } from "../useMotionPrefs";
 import { afterLoadIdle, saveDataOn } from "./idle";
-import { loadScrollTrigger } from "./scroll";
+import { holdLayout, loadScrollTrigger } from "./scroll";
 
 type Trigger = { kill: (revert?: boolean) => void };
 
@@ -49,6 +49,15 @@ export function PinnedScene({ steps, labels, children }: { steps: number; labels
       if (fill) fill.style.transform = "";
     };
     const setup = async () => {
+      // Deep links further down wait for this, so they measure the page with the pin spacer in place.
+      const release = holdLayout();
+      try {
+        await build(); // ScrollTrigger inserts the pin spacer synchronously inside build()
+      } finally {
+        release();
+      }
+    };
+    const build = async () => {
       const ST = await loadScrollTrigger();
       if (!ST || disposed || trigger || !canPin(env(), innerWidth, innerHeight)) return;
       el.querySelectorAll<HTMLElement>("[data-reveal]").forEach((r) => (r.dataset.shown = ""));

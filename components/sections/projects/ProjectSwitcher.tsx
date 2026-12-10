@@ -5,6 +5,7 @@ import { Check, ExternalLink } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AskButton } from "@/components/design/AskButton";
 import { afterLoadIdle } from "@/components/motion/engine/idle";
+import { layoutSettled } from "@/components/motion/engine/scroll";
 import { workHeading, type Project } from "@/lib/projects";
 import { scrollToProject, SELECT_EVENT } from "./select";
 
@@ -24,7 +25,11 @@ export function ProjectSwitcher({ projects }: { projects: Project[] }) {
       if (i < 0) return;
       setActive(i);
       // The browser's own jump found a hidden panel; land on it once the pinned scene above has settled.
-      if (scroll) cancelIdle = afterLoadIdle(() => scrollToProject(id));
+      if (scroll)
+        cancelIdle = afterLoadIdle(async () => {
+          await layoutSettled(); // the pinned scene above may still be inserting its spacer
+          scrollToProject(id);
+        });
     };
     fromHash(true);
     const onHash = () => fromHash(false);
