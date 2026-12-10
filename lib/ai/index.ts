@@ -81,7 +81,8 @@ export async function chatStream({
         }),
       ]);
     } catch (err) {
-      if (err instanceof ProviderError) breaker.trip(id, err.status);
+      // Only Hugging Face is paused: its free credit runs out. Groq keeps today's behaviour (one failed request, no pause).
+      if (err instanceof ProviderError && id === "hf") breaker.trip(id, err.status);
       first = undefined;
     } finally {
       clearTimeout(timer);

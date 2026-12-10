@@ -4,6 +4,8 @@ export type ChatMessage = { role: "user" | "assistant"; content: string };
 
 export const MAX_CHARS = 1000;
 export const MAX_HISTORY = 10;
+/** Earlier answers can be longer than a question; they are trimmed, never rejected. */
+export const MAX_ANSWER_CHARS = 2000;
 
 export function sanitizeMessages(raw: unknown): ChatMessage[] | null {
   if (!Array.isArray(raw) || raw.length === 0) return null;
@@ -12,8 +14,8 @@ export function sanitizeMessages(raw: unknown): ChatMessage[] | null {
     if (!m || typeof m !== "object") return null;
     const { role, content } = m as { role?: unknown; content?: unknown };
     if ((role !== "user" && role !== "assistant") || typeof content !== "string") return null;
-    if (content.length > MAX_CHARS) return null;
-    msgs.push({ role, content });
+    if (role === "user" && content.length > MAX_CHARS) return null;
+    msgs.push({ role, content: role === "assistant" ? content.slice(0, MAX_ANSWER_CHARS) : content });
   }
   const last = msgs[msgs.length - 1];
   if (last.role !== "user" || last.content.trim() === "") return null;

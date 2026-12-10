@@ -54,7 +54,8 @@ export function chatReducer(state: State, action: Action): State {
     case "dequeue":
       return { messages: state.messages, status: state.status };
     case "load":
-      return { ...initialChat, messages: action.messages };
+      // A restored conversation that ended in an error (e.g. an answer cut off by a reload) can be retried.
+      return { messages: action.messages, status: action.messages.at(-1)?.error ? "error" : "idle" };
   }
 }
 
