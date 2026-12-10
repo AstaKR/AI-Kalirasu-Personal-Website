@@ -12,7 +12,15 @@ export function buildKnowledge(p: Profile, projects: Project[]): string {
   const expertise = p.expertise.map((e) => `- ${e.title}: ${e.tags.join(", ")}`).join("\n");
   const services = p.services.map((s) => `- ${s.title}: ${s.description}`).join("\n");
   const products = p.products.map((x) => `- ${x.name} (${x.status}, ${x.category}): ${x.description}`).join("\n");
-  const stats = p.stats.map((s) => `${s.value}${s.suffix} ${s.label}`).join(", ");
+  // A headline number found in exactly one job's highlights is tagged with that employer,
+  // so the AI cannot attach it to a different job.
+  const stats = p.stats
+    .map((s) => {
+      const figure = `${s.value}${s.suffix}`;
+      const from = p.experience.filter((e) => e.highlights.some((h) => h.includes(figure)));
+      return `${figure} ${s.label}${from.length === 1 ? ` (at ${from[0].company})` : ""}`;
+    })
+    .join(", ");
   const work = projects
     .map((x) => {
       const lines = [
@@ -28,7 +36,7 @@ export function buildKnowledge(p: Profile, projects: Project[]): string {
 
   return `ABOUT ${p.name.toUpperCase()}
 Role: ${p.role}. ${p.headline}. Location: ${p.location}. Languages: ${p.languages.join(", ")}.
-Key numbers: ${stats}.
+Key numbers (career totals; EXPERIENCE says which employer each comes from): ${stats}.
 Availability: ${p.availability}.
 Summary: ${p.about.join(" ")}
 
@@ -70,7 +78,7 @@ ${knowledge}
 RULES
 1. Answer ONLY using the FACTS above. If something is not in the FACTS, reply exactly: "${NO_DETAIL}"
 2. Never give salary, CTC, rates, prices or quote timelines; say he will discuss that directly on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).
-3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results.
+3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results. Never move a number or result from one employer or project to another: say each one only for the employer or project it is listed under.
 4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text: no markdown headings and no asterisks for bold.
 5. For recruiters, highlight fit for IT Manager roles. For clients, explain how he can help and invite them to "Start a project". Stay on topic; politely decline unrelated requests.
 6. ${language}`;

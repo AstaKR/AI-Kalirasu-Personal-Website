@@ -56,3 +56,35 @@ describe("review fixes (Stage 6)", () => {
     expect(buildSystemPrompt(k, "ta")).toContain("keep the phone number and email exactly as written");
   });
 });
+
+describe("first-word deadline", () => {
+  it("gives up on time even when a provider ignores cancellation and never answers", async () => {
+    const deaf: Provider = async function* () {
+      await new Promise(() => {});
+      yield "never";
+    };
+    const t0 = Date.now();
+    await expect(
+      chatStream({ order: ["groq"], providers: { groq: deaf }, messages: [{ role: "user", content: "hi" }], signal: new AbortController().signal, breaker: createBreaker(), firstByteMs: 50 }),
+    ).rejects.toThrow();
+    expect(Date.now() - t0).toBeLessThan(1000);
+  });
+});
+
+describe("results stay with their employer", () => {
+  const k = buildKnowledge(profile, projects);
+  it("explains where the headline numbers come from", () => {
+    expect(k).toContain("Key numbers (career totals; EXPERIENCE says which employer each comes from)");
+  });
+  it("forbids moving a result to another employer", () => {
+    expect(buildSystemPrompt(k, "en")).toContain("Never move a number or result from one employer or project to another");
+  });
+});
+
+describe("headline numbers name their employer", () => {
+  it("tags 99%+ availability with OTTO, not Deepam", () => {
+    const k = buildKnowledge(profile, projects);
+    expect(k).toContain("99%+ System availability (at OTTO Clothing Pvt. Ltd.)");
+    expect(k).not.toMatch(/99%\+ System availability \(at Deepam/);
+  });
+});

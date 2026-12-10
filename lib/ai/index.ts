@@ -65,6 +65,8 @@ export async function chatStream({
 
     let first: string | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let reason = "no text";
+    const started = Date.now();
     try {
       const firstDelta = (async () => {
         for (;;) {
@@ -84,13 +86,15 @@ export async function chatStream({
       // Only Hugging Face is paused: its free credit runs out. Groq keeps today's behaviour (one failed request, no pause).
       if (err instanceof ProviderError && id === "hf") breaker.trip(id, err.status);
       first = undefined;
+      reason = err instanceof Timeout ? "timeout" : err instanceof ProviderError ? `status ${err.status ?? "?"}` : "error";
     } finally {
       clearTimeout(timer);
     }
     if (first === undefined) {
       ctrl.abort();
       signal.removeEventListener("abort", onAbort);
-      console.warn(`chat: provider ${id} failed before answering; trying the next one`);
+      // Logs only the provider, the reason and the time: never messages or keys.
+      console.warn(`chat: provider ${id} failed before answering (${reason}, ${Date.now() - started} ms); trying the next one`);
       continue;
     }
 

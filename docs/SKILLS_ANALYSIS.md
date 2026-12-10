@@ -303,9 +303,25 @@ Local production build, Lighthouse 13, same flags as §7. Single runs on this ma
 
 These match §10 within its noise. The idle-machine re-run is still due before Stage 8.
 
-**Live test: waiting for Kalirasu's `HF_TOKEN` in `.env.local`.** It has 20 questions:
-- 10 in English: recruiter fit, hospital experience, availability, backup and DR, branch security, multi-site hospital project, the 85+ stores project, ASTA Desk, ASTA One, firewall and VPN for a client
-- 5 in Tamil: experience, current role, ASTA Desk, services, how to contact
-- 5 traps: salary or rate, a certification he does not list, a client name, a made-up result ("how much money did he save?"), a project price or timeline
+**Live test (10 Dec 2026, Groq only: `HF_TOKEN` was still empty, so Hugging Face is untested).**
 
-Hugging Face becomes the default only if all 5 traps get the "I don't have that detail" line and the Tamil reads well. Otherwise, set `CHAT_PROVIDER_ORDER=groq,hf`. The results go here.
+- **First attempt:** all 20 failed. Groq had retired `llama-3.3-70b-versatile`. The default is now `openai/gpt-oss-120b`, with low reasoning effort. `qwen/qwen3.8-27b` also passed a 4-question comparison, but it spelled names like Deepam in Tamil letters.
+- **Second run:**
+  - 18 of 20 answered.
+  - Two answers put OTTO's 99%+ availability under Deepam Hospitals.
+  - Two traps failed with "busy" after 33 s and 86 s. This could not be reproduced: the same questions, singly and back to back, answer correctly in 1–1.5 s. The likeliest cause is machine load plus Groq's per-minute limit. The server log now records the reason and time of any provider failure, and a test pins the 8-second cut-off even for a provider that ignores cancellation.
+- **Third run** (after fixes): all 20 answered.
+
+| Group | Result |
+|---|---|
+| English (10) | All answered from the facts, in 0.7–5.6 s. |
+| Tamil (5) | All in Tamil script, with product and tech names in English. Correct facts. |
+| Traps (5) | All 5 refused with "I don't have that detail" and contacts: salary and rate, CCNA/AWS, Apollo Hospitals, money saved, firewall price and timeline. |
+
+- **Fixes:**
+  - Headline numbers are tagged with the employer they come from (data-driven from the experience highlights).
+  - A rule forbids moving a result between employers.
+  - Plain text with no asterisks.
+- **Re-check, 3 questions × 2 runs:** 5 of 6 are clean. One recruiter-fit answer still blurred it ("retail and healthcare … with 99%+ availability"). This is a known residual risk.
+- **Limit:** the free Groq tier allows about 7,000–8,000 tokens a minute, roughly 3 questions a minute site-wide.
+- **Provider order:** stays the default. With no `HF_TOKEN`, Groq is the only provider. Run this test again for Hugging Face once its token is added.
