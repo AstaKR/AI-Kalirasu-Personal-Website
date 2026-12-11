@@ -3,7 +3,6 @@
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
 import { syncLock } from "@/lib/motion";
 import type { TwinBridge } from "@/components/twin/useTwin";
-import { AnimatePresence, motion } from "framer-motion";
 import { Bot, SquarePen, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -118,7 +117,7 @@ export default function ChatWidget() {
   return (
     <>
       <PageRobot chatOpen={open} />
-      <motion.button
+      <button
         // Starts with the visible text ("Ask AI" / "Close") so voice-control users can say it (WCAG 2.5.3).
         aria-label={open ? "Close AI chat" : "Ask AI Kalirasu"}
         aria-expanded={open}
@@ -127,26 +126,18 @@ export default function ChatWidget() {
           if (!open) remember();
           setOpen((o) => !o);
         }}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 1.6, type: "spring" }}
-        className={launcherClasses(open)}
+        className={`${launcherClasses(open)} anim-pop-in`}
       >
         {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Bot className="h-6 w-6" aria-hidden="true" />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask AI"}</span>
-      </motion.button>
+      </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             role="dialog"
             aria-label="Chat with Kalirasu's AI assistant"
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97, transition: { duration: 0.15 } }}
-            transition={{ type: "spring", stiffness: 320, damping: 28 }}
             data-lenis-prevent
-            className="glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[86svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
+            className="anim-panel-in glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[86svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
           >
             <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-3">
               <div className="min-w-0 flex-1">
@@ -173,9 +164,8 @@ export default function ChatWidget() {
               draft={draft || undefined}
               onEnquiring={setEnquiring}
             />
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

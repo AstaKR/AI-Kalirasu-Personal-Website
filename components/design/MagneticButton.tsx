@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import type { PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 import { useMotionPrefs } from "@/components/motion/useMotionPrefs";
 import { Button, type ButtonProps } from "./Button";
 
@@ -13,21 +12,22 @@ const MAX = 8;
  */
 export function MagneticButton(props: ButtonProps) {
   const { rich } = useMotionPrefs();
-  const x = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
-  const y = useSpring(useMotionValue(0), { stiffness: 250, damping: 18 });
-
+  const wrap = useRef<HTMLSpanElement>(null);
+  const move = (x: number, y: number) => {
+    if (wrap.current) wrap.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
   const onMove = (e: PointerEvent<HTMLSpanElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    x.set(((e.clientX - r.left) / r.width - 0.5) * 2 * MAX);
-    y.set(((e.clientY - r.top) / r.height - 0.5) * 2 * MAX);
-  };
-  const reset = () => {
-    x.set(0);
-    y.set(0);
+    move(((e.clientX - r.left) / r.width - 0.5) * 2 * MAX, ((e.clientY - r.top) / r.height - 0.5) * 2 * MAX);
   };
   return (
-    <motion.span className="inline-flex" style={{ x, y }} onPointerMove={rich ? onMove : undefined} onPointerLeave={rich ? reset : undefined}>
+    <span
+      ref={wrap}
+      className="inline-flex transition-transform duration-200 ease-out"
+      onPointerMove={rich ? onMove : undefined}
+      onPointerLeave={rich ? () => move(0, 0) : undefined}
+    >
       <Button {...props} />
-    </motion.span>
+    </span>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useScrollFrame } from "@/components/motion/useScrollFrame";
+import { pageProgress } from "@/lib/scrollMath";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/design";
 import { AskIcon, navItems, openChat, useActiveSection } from "@/components/nav";
@@ -13,8 +14,12 @@ const ids = navItems.map((n) => n.id);
 const TAGLINE = "Beyond IT. Beyond Boundaries.";
 
 export default function Navbar() {
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
+  const bar = useRef<HTMLDivElement>(null);
+  const updateBar = useCallback(() => {
+    const d = document.documentElement;
+    if (bar.current) bar.current.style.transform = `scaleX(${pageProgress(window.scrollY, d.scrollHeight, window.innerHeight)})`;
+  }, []);
+  useScrollFrame(updateBar);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useActiveSection(ids);
@@ -32,7 +37,7 @@ export default function Navbar() {
         scrolled ? "bg-bg/90 md:pointer-fine:bg-bg/75 md:pointer-fine:backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <motion.div style={{ scaleX: progress }} className="absolute bottom-0 left-0 h-px w-full origin-left bg-gradient-to-r from-cyan via-blue to-cyan" />
+      <div ref={bar} style={{ transform: "scaleX(0)" }} className="absolute bottom-0 left-0 h-px w-full origin-left transition-transform duration-150 ease-out bg-gradient-to-r from-cyan via-blue to-cyan" />
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1500px] items-center gap-4 px-4 lg:px-6">
         {/* No aria-label: the accessible name must contain the visible text (WCAG 2.5.3). */}
         <a href="#top" className="relative shrink-0 py-2 pr-10">
@@ -83,7 +88,6 @@ export default function Navbar() {
 }
 
 function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
-  const reduce = useReducedMotion();
   const toggle = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
@@ -148,18 +152,14 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
       </button>
 
       {typeof document !== "undefined" && createPortal(
-      <AnimatePresence>
-        {open && (
-          <motion.div
+        open && (
+          <div
             ref={sheet}
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[70] flex flex-col bg-bg px-6 pb-8 pt-4 xl:hidden"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.2 } }}
+            className="anim-fade-in fixed inset-0 z-[70] flex flex-col bg-bg px-6 pb-8 pt-4 xl:hidden"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_400px_at_80%_0%,rgba(21,101,255,0.25),transparent_70%)]" />
             <div className="relative flex h-14 items-center justify-between">
@@ -178,12 +178,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
 
             <ul className="relative mt-8 flex flex-col gap-1">
               {navItems.map(({ id, label, icon: Ic }, i) => (
-                <motion.li
-                  key={id}
-                  initial={reduce ? false : { opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * i + 0.05, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
+                <li key={id} className="anim-slide-in" style={{ animationDelay: `${0.04 * i + 0.05}s` }}>
                   <a
                     href={`#${id}`}
                     onClick={close}
@@ -192,7 +187,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
                     <Ic className="h-6 w-6 text-cyan" strokeWidth={1.6} aria-hidden="true" />
                     {label}
                   </a>
-                </motion.li>
+                </li>
               ))}
             </ul>
 
@@ -214,9 +209,8 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
               </div>
               <p className="eyebrow mt-6 text-center">{TAGLINE}</p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>,
+          </div>
+        ),
         document.body,
       )}
     </>

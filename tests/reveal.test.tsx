@@ -47,7 +47,7 @@ describe("SectionHeading and Section", () => {
 describe("MagneticButton", () => {
   it("always renders the same wrapper on the server", () => {
     const out = html(<MagneticButton href="#a">Go</MagneticButton>);
-    expect(out).toMatch(/^<span class="inline-flex"/);
+    expect(out).toMatch(/^<span class="inline-flex[ "]/);
     expect(out).toContain('href="#a"');
   });
 });
