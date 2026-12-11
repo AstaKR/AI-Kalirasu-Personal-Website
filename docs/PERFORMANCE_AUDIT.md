@@ -51,7 +51,7 @@ hospital manager on an office laptop feels as lag on the first click or scroll.
 | P4 | Medium | **Five separate WebGL scenes** (each with its own context, render loop and memory) | `<Canvas>` in `RobotScene.tsx`, `NetworkGlobe.tsx`, `ParticleField.tsx`, `Robot3D.tsx`, `Fox3D.tsx`; panel globe and robot at `components/sections/Panels.tsx:42,100` | `components/three/*`, `components/robot/*` | Keep hero particles, the page robot (wide screens) and the fox (chat). Replace the two decorative panel scenes with SVG/CSS animations. Pause off-screen scenes (`frameloop="demand"`) | M |
 | P5 | Medium | **Hydration work for a mostly static page.** Many sections are client components for small effects (reveals, counters) | 194 KB HTML with a large RSC payload; 14 motion components | `components/motion/*`, `components/sections/*` | Keep sections as server components; put effects in small client islands or CSS (`animation-timeline: view()` with a fallback) | M |
 | P6 | Low | **Lenis smooth scrolling runs a frame loop** on every page | `new Lenis(...)` at `components/motion/engine/SmoothScroll.tsx:12` | same | Enable only for mouse-wheel desktops and not with reduced motion; native scroll on touch | S |
-| P7 | Low | **Hero image 250 KB** | `public/hero.webp` | `components/sections/hero/HeroPlate.tsx:38–40` | Export an AVIF/WebP at 1600 px width and quality ~70 (likely ~120 KB); `next/image` already serves sizes | S |
+| P7 | ~~Low~~ Not an issue | ~~Hero image 250 KB~~. **Corrected:** Vercel's image service already resizes it; phones download a 38 KB WebP (`/_next/image?url=/hero.webp&w=750`) | Lighthouse network log | — | None needed | — |
 
 ## 4. Expected result
 
