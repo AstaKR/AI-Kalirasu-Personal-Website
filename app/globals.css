@@ -136,10 +136,9 @@ body {
 /* ---------- Desktop-only effects (wide screen + mouse) ---------- */
 @media (min-width: 768px) and (pointer: fine) {
   @layer components {
+    /* No backdrop blur: on 30 panels it cost noticeable paint time for little visible effect. */
     .glass {
-      background: linear-gradient(160deg, rgba(16, 40, 86, 0.55), rgba(10, 20, 46, 0.7));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(160deg, rgba(16, 40, 86, 0.62), rgba(10, 20, 46, 0.78));
     }
   }
 }
