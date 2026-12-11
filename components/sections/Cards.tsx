@@ -1,7 +1,9 @@
 import { Icon } from "@/components/icons";
 import { GlassTile, Section, SectionHeading } from "@/components/design";
 import { Reveal } from "@/components/motion/Reveal";
+import Link from "next/link";
 import { profile, whatsappLink } from "@/lib/profile";
+import { serviceSlug } from "@/lib/seo";
 
 export function Services() {
   return (
@@ -29,15 +31,23 @@ export function Services() {
                     </span>
                   ))}
                 </div>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-4">
+                <Link
+                  href={`/services/${serviceSlug(c.title)}`}
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-snow/85 hover:text-cyan"
+                >
+                  Learn more<span className="sr-only">: {c.title}</span>
+                </Link>
                 <a
                   href={whatsappLink(`Hi Kalirasu, I saw your website. I need help with: ${c.title}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-11 items-center gap-1 pt-4 text-sm font-semibold text-cyan hover:text-snow"
+                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-cyan hover:text-snow"
                 >
                   Start a project <span aria-hidden="true">→</span>
                   <span className="sr-only">: {c.title}</span>
                 </a>
+                </div>
               </GlassTile>
             </Reveal>
           </li>

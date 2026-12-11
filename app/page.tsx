@@ -15,10 +15,14 @@ import { Services } from "@/components/sections/Cards";
 import Products from "@/components/sections/Products";
 import Projects from "@/components/sections/Projects";
 import { Contact, Hire } from "@/components/sections/Hire";
+import { toJsonLdScript } from "@/lib/jsonld";
+import { businessJsonLd } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 
 export default function Home() {
   return (
     <MotionProvider>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(businessJsonLd(siteUrl)) }} />
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2">
         Skip to content
       </a>
