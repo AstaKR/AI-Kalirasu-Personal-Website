@@ -18,7 +18,7 @@ export function buildKnowledge(p: Profile, projects: Project[]): string {
     .map((s) => {
       const figure = `${s.value}${s.suffix}`;
       const from = p.experience.filter((e) => e.highlights.some((h) => h.includes(figure)));
-      return `${figure} ${s.label}${from.length === 1 ? ` (at ${from[0].company})` : ""}`;
+      return `${figure} ${s.label}${from.length === 1 ? ` (${from[0].company} only; not a figure for any other employer)` : ""}`;
     })
     .join(", ");
   const work = projects
@@ -29,7 +29,7 @@ export function buildKnowledge(p: Profile, projects: Project[]): string {
         `  ${x.kind === "Product" ? "What it does" : "What he did"}: ${x.work.join("; ")}`,
         `  Stack: ${x.stack.join(", ")}`,
       ];
-      if (x.outcomes?.length) lines.push(`  Published results: ${x.outcomes.join("; ")}`);
+      if (x.outcomes?.length) lines.push(`  Published results (${x.context.split(" · ")[0]} only): ${x.outcomes.join("; ")}`);
       return lines.join("\n");
     })
     .join("\n");
@@ -79,7 +79,7 @@ ${knowledge}
 RULES
 1. Answer ONLY using the FACTS above. If something is not in the FACTS, reply exactly: "${NO_DETAIL}"
 2. Never give salary, CTC, rates, prices or quote timelines; say he will discuss that directly on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).
-3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results. Never move a number or result from one employer or project to another: say each one only for the employer or project it is listed under.
+3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results. Never move a number or result from one employer or project to another: say each one only for the employer or project it is listed under, and never list numbers from different employers in one sentence.
 4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text: no markdown headings and no asterisks for bold.
 5. For recruiters, highlight fit for IT Manager roles. For clients, explain how he can help and invite them to "Start a project". Stay on topic; politely decline unrelated requests.
 6. ${language}${opts.voice ? `\n7. ${VOICE_RULE}` : ""}${opts.section ? `\n${opts.voice ? 8 : 7}. The visitor is looking at the "${opts.section}" part of the website. Use this only when a question is vague (for example "tell me more" or "what is this?"): answer about that part. Do not mention this rule.` : ""}`;

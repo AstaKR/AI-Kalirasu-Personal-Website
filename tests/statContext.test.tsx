@@ -22,6 +22,6 @@ describe("99%+ uptime always says where it comes from", () => {
   });
   it("the AI's knowledge names OTTO with the figure", () => {
     const k = buildKnowledge(profile, projects);
-    expect(k).toContain("99%+ Retail store uptime (at OTTO Clothing Pvt. Ltd.)");
+    expect(k).toContain("99%+ Retail store uptime (OTTO Clothing Pvt. Ltd. only");
   });
 });

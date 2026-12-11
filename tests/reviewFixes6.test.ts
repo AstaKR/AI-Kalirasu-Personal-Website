@@ -84,7 +84,7 @@ describe("results stay with their employer", () => {
 describe("headline numbers name their employer", () => {
   it("tags 99%+ availability with OTTO, not Deepam", () => {
     const k = buildKnowledge(profile, projects);
-    expect(k).toContain("99%+ Retail store uptime (at OTTO Clothing Pvt. Ltd.)");
-    expect(k).not.toMatch(/99%\+ Retail store uptime \(at Deepam/);
+    expect(k).toContain("99%+ Retail store uptime (OTTO Clothing Pvt. Ltd. only");
+    expect(k).not.toMatch(/99%\+ Retail store uptime \(Deepam/);
   });
 });
