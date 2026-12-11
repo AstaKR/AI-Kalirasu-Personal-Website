@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
 import { introBootScript } from "@/lib/heroIntro";
 import { personJsonLd, toJsonLdScript } from "@/lib/jsonld";
-import { siteUrl } from "@/lib/site";
+import { searchVerification, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "Freelance IT consultant Chennai",
   ],
   alternates: { canonical: "/" },
+  verification: searchVerification(),
   openGraph: {
     title: "Kalirasu K | IT Manager",
     description: "Healthcare & multi-site IT: 14 hospital branches, 85+ stores. Hire me or start a project.",
