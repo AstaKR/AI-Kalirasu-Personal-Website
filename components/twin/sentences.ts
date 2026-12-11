@@ -1,13 +1,15 @@
 // Turns a streaming answer into short sentences the browser voice can speak one by one.
 // Short utterances matter: Chrome cuts off speech that runs longer than about 15 seconds.
 
+import { plainText } from "@/lib/plainText";
+
 const MAX = 180;
 // A sentence ends at . ? ! । followed by whitespace, or at a line break.
 const END = /([.?!।])(?=\s)|\n/;
 const BULLET = /^\s*(?:[-•*]|\d+\.)\s+/;
 
 function clean(s: string): string {
-  return s.replace(BULLET, "").replace(/\s+/g, " ").trim();
+  return plainText(s).replace(BULLET, "").replace(/\s+/g, " ").trim();
 }
 
 function splitLong(s: string): string[] {

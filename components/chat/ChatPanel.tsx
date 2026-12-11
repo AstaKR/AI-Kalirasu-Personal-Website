@@ -7,6 +7,7 @@ import { emailLink, profile, whatsappLink } from "@/lib/profile";
 import type { Msg, Status } from "./chatState";
 import { suggestionGroups } from "./suggestions";
 import ProjectEnquiry from "./ProjectEnquiry";
+import { plainText } from "@/lib/plainText";
 
 const MAX = 1000;
 const chip =
@@ -93,7 +94,7 @@ export default function ChatPanel({ messages, status, onSend, onRetry, draft, on
                     : "border border-cyan/10 bg-white/5 text-snow/90"
               }`}
             >
-              {m.content || (
+              {(m.role === "assistant" ? plainText(m.content) : m.content) || (
                 <span className="inline-flex gap-1" role="status" aria-label="AI is typing">
                   <Dot />
                   <Dot d={0.15} />
