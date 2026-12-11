@@ -99,7 +99,7 @@ describe("browser voice", () => {
     const p = v.speak("A long sentence.", "en");
     await vi.waitFor(() => expect(spoken).toHaveLength(1));
     v.stop();
-    await expect(p).resolves.toBeUndefined();
+    await expect(p).resolves.toBe(false);
   });
 });
 

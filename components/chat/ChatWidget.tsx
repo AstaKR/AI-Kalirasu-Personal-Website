@@ -40,13 +40,13 @@ export default function ChatWidget() {
   // A new question, a retry or a new chat stops the twin mid-sentence first.
   const ask = useCallback(
     (q: string) => {
-      twin.current?.stopSpeech();
+      twin.current?.restart();
       send(q);
     },
     [send],
   );
   const again = () => {
-    twin.current?.stopSpeech();
+    twin.current?.restart();
     retry();
   };
   const fresh = () => {

@@ -15,6 +15,7 @@ import { createBrowserVoice, type TwinVoice } from "./voice";
 export const GREETING_TEXT =
   "Hi! I'm Kalirasu's AI assistant. Ask me about his experience, his projects or how he can help you.";
 const TAMIL_NOTE = "This device has no Tamil voice, so Tamil answers are shown as text.";
+export const NO_VOICE_NOTE = "This device has no voice for this, so answers are shown as text.";
 
 type Queue = ReturnType<typeof createSentenceQueue>;
 
@@ -27,6 +28,8 @@ export type TwinBridge = {
   onDelta(text: string): void;
   onSettled(ok: boolean, failText?: string): void;
   stopSpeech(): void;
+  /** A new question or retry is starting: speak its answer even after an earlier stop. */
+  restart(): void;
   escape(): "stopSpeech" | "close";
 };
 
@@ -53,7 +56,12 @@ export function useTwin(opts: Opts) {
   return { state, caption, listenerSupported, ...api };
 }
 
-function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: string) => void) {
+export function createTwinController(
+  dispatch: Dispatch<TwinEvent>,
+  setCaption: (text: string) => void,
+  makeVoice: () => TwinVoice | null = () =>
+    typeof window !== "undefined" && "speechSynthesis" in window ? createBrowserVoice() : null,
+) {
   // The latest state and callbacks from the component, kept current by an effect.
   const live: { state: TwinState; opts: Opts } = { state: initialTwin, opts: { onHeard() {}, onInterim() {} } };
   const mouth = createMouth();
@@ -66,6 +74,10 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
   let greeting: { stop(): void } | null = null;
   let listener: Listener | null = null;
   let danceAfter = false;
+  // Set when the visitor stops the speech; the rest of that answer stays silent.
+  let silenced = false;
+  // Set once the device turns out to have no voice at all.
+  let noVoice = false;
   let danceTimer: ReturnType<typeof setTimeout> | undefined;
 
   const dance = () => {
@@ -75,9 +87,9 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
   };
 
   const getVoice = () => {
-    if (!voice && typeof window !== "undefined" && "speechSynthesis" in window) {
-      voice = createBrowserVoice();
-      voice.onWord(() => mouth.word(now()));
+    if (!voice) {
+      voice = makeVoice();
+      voice?.onWord(() => mouth.word(now()));
     }
     return voice;
   };
@@ -97,6 +109,7 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
   };
 
   const stopSpeech = () => {
+    silenced = true;
     const wasGreeting = live.state.phase === "greeting";
     halt();
     if (wasGreeting) dispatch({ type: "greetingEnd" });
@@ -105,7 +118,7 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
 
   const enqueue = (sentence: string) => {
     const v = getVoice();
-    if (!v) return;
+    if (!v || silenced || noVoice) return;
     const lang = detectLanguage(sentence);
     if (lang === "ta" && !v.available("ta")) {
       dispatch({ type: "note", text: TAMIL_NOTE });
@@ -115,7 +128,14 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
     pending++;
     dispatch({ type: "speak" });
     chain = chain
-      .then(() => (my === gen ? v.speak(sentence, lang) : undefined))
+      .then(async () => {
+        if (my !== gen || noVoice) return;
+        const spoken = await v.speak(sentence, lang);
+        if (!spoken && my === gen && !v.available("en") && !v.available("ta")) {
+          noVoice = true;
+          dispatch({ type: "note", text: NO_VOICE_NOTE });
+        }
+      })
       .finally(() => {
         if (my !== gen) return;
         pending--;
@@ -202,9 +222,11 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
     mouth: () => mouth.value(now()),
     bridge: {
       voiceOn: () => live.state.voiceOn,
-      onDelta: (d: string) => routeDelta(queue, live.state.voiceOn, d).forEach(enqueue),
+      onDelta: (d: string) => {
+        if (!silenced) routeDelta(queue, live.state.voiceOn, d).forEach(enqueue);
+      },
       onSettled: (ok: boolean, failText?: string) => {
-        if (!live.state.voiceOn) return;
+        if (!live.state.voiceOn || silenced) return;
         if (ok) {
           danceAfter = true;
           queue.flush().forEach(enqueue);
@@ -215,10 +237,18 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
           return;
         }
         halt();
-        if (failText) enqueue(failText);
+        if (failText) {
+          const q = createSentenceQueue();
+          [...q.push(failText), ...q.flush()].forEach(enqueue);
+        }
         else dispatch({ type: "stop" });
       },
       stopSpeech,
+      restart: () => {
+        halt();
+        silenced = false;
+        dispatch({ type: "stop" });
+      },
       escape: () => {
         if (live.state.phase === "listening") {
           listener?.stop();

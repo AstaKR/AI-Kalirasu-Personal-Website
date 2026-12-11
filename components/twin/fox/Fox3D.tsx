@@ -6,7 +6,7 @@
 // (CC BY 4.0), glTF conversion by AsoboStudio and scurest (CC BY 4.0).
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Suspense, useRef, useState } from "react";
+import { Component, Suspense, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { foxPose, type FoxClip, type FoxMode } from "./foxMotion";
 
@@ -33,7 +33,15 @@ function webglOk(): boolean {
   }
 }
 
-function FoxModel({ mode, talk, reduced }: { mode: FoxMode; talk: () => number; reduced: boolean }) {
+function FoxModel({
+  mode,
+  talk,
+  reduced,
+}: {
+  mode: FoxMode;
+  talk: () => number;
+  reduced: boolean;
+}) {
   const { scene, animations } = useGLTF(FOX_URL);
   const group = useRef<THREE.Group>(null);
   const rig = useRef<Rig | null>(null);
@@ -43,9 +51,13 @@ function FoxModel({ mode, talk, reduced }: { mode: FoxMode; talk: () => number; 
       const mixer = new THREE.AnimationMixer(scene);
       rig.current = {
         mixer,
-        actions: Object.fromEntries(animations.map((c) => [c.name, mixer.clipAction(c)])),
+        actions: Object.fromEntries(
+          animations.map((c) => [c.name, mixer.clipAction(c)]),
+        ),
         head: scene.getObjectByName("b_Head_05"),
-        tail: ["b_Tail01_012", "b_Tail02_013", "b_Tail03_014"].map((n) => scene.getObjectByName(n)).filter((o) => !!o),
+        tail: ["b_Tail01_012", "b_Tail02_013", "b_Tail03_014"]
+          .map((n) => scene.getObjectByName(n))
+          .filter((o) => !!o),
         clip: null,
         mode,
         modeAt: state.clock.elapsedTime,
@@ -88,38 +100,80 @@ function FoxModel({ mode, talk, reduced }: { mode: FoxMode; talk: () => number; 
   );
 }
 
-type Props = { mode: FoxMode; talk: () => number; height: number; reduced: boolean };
+/** If the model or WebGL fails while loading or drawing, show the still image instead of
+ *  letting the error reach the page. */
+export class FoxBoundary extends Component<
+  { fallback: ReactNode; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.warn(
+      "fox assistant: 3D view failed, showing the still image",
+      error,
+    );
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+type Props = {
+  mode: FoxMode;
+  talk: () => number;
+  height: number;
+  reduced: boolean;
+};
 
 export default function Fox3D({ mode, talk, height, reduced }: Props) {
   const [ok] = useState(webglOk);
   const label = "Animated 3D fox, Kalirasu's AI assistant";
 
-  if (!ok) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={FOX_POSTER} alt={label} height={height} className="mx-auto w-auto object-contain" style={{ height }} />
-    );
-  }
+  const poster = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={FOX_POSTER}
+      alt={label}
+      height={height}
+      className="mx-auto w-auto object-contain"
+      style={{ height }}
+    />
+  );
+  if (!ok) return poster;
   return (
-    <div role="img" aria-label={label} className="relative w-full" style={{ height }}>
-      <Canvas
-        frameloop={reduced ? "demand" : "always"}
-        dpr={[1, 2]}
-        gl={{ alpha: true, antialias: true }}
-        camera={{ fov: 26, position: [0, 0.7, 2.75] }}
-        onCreated={({ camera }) => camera.lookAt(0, 0.4, 0)}
+    <FoxBoundary fallback={poster}>
+      <div
+        role="img"
+        aria-label={label}
+        className="relative w-full"
+        style={{ height }}
       >
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[2, 3, 2.5]} intensity={1.7} />
-        <directionalLight position={[-2.5, 1.5, -1.5]} intensity={1.4} color="#19B6FF" />
-        <mesh rotation-x={-Math.PI / 2} position-y={0.002}>
-          <ringGeometry args={[0.62, 0.7, 64]} />
-          <meshBasicMaterial color="#19B6FF" transparent opacity={0.45} />
-        </mesh>
-        <Suspense fallback={null}>
-          <FoxModel mode={mode} talk={talk} reduced={reduced} />
-        </Suspense>
-      </Canvas>
-    </div>
+        <Canvas
+          frameloop={reduced ? "demand" : "always"}
+          dpr={[1, 2]}
+          gl={{ alpha: true, antialias: true }}
+          camera={{ fov: 26, position: [0, 0.7, 2.75] }}
+          onCreated={({ camera }) => camera.lookAt(0, 0.4, 0)}
+        >
+          <ambientLight intensity={1.2} />
+          <directionalLight position={[2, 3, 2.5]} intensity={1.7} />
+          <directionalLight
+            position={[-2.5, 1.5, -1.5]}
+            intensity={1.4}
+            color="#19B6FF"
+          />
+          <mesh rotation-x={-Math.PI / 2} position-y={0.002}>
+            <ringGeometry args={[0.62, 0.7, 64]} />
+            <meshBasicMaterial color="#19B6FF" transparent opacity={0.45} />
+          </mesh>
+          <Suspense fallback={null}>
+            <FoxModel mode={mode} talk={talk} reduced={reduced} />
+          </Suspense>
+        </Canvas>
+      </div>
+    </FoxBoundary>
   );
 }
