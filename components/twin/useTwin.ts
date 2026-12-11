@@ -56,11 +56,15 @@ export function useTwin(opts: Opts) {
   return { state, caption, listenerSupported, ...api };
 }
 
+function browserVoice(): TwinVoice | null {
+  const ok = typeof window !== "undefined" && typeof window.speechSynthesis !== "undefined";
+  return ok ? createBrowserVoice() : null;
+}
+
 export function createTwinController(
   dispatch: Dispatch<TwinEvent>,
   setCaption: (text: string) => void,
-  makeVoice: () => TwinVoice | null = () =>
-    typeof window !== "undefined" && "speechSynthesis" in window ? createBrowserVoice() : null,
+  makeVoice: () => TwinVoice | null = browserVoice,
 ) {
   // The latest state and callbacks from the component, kept current by an effect.
   const live: { state: TwinState; opts: Opts } = { state: initialTwin, opts: { onHeard() {}, onInterim() {} } };
