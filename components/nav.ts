@@ -11,7 +11,7 @@ export const navItems: NavItem[] = [
   { id: "top", label: "Home", icon: Home },
   { id: "about", label: "About", icon: User },
   { id: "experience", label: "Experience", icon: BriefcaseBusiness },
-  { id: "products", label: "Projects", icon: FolderKanban },
+  { id: "projects", label: "Projects", icon: FolderKanban },
   { id: "services", label: "Services", icon: Layers },
   { id: "contact", label: "Contact", icon: Mail },
 ];

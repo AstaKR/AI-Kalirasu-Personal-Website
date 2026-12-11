@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCapability } from "./capability";
 import RobotStatic from "./RobotStatic";
 
 // While the 3D chunk downloads, keep showing a placeholder instead of an empty box.
@@ -10,34 +11,7 @@ const NetworkGlobe = dynamic(() => import("./NetworkGlobe"), { ssr: false, loadi
 
 /** Default globe placeholder: a soft cyan glow. */
 function GlobeGlow() {
-  return <div className="h-full bg-[radial-gradient(circle,rgba(34,225,255,0.25),transparent_65%)]" />;
-}
-
-type Capability = "none" | "lite" | "full";
-
-let capability: Capability | undefined;
-/** "none": no WebGL. "lite": WebGL but a phone / low-memory / data-saver device. "full": everything. */
-function detectCapability(): Capability {
-  if (capability === undefined) {
-    let webgl = false;
-    try {
-      const c = document.createElement("canvas");
-      webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
-    } catch {
-      webgl = false;
-    }
-    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-    const lowEnd =
-      window.matchMedia("(pointer: coarse)").matches ||
-      (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) ||
-      nav.connection?.saveData === true;
-    capability = !webgl ? "none" : lowEnd ? "lite" : "full";
-  }
-  return capability;
-}
-const noop = () => () => {};
-function useCapability() {
-  return useSyncExternalStore<Capability>(noop, detectCapability, () => "none");
+  return <div className="h-full bg-[radial-gradient(circle,rgba(25,182,255,0.25),transparent_65%)]" />;
 }
 
 /**

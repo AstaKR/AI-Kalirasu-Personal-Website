@@ -14,7 +14,9 @@ export type IconKey =
   | "health" | "shield" | "server" | "cloud" | "code" | "leadership"
   | "hospital" | "lock" | "database" | "wrench" | "zap" | "laptop";
 
-export type Product = { name: string; status: string; category: string; description: string; link?: string };
+export type Product = { id: string; name: string; status: string; category: string; description: string; link?: string };
+
+export type AboutFact = { icon: "pin" | "languages" | "education" | "clock"; label: string; value: string };
 
 export type HireOption = { title: string; description: string; cta: string; message: string };
 
@@ -22,6 +24,8 @@ export const profile = {
   name: "Kalirasu K",
   role: "IT Manager",
   headline: "Healthcare & Multi-Site IT Infrastructure",
+  heroHeadline: "I BUILD. I MANAGE. I TRANSFORM TECHNOLOGY.",
+  heroSubtitle: "IT Manager | Technology Architect | Founder, LEVELUP SYSTEMS",
   tagline:
     "I keep hospitals and retail networks running: 14 hospital branches, 85+ stores, secure, backed up and always on.",
   location: "Chennai, Tamil Nadu, India",
@@ -41,6 +45,13 @@ export const profile = {
     { value: 85, suffix: "+", label: "Retail stores supported" },
     { value: 99, suffix: "%+", label: "System availability" },
   ],
+  aboutHeading: "I keep every branch online, so the people inside can focus on patients and customers.",
+  aboutFacts: [
+    { icon: "pin", label: "Based in", value: "Chennai, Tamil Nadu" },
+    { icon: "languages", label: "Languages", value: "Tamil and English" },
+    { icon: "education", label: "Education", value: "Diploma in Computer Engg.; B.Sc. CS (pursuing)" },
+    { icon: "clock", label: "Availability", value: "Full-time, part-time or freelance" },
+  ] satisfies AboutFact[],
   about: [
     "I'm an IT Manager from Chennai with 10+ years of hands-on experience running IT across many sites at once, first in retail and now in healthcare.",
     "Today I lead IT for Deepam Hospitals' 14-branch network, covering the Dr.hms hospital management system, Sophos firewalls with site-to-site VPN, and Synology NAS backup that protects patient and billing data.",
@@ -178,6 +189,7 @@ export const profile = {
   ] satisfies Card[],
   products: [
     {
+      id: "asta-desk",
       name: "ASTA Desk",
       status: "Live",
       category: "IT Sales & Service Management",
@@ -185,12 +197,14 @@ export const profile = {
       link: "https://www.levelupsystems.in/products",
     },
     {
+      id: "asta-one",
       name: "ASTA One",
       status: "In Development",
       category: "Hospital Management",
       description: "Connected patient, appointment, clinical and billing workflows for multi-branch hospitals.",
     },
     {
+      id: "asta-ai-translator",
       name: "ASTA AI Translator",
       status: "In Development",
       category: "AI Communication",

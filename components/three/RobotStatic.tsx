@@ -22,13 +22,13 @@ export default function RobotStatic() {
       {/* platform rings (static) */}
       <svg viewBox="0 0 320 230" className="absolute inset-0 h-full w-full">
         <defs>{glow}</defs>
-        <ellipse cx="160" cy="200" rx="84" ry="16" fill="#22e1ff" opacity="0.16" />
-        <ellipse cx="160" cy="200" rx="86" ry="17" fill="none" stroke="#22e1ff" strokeWidth="3" filter="url(#rs-glow)" />
-        <ellipse cx="160" cy="200" rx="116" ry="23" fill="none" stroke="#1d7cf2" strokeWidth="1.6" strokeDasharray="300 90" opacity="0.8" />
+        <ellipse cx="160" cy="200" rx="84" ry="16" fill="#19B6FF" opacity="0.16" />
+        <ellipse cx="160" cy="200" rx="86" ry="17" fill="none" stroke="#19B6FF" strokeWidth="3" filter="url(#rs-glow)" />
+        <ellipse cx="160" cy="200" rx="116" ry="23" fill="none" stroke="#1565FF" strokeWidth="1.6" strokeDasharray="300 90" opacity="0.8" />
       </svg>
 
       {/* head (floats) */}
-      <div className="floaty absolute inset-0 will-change-transform">
+      <div className="float-soft absolute inset-0">
         <svg viewBox="0 0 320 230" className="h-full w-full">
           <defs>
             <radialGradient id="rs-shell" cx="38%" cy="30%" r="75%">
