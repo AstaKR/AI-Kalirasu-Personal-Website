@@ -46,7 +46,7 @@ export function Hire() {
 
 export function Contact() {
   return (
-    <footer id="contact" className="relative overflow-hidden pt-24 pb-10">
+    <footer id="contact" className="relative overflow-hidden pt-24 pb-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.22),transparent)]"
@@ -71,17 +71,17 @@ export function Contact() {
           </Button>
           <AskButton size="lg">Ask AI Kalirasu</AskButton>
         </div>
-        <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-mist sm:flex-row">
+        <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-mist sm:flex-row sm:pr-44">
           <span>
             © 2026 {profile.name} · {profile.location}
           </span>
           <span className="font-semibold tracking-wide text-snow/80">{TAGLINE}</span>
           <span>
-            <a href={`tel:+${profile.contact.whatsapp}`} className="hover:text-cyan">
+            <a href={`tel:+${profile.contact.whatsapp}`} className="inline-block py-3 hover:text-cyan">
               {profile.contact.phone}
             </a>{" "}
             ·{" "}
-            <a href={profile.contact.website} target="_blank" rel="noopener noreferrer" className="hover:text-cyan">
+            <a href={profile.contact.website} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-cyan">
               LevelUp Systems
             </a>
           </span>

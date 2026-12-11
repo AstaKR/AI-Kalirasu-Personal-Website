@@ -111,6 +111,7 @@ export default function RobotScene({ section, reduced, paused, onError }: Props)
   return (
     <Quiet onError={onError}>
       <Canvas
+        style={{ pointerEvents: "none" }}
         frameloop={paused ? "never" : reduced ? "demand" : "always"}
         dpr={[1, 1.75]}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
