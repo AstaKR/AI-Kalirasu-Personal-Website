@@ -1,6 +1,6 @@
 // What the twin is doing. Pure.
 export type TwinPhase = "idle" | "greeting" | "speaking" | "listening";
-export type TwinState = { voiceOn: boolean; phase: TwinPhase; greeted: boolean; note?: string };
+export type TwinState = { voiceOn: boolean; phase: TwinPhase; greeted: boolean; dancing: boolean; note?: string };
 export type TwinEvent =
   | { type: "talk" }
   | { type: "greetingEnd" }
@@ -10,9 +10,11 @@ export type TwinEvent =
   | { type: "heard" }
   | { type: "mute" }
   | { type: "stop" }
-  | { type: "note"; text?: string };
+  | { type: "note"; text?: string }
+  | { type: "dance" }
+  | { type: "danceEnd" };
 
-export const initialTwin: TwinState = { voiceOn: false, phase: "idle", greeted: false };
+export const initialTwin: TwinState = { voiceOn: false, phase: "idle", greeted: false, dancing: false };
 
 export function twinReducer(s: TwinState, e: TwinEvent): TwinState {
   switch (e.type) {
@@ -21,19 +23,23 @@ export function twinReducer(s: TwinState, e: TwinEvent): TwinState {
     case "greetingEnd":
       return { ...s, greeted: true, phase: s.phase === "greeting" ? "idle" : s.phase };
     case "speak":
-      return s.voiceOn ? { ...s, phase: "speaking" } : s;
+      return s.voiceOn ? { ...s, phase: "speaking", dancing: false } : s;
     case "spoken":
       return s.phase === "speaking" ? { ...s, phase: "idle" } : s;
     case "listen":
-      return { ...s, phase: "listening", note: undefined };
+      return { ...s, phase: "listening", note: undefined, dancing: false };
     case "heard":
       return s.phase === "listening" ? { ...s, phase: "idle" } : s;
     case "mute":
-      return { ...s, voiceOn: false, phase: "idle" };
+      return { ...s, voiceOn: false, phase: "idle", dancing: false };
     case "stop":
-      return { ...s, phase: "idle" };
+      return { ...s, phase: "idle", dancing: false };
     case "note":
       return { ...s, note: e.text };
+    case "dance":
+      return { ...s, dancing: true };
+    case "danceEnd":
+      return { ...s, dancing: false };
   }
 }
 

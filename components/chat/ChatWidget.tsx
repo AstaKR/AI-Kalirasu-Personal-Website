@@ -135,7 +135,7 @@ export default function ChatWidget() {
                 </button>
               )}
             </div>
-            <TwinDock onBridge={onBridge} onHeard={ask} onInterim={setDraft} compact={compact} />
+            <TwinDock onBridge={onBridge} onHeard={ask} onInterim={setDraft} compact={compact || messages.length > 0} />
             <ChatPanel messages={messages} status={status} onSend={ask} onRetry={again} draft={draft || undefined} />
           </motion.div>
         )}

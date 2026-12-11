@@ -10,26 +10,42 @@ import { createBrowserVoice } from "../components/twin/voice";
 
 const view = (state: Partial<TwinState> = {}, extra: Partial<TwinView> = {}): TwinView => ({
   state: { ...initialTwin, ...state },
-  mouth: () => 0,
   listenerSupported: true,
   talk() {},
   mute() {},
   playGreeting() {},
   micStart() {},
   micStop() {},
+  dance() {},
+  canDance: true,
   ...extra,
 });
-const stage = (v: TwinView) => renderToStaticMarkup(<TwinStage twin={v} lang="en" onLang={() => {}} compact={false} />);
+const stage = (v: TwinView) =>
+  renderToStaticMarkup(
+    <TwinStage twin={v} lang="en" onLang={() => {}} compact={false}>
+      <div id="fox-slot" />
+    </TwinStage>,
+  );
 
 describe("TwinStage", () => {
   it("shows the label, Talk to me, the language switch and a live status", () => {
     const html = stage(view());
-    expect(html).toContain("AI twin of Kalirasu · AI voice");
+    expect(html).toContain("AI assistant · AI voice");
+    expect(html).toContain('id="fox-slot"');
+    expect(html).toContain("tomkranis");
+    expect(html).toContain(">Dance<");
     expect(html).toContain("Talk to me");
     expect(html).toContain("English");
     expect(html).toContain("தமிழ்");
     expect(html).toContain('aria-live="polite"');
     expect(html).toContain("Ask by voice");
+  });
+  it("shows the greeting text only while greeting", () => {
+    expect(stage(view({ phase: "greeting" }, { caption: "Hi there" }))).toContain("Hi there");
+    expect(stage(view({ greeted: true }, { caption: "Hi there" }))).not.toContain("Hi there");
+  });
+  it("hides Dance under reduced motion", () => {
+    expect(stage(view({}, { canDance: false }))).not.toContain(">Dance<");
   });
   it("hides the mic when the browser can't listen", () => {
     expect(stage(view({}, { listenerSupported: false }))).not.toContain("Ask by voice");

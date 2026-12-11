@@ -1,7 +1,9 @@
 "use client";
 
-// Loaded only when the chat opens: connects the twin to the chat through a bridge.
+// Loaded only when the chat opens: connects the fox assistant to the chat through a bridge.
 import { useEffect, useState } from "react";
+import Fox3D from "./fox/Fox3D";
+import { modeFor } from "./fox/foxMotion";
 import TwinStage from "./TwinStage";
 import { useTwin, type TwinBridge } from "./useTwin";
 
@@ -15,6 +17,7 @@ type Props = {
 
 export default function TwinDock({ onBridge, onHeard, onInterim, compact }: Props) {
   const [lang, setLang] = useState<"en" | "ta">("en");
+  const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const twin = useTwin({ onHeard, onInterim });
 
   useEffect(() => {
@@ -26,7 +29,6 @@ export default function TwinDock({ onBridge, onHeard, onInterim, compact }: Prop
     <TwinStage
       twin={{
         state: twin.state,
-        mouth: twin.mouth,
         caption: twin.caption,
         listenerSupported: twin.listenerSupported,
         talk: twin.talk,
@@ -34,10 +36,14 @@ export default function TwinDock({ onBridge, onHeard, onInterim, compact }: Prop
         playGreeting: twin.replayGreeting,
         micStart: () => twin.micStart(lang),
         micStop: twin.micStop,
+        dance: twin.dance,
+        canDance: !reduced,
       }}
       lang={lang}
       onLang={setLang}
       compact={compact}
-    />
+    >
+      <Fox3D mode={modeFor(twin.state)} talk={twin.mouth} height={compact ? 96 : 170} reduced={reduced} />
+    </TwinStage>
   );
 }

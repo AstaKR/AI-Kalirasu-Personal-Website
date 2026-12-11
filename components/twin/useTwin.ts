@@ -4,7 +4,8 @@
 // listens for spoken questions and keeps the face's mouth in step.
 import { detectLanguage } from "@/lib/language";
 import { useEffect, useReducer, useState, type Dispatch } from "react";
-import { twinAudio } from "./face/config";
+import { twinAudio } from "./config";
+import { DANCE_SECONDS } from "./fox/foxMotion";
 import { canListen, createListener, type Listener } from "./listen";
 import { createMouth } from "./mouth";
 import { createSentenceQueue } from "./sentences";
@@ -12,7 +13,7 @@ import { escapeAction, initialTwin, twinReducer, type TwinEvent, type TwinState 
 import { createBrowserVoice, type TwinVoice } from "./voice";
 
 export const GREETING_TEXT =
-  "Hi, I'm Kalirasu, an IT Manager in healthcare. Ask me about my experience, my projects or how I can help you.";
+  "Hi! I'm Kalirasu's AI assistant. Ask me about his experience, his projects or how he can help you.";
 const TAMIL_NOTE = "This device has no Tamil voice, so Tamil answers are shown as text.";
 
 type Queue = ReturnType<typeof createSentenceQueue>;
@@ -64,6 +65,14 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
   let chain: Promise<void> = Promise.resolve();
   let greeting: { stop(): void } | null = null;
   let listener: Listener | null = null;
+  let danceAfter = false;
+  let danceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const dance = () => {
+    clearTimeout(danceTimer);
+    dispatch({ type: "dance" });
+    danceTimer = setTimeout(() => dispatch({ type: "danceEnd" }), DANCE_SECONDS * 1000);
+  };
 
   const getVoice = () => {
     if (!voice && typeof window !== "undefined" && "speechSynthesis" in window) {
@@ -82,6 +91,8 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
     queue = createSentenceQueue();
     pending = 0;
     chain = Promise.resolve();
+    danceAfter = false;
+    clearTimeout(danceTimer);
     mouth.stop(now());
   };
 
@@ -111,6 +122,11 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
         if (pending === 0) {
           mouth.stop(now());
           dispatch({ type: "spoken" });
+          // A little dance once a spoken answer has finished.
+          if (danceAfter) {
+            danceAfter = false;
+            dance();
+          }
         }
       });
   };
@@ -189,7 +205,15 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
       onDelta: (d: string) => routeDelta(queue, live.state.voiceOn, d).forEach(enqueue),
       onSettled: (ok: boolean, failText?: string) => {
         if (!live.state.voiceOn) return;
-        if (ok) return queue.flush().forEach(enqueue);
+        if (ok) {
+          danceAfter = true;
+          queue.flush().forEach(enqueue);
+          if (pending === 0 && danceAfter) {
+            danceAfter = false;
+            dance();
+          }
+          return;
+        }
         halt();
         if (failText) enqueue(failText);
         else dispatch({ type: "stop" });
@@ -237,6 +261,7 @@ function createTwinController(dispatch: Dispatch<TwinEvent>, setCaption: (text: 
       );
     },
     micStop: () => listener?.stop(),
+    dance,
     dispose: () => {
       halt();
       listener?.stop();
