@@ -4,7 +4,6 @@ import SmoothScroll from "@/components/motion/engine/SmoothScroll";
 import { CursorLight } from "@/components/motion";
 import HoverGlow from "@/components/motion/HoverGlow";
 import ScrollDepth from "@/components/motion/engine/ScrollDepth";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import ChatWidget from "@/components/chat/ChatWidget";
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
@@ -21,7 +20,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function Home() {
   return (
-    <MotionProvider>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(businessJsonLd(siteUrl)) }} />
       <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2">
         Skip to content
@@ -45,6 +44,6 @@ export default function Home() {
       </main>
       <Contact />
       <ChatWidget />
-    </MotionProvider>
+    </>
   );
 }

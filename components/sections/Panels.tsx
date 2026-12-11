@@ -1,10 +1,8 @@
-"use client";
-
-import { HardDrive, Monitor, Network, SendHorizontal, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { HardDrive, Monitor, Network } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
-import { openChat } from "@/components/nav";
-import { Scene } from "@/components/three/Lazy3D";
+import AskControls from "./AskControls";
+import RobotStatic from "@/components/three/RobotStatic";
+import GlobeSvg from "./GlobeSvg";
 import { profile } from "@/lib/profile";
 import { SkillObjects } from "./SkillObjects";
 
@@ -32,47 +30,19 @@ function CoreExpertise() {
 const chips = ["Why hire Kalirasu?", "Hospital IT experience", "Can he set up NAS backup?"];
 
 function AskPanel() {
-  const [q, setQ] = useState("");
   return (
     <div className="relative flex h-full flex-col items-center rounded-3xl px-4 pt-2 pb-5 text-center">
       <div data-depth="2" aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-[38%] h-80 w-80 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.3),transparent)]" />
       </div>
       <div className="relative h-[230px] w-full max-w-[320px]" aria-hidden="true">
-        <Scene kind="robot" />
+        <RobotStatic />
       </div>
       <h2 className="relative font-display text-2xl font-bold text-snow text-glow sm:text-3xl">Ask AI Kalirasu</h2>
       <p className="relative mt-2 max-w-sm text-sm text-snow/80">
         Get instant answers about my experience, projects, expertise and how I can help you.
       </p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          openChat(q.trim() || undefined);
-          setQ("");
-        }}
-        className="relative mt-4 flex w-full max-w-md items-center gap-2 rounded-full border border-cyan/60 bg-bg/70 py-1.5 pl-4 pr-1.5 shadow-[0_0_30px_-8px_#19B6FF] focus-within:border-cyan"
-      >
-        <Sparkles className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
-        <label htmlFor="ask-inline" className="sr-only">Ask the AI a question about Kalirasu</label>
-        <input
-          id="ask-inline"
-          value={q}
-          onChange={(e) => setQ(e.target.value.slice(0, 1000))}
-          placeholder="Ask me anything…"
-          className="min-h-10 flex-1 bg-transparent text-sm text-snow placeholder:text-mist focus:outline-none"
-        />
-        <button type="submit" aria-label="Send question" className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-cyan hover:bg-cyan/10">
-          <SendHorizontal className="h-5 w-5" aria-hidden="true" />
-        </button>
-      </form>
-      <div className="relative mt-3 flex flex-wrap justify-center gap-2">
-        {chips.map((c) => (
-          <button key={c} onClick={() => openChat(c)} className="min-h-11 cursor-pointer rounded-full border border-cyan/25 px-4 text-xs text-snow/85 hover:border-cyan/60 hover:text-cyan">
-            {c}
-          </button>
-        ))}
-      </div>
+      <AskControls chips={chips} />
     </div>
   );
 }
@@ -97,7 +67,7 @@ function OpsView() {
         Operations view
       </PanelTitle>
       <div className="relative h-[190px] overflow-hidden rounded-2xl border border-cyan/10 bg-bg/50" aria-hidden="true">
-        <Scene kind="globe" />
+        <GlobeSvg />
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         {status.map(({ icon: Ic, label, value, note }) => (

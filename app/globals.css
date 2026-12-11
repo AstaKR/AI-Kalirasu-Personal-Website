@@ -136,10 +136,9 @@ body {
 /* ---------- Desktop-only effects (wide screen + mouse) ---------- */
 @media (min-width: 768px) and (pointer: fine) {
   @layer components {
+    /* No backdrop blur: on 30 panels it cost noticeable paint time for little visible effect. */
     .glass {
-      background: linear-gradient(160deg, rgba(16, 40, 86, 0.55), rgba(10, 20, 46, 0.7));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(160deg, rgba(16, 40, 86, 0.62), rgba(10, 20, 46, 0.78));
     }
   }
 }
@@ -162,7 +161,6 @@ body {
     radial-gradient(1px 1px at 46% 88%, rgba(140, 220, 255, 0.6), transparent),
     radial-gradient(1.5px 1.5px at 6% 80%, rgba(25, 182, 255, 0.8), transparent);
   background-size: 600px 600px;
-  animation: drift 90s linear infinite;
 }
 /* Moving exactly one tile (600px) on each axis makes the loop seamless. */
 @keyframes drift { to { transform: translate3d(600px, 600px, 0); } }
@@ -171,7 +169,13 @@ body {
 @keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .float-soft { animation: float-soft 7s ease-in-out infinite; will-change: transform; }
+  /* Looping hero effects: mouse users only (phones keep a still, cheaper hero). */
+  .starfield::before { animation: drift 90s linear infinite; }
+  .hero-ring-pulse { animation: hero-pulse 3.6s ease-in-out infinite; }
+  .hero-orbit-spin { animation: hero-orbit 18s linear infinite; }
 }
+/* Paused while the hero is scrolled out of view (HeroInteractions sets data-offscreen). */
+[data-offscreen] .starfield::before, [data-offscreen] .hero-ring-pulse, [data-offscreen] .hero-orbit-spin { animation-play-state: paused; }
 
 /* Pointer hover glow: HoverGlow sets --mx/--my and data-glow-on on the hovered tile. */
 @layer components { .glass-tile, [data-glow] { position: relative; } }
@@ -184,11 +188,6 @@ body {
   [data-glow-on]::after { opacity: 1; }
 }
 
-@keyframes dash { to { stroke-dashoffset: -200; } }
-.flow-line { stroke-dasharray: 6 10; animation: dash 6s linear infinite; }
-
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee 40s linear infinite; }
 
 :focus-visible { outline: 2px solid #19B6FF; outline-offset: 3px; border-radius: 10px; }
 
@@ -261,10 +260,7 @@ section[id] { scroll-margin-top: 72px; }
 .hero-ring-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .hero-ring-ripple.ripple { animation: hero-ripple 900ms ease-out; }
 @keyframes hero-ripple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
-@media (prefers-reduced-motion: no-preference) {
-  .hero-ring-pulse { transform-box: fill-box; transform-origin: center; animation: hero-pulse 3.6s ease-in-out infinite; }
-  .hero-orbit-spin { animation: hero-orbit 18s linear infinite; }
-}
+.hero-ring-pulse { transform-box: fill-box; transform-origin: center; }
 @keyframes hero-pulse { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.03); } }
 @keyframes hero-orbit { to { transform: rotate(360deg); } }
 
@@ -326,3 +322,21 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
   .service-orb { transition: none; }
 }
 
+
+/* Entrance animations (CSS only). The reduced-motion rule above shortens them to nothing. */
+@keyframes panel-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes dot-pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.anim-panel-in { animation: panel-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop-in { animation: pop-in 450ms cubic-bezier(0.34, 1.56, 0.64, 1) 1.6s both; }
+.anim-fade-in { animation: fade-in 200ms ease-out both; }
+.anim-slide-in { animation: slide-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-dot { animation: dot-pulse 1s ease-in-out infinite; }
+
+/* SVG globe in the operations panel: meridians turn, front hubs pulse. */
+@keyframes globe-turn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@keyframes globe-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.globe-meridian { transform-box: fill-box; transform-origin: center; animation: globe-turn 12s linear infinite; }
+.globe-hub { animation: globe-pulse 2.4s ease-in-out infinite; }

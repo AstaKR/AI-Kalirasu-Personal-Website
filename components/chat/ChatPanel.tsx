@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { BriefcaseBusiness, FileDown, Mail, MessageCircle, RotateCcw, Rocket, SendHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { emailLink, profile, whatsappLink } from "@/lib/profile";
@@ -177,11 +176,5 @@ export default function ChatPanel({ messages, status, onSend, onRetry, draft, on
 }
 
 function Dot({ d = 0 }: { d?: number }) {
-  return (
-    <motion.span
-      className="inline-block h-1.5 w-1.5 rounded-full bg-cyan"
-      animate={{ opacity: [0.2, 1, 0.2] }}
-      transition={{ duration: 1, repeat: Infinity, delay: d }}
-    />
-  );
+  return <span className="anim-dot inline-block h-1.5 w-1.5 rounded-full bg-cyan" style={{ animationDelay: `${d}s` }} />;
 }
