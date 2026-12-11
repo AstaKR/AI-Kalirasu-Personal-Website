@@ -46,7 +46,7 @@ export default function Navbar() {
           </svg>
         </a>
 
-        <ul className="mx-auto hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center gap-1 xl:flex">
           {navItems.map(({ id, label, icon: Ic }) => {
             const isActive = active === id;
             return (
@@ -71,7 +71,7 @@ export default function Navbar() {
         <Button
           onClick={() => openChat()}
           icon={<AskIcon className="h-5 w-5" aria-hidden="true" />}
-          className="ml-auto hidden sm:inline-flex lg:ml-0"
+          className="ml-auto hidden sm:inline-flex xl:ml-0"
         >
           Ask AI Kalirasu
         </Button>
@@ -120,8 +120,8 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
       }
     };
     document.addEventListener("keydown", onKey);
-    // The sheet is hidden at lg and up; if the window widens (tablet rotation), close it so the page unlocks.
-    const desktop = window.matchMedia("(min-width: 1024px)");
+    // The sheet is hidden at xl (1280px) and up; if the window widens (tablet rotation), close it so the page unlocks.
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const onWide = () => desktop.matches && setOpen(false);
     desktop.addEventListener("change", onWide);
     return () => {
@@ -141,7 +141,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="ml-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-cyan/30 text-snow sm:ml-0 lg:hidden"
+        className="ml-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-cyan/30 text-snow sm:ml-0 xl:hidden"
         onClick={() => setOpen(true)}
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
@@ -156,7 +156,7 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[70] flex flex-col bg-bg px-6 pb-8 pt-4 lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-bg px-6 pb-8 pt-4 xl:hidden"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.2 } }}

@@ -153,3 +153,6 @@ export function createRobotBrain(startSection: string) {
     },
   };
 }
+
+/** Screens wide enough for the robot to sit in the corner without covering text. */
+export const ROBOT_MEDIA = "(min-width: 1280px)";

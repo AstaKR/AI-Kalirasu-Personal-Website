@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useMotionPrefs } from "@/components/motion/useMotionPrefs";
-import { openChat, useActiveSection } from "@/components/nav";
+import { useActiveSection } from "@/components/nav";
 import { onFirstInteraction } from "@/components/three/firstInteraction";
 import RobotDock from "./RobotDock";
-import { readHidden, robotAllowed, writeHidden } from "./robotMotion";
+import { ROBOT_MEDIA, readHidden, robotAllowed, writeHidden } from "./robotMotion";
 
 // three.js and the model load in their own chunk, only once the page is ready.
 const RobotScene = dynamic(() => import("./RobotScene"), { ssr: false });
@@ -32,9 +32,8 @@ function detectAllowed(): boolean {
   return allowed;
 }
 
-const PHONE = "(max-width: 639px)";
-const subscribePhone = (cb: () => void) => {
-  const m = window.matchMedia(PHONE);
+const subscribeWide = (cb: () => void) => {
+  const m = window.matchMedia(ROBOT_MEDIA);
   m.addEventListener("change", cb);
   return () => m.removeEventListener("change", cb);
 };
@@ -51,9 +50,10 @@ const storage = () => {
   }
 };
 
-/** The robot that lives above the chat button and reacts as the visitor scrolls. */
+/** The robot that lives in the corner of wide screens and reacts as the visitor scrolls. */
 export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
-  const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
+  // Only on wide screens: on tablets and small laptops it would sit over the page's text.
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(ROBOT_MEDIA).matches, () => false);
   const tabHidden = useSyncExternalStore(subscribeVisible, () => document.hidden, () => false);
   const { reducedMotion } = useMotionPrefs();
   const section = useActiveSection(SECTIONS);
@@ -89,7 +89,7 @@ export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
     };
   }, []);
 
-  if (!ready || failed) return null;
+  if (!ready || failed || !wide) return null;
   const setHiddenSaved = (v: boolean) => {
     writeHidden(storage(), v);
     setHidden(v);
@@ -99,9 +99,7 @@ export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
     <RobotDock
       hidden={hidden}
       chatOpen={chatOpen}
-      phone={phone}
       focusToggle={toggled}
-      onOpen={() => openChat()}
       onHide={() => setHiddenSaved(true)}
       onShow={() => setHiddenSaved(false)}
     >

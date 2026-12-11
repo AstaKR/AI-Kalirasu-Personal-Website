@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import ChatPanel from "./ChatPanel";
 import { useChat } from "./useChat";
 import PageRobot from "@/components/robot/PageRobot";
+import { launcherClasses, restoreFocus } from "./launcher";
 
 // The digital twin loads only when the panel opens.
 const TwinDock = dynamic(() => import("@/components/twin/TwinDock"), {
@@ -27,6 +28,12 @@ const isPhone = () => window.matchMedia(PHONE).matches;
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  // What had keyboard focus when the chat opened, and the floating button (focus fallback).
+  const opener = useRef<Element | null>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const remember = useCallback(() => {
+    opener.current = document.activeElement;
+  }, []);
   const twin = useRef<TwinBridge | null>(null);
   const [draft, setDraft] = useState("");
   const onBridge = useCallback((b: TwinBridge | null) => {
@@ -59,13 +66,14 @@ export default function ChatWidget() {
   // arrives while an answer is still streaming waits its turn.
   useEffect(() => {
     const handler = (e: Event) => {
+      remember();
       setOpen(true);
       const q = (e as CustomEvent<{ question?: string }>).detail?.question;
       if (q) ask(q);
     };
     window.addEventListener("open-chat", handler);
     return () => window.removeEventListener("open-chat", handler);
-  }, [ask]);
+  }, [ask, remember]);
 
   // On phones the panel covers the screen, so the page behind it stops scrolling. The lock
   // follows the breakpoint while open (rotating or widening the window releases it).
@@ -79,6 +87,14 @@ export default function ChatWidget() {
       phone.removeEventListener("change", onChange);
       syncLock(false, held, lockScroll, unlockScroll);
     };
+  }, [open]);
+
+  // Closing the chat gives keyboard focus back to what opened it (the header button on wide
+  // screens, where the floating button is hidden), so keyboard users keep their place.
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) restoreFocus(opener.current as HTMLElement | null, launcher.current);
+    wasOpen.current = open;
   }, [open]);
 
   useEffect(() => {
@@ -99,11 +115,15 @@ export default function ChatWidget() {
         // Starts with the visible text ("Ask AI" / "Close") so voice-control users can say it (WCAG 2.5.3).
         aria-label={open ? "Close AI chat" : "Ask AI Kalirasu"}
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        ref={launcher}
+        onClick={() => {
+          if (!open) remember();
+          setOpen((o) => !o);
+        }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1.6, type: "spring" }}
-        className="btn btn-primary fixed bottom-5 right-5 z-50 flex h-14 cursor-pointer items-center gap-2 rounded-full px-5 font-display font-semibold"
+        className={launcherClasses(open)}
       >
         {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Bot className="h-6 w-6" aria-hidden="true" />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask AI"}</span>

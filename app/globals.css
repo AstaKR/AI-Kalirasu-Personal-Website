@@ -284,8 +284,9 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 .project-switcher { display: grid; gap: 1.25rem; }
 .project-tabs {
   display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x proximity;
-  padding-bottom: 0.25rem; scrollbar-width: thin;
+  padding-bottom: 0.25rem; scrollbar-width: none;
 }
+.project-tabs::-webkit-scrollbar { display: none; }
 .project-tab {
   display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 0.125rem;
   min-height: 44px; padding: 0.6rem 1rem; border-radius: 1rem; text-align: left;
