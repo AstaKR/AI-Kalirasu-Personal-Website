@@ -4,7 +4,7 @@ import { profile } from "@/lib/profile";
 import Counter from "./Counter";
 
 const icons = [CalendarDays, Hospital, Store, ShieldCheck];
-const labels = ["Years in IT", "Hospital branches", "Retail stores", "Availability"];
+const labels = ["Years in IT", "Hospital branches", "Retail stores", "Retail uptime (OTTO)"];
 
 export default function Stats() {
   return (

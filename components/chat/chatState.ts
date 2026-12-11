@@ -64,7 +64,11 @@ export const toHistory = (msgs: Msg[]) =>
   msgs.filter((m) => !m.error && m.content.trim() !== "").slice(-HISTORY).map(({ role, content }) => ({ role, content }));
 
 /** The /api/chat request body. Voice mode asks for short spoken answers. */
-export const requestBody = (msgs: Msg[], mode?: "voice") => ({ messages: toHistory(msgs), ...(mode ? { mode } : {}) });
+export const requestBody = (msgs: Msg[], mode?: "voice", section?: string) => ({
+  messages: toHistory(msgs),
+  ...(mode ? { mode } : {}),
+  ...(section ? { section } : {}),
+});
 
 /** What gets saved: an answer still in progress is saved as interrupted, so a reload never shows it as finished. */
 export function persistable(state: State): Msg[] {

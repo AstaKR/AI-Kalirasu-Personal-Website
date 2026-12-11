@@ -78,7 +78,7 @@ function AskPanel() {
 }
 
 const status = [
-  { icon: Monitor, label: "Systems online", value: "99%+", note: "uptime standard" },
+  { icon: Monitor, label: "Retail uptime", value: "99%+", note: "OTTO, 85+ stores" },
   { icon: HardDrive, label: "Data backup", value: "Protected", note: "Synology NAS" },
   { icon: Network, label: "Branch connectivity", value: "14 / 14", note: "Sophos VPN" },
 ];

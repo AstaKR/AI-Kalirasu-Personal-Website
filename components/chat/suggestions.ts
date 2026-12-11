@@ -8,6 +8,7 @@ export const suggestionGroups: SuggestionGroup[] = [
   {
     label: "Recruiter",
     questions: [
+      "Why should we hire Kalirasu?",
       "Why is Kalirasu a good fit for an IT Manager role?",
       "What hospital IT experience does he have?",
       "Is he available to join, and where?",
@@ -16,7 +17,11 @@ export const suggestionGroups: SuggestionGroup[] = [
   },
   {
     label: "Technical",
-    questions: ["How does he run backup and disaster recovery?", "What network security does he set up for branches?"],
+    questions: [
+      "Can he manage multi-location IT infrastructure?",
+      "How does he run backup and disaster recovery?",
+      "What network security does he set up for branches?",
+    ],
   },
   {
     label: "Projects",
@@ -25,6 +30,10 @@ export const suggestionGroups: SuggestionGroup[] = [
   { label: "ASTA products", questions: ["What is ASTA Desk?", "What is ASTA One?"] },
   {
     label: "Freelance",
-    questions: ["Can he set up a firewall and VPN for my branches?", "I need NAS backup for my clinic. Can he help?"],
+    questions: [
+      "How can I start a project with him?",
+      "Can he set up a firewall and VPN for my branches?",
+      "I need NAS backup for my clinic. Can he help?",
+    ],
   },
 ];

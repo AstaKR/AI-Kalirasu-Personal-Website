@@ -4,6 +4,7 @@ import { buildKnowledge, buildSystemPrompt } from "@/lib/ai/knowledge";
 import { detectLanguage } from "@/lib/ai/language";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { sectionLabel } from "@/lib/chatSections";
 
 // Runs on the Node.js runtime (the default; cacheComponents forbids the "runtime" segment option).
 export const maxDuration = 30;
@@ -41,7 +42,10 @@ export async function POST(request: Request) {
     const { provider, stream } = await chatStream({
       order: config.order,
       providers: providersFrom(config),
-      messages: [{ role: "system", content: buildSystemPrompt(KNOWLEDGE, lang, { voice: (body as { mode?: unknown })?.mode === "voice" }) }, ...messages],
+      messages: [{ role: "system", content: buildSystemPrompt(KNOWLEDGE, lang, {
+            voice: (body as { mode?: unknown })?.mode === "voice",
+            section: sectionLabel((body as { section?: unknown })?.section),
+          }) }, ...messages],
       signal: request.signal,
       breaker,
     });

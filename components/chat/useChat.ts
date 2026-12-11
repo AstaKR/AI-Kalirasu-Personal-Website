@@ -28,6 +28,8 @@ const session = (): Storage | undefined => {
 export type ChatHooks = {
   /** Read when each request starts: true asks for short spoken answers. */
   voice?: () => boolean;
+  /** The page section the visitor is reading, so vague questions get a relevant answer. */
+  section?: () => string | undefined;
   /** Each streamed piece of the answer. */
   onDelta?: (text: string) => void;
   /** Once per request that is still current: true after a full answer, false after a failure
@@ -83,7 +85,7 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(requestBody(ref.current.messages, hooksRef.current.voice?.() ? "voice" : undefined)),
+        body: JSON.stringify(requestBody(ref.current.messages, hooksRef.current.voice?.() ? "voice" : undefined, hooksRef.current.section?.())),
         signal: controller.signal,
       });
       if (!live()) return;

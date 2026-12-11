@@ -11,6 +11,10 @@ import ChatPanel from "./ChatPanel";
 import { useChat } from "./useChat";
 import PageRobot from "@/components/robot/PageRobot";
 import { launcherClasses, restoreFocus } from "./launcher";
+import { useActiveSection } from "@/components/nav";
+import { CHAT_SECTIONS } from "@/lib/chatSections";
+
+const SECTION_IDS = Object.keys(CHAT_SECTIONS);
 
 // The digital twin loads only when the panel opens.
 const TwinDock = dynamic(() => import("@/components/twin/TwinDock"), {
@@ -28,6 +32,7 @@ const isPhone = () => window.matchMedia(PHONE).matches;
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const [enquiring, setEnquiring] = useState(false);
   // What had keyboard focus when the chat opened, and the floating button (focus fallback).
   const opener = useRef<Element | null>(null);
   const launcher = useRef<HTMLButtonElement>(null);
@@ -40,8 +45,10 @@ export default function ChatWidget() {
     twin.current = b;
   }, []);
   const compact = useSyncExternalStore(subscribePhone, isPhone, () => false);
+  const section = useActiveSection(SECTION_IDS);
   const { messages, status, send, retry, reset } = useChat("/api/chat", {
     voice: () => twin.current?.voiceOn() ?? false,
+    section: () => section,
     onDelta: (d) => twin.current?.onDelta(d),
     onSettled: (ok, failText) => twin.current?.onSettled(ok, failText),
   });
@@ -157,8 +164,15 @@ export default function ChatWidget() {
                 </button>
               )}
             </div>
-            <TwinDock onBridge={onBridge} onHeard={ask} onInterim={setDraft} compact={compact || messages.length > 0} />
-            <ChatPanel messages={messages} status={status} onSend={ask} onRetry={again} draft={draft || undefined} />
+            <TwinDock onBridge={onBridge} onHeard={ask} onInterim={setDraft} compact={compact || messages.length > 0 || enquiring} />
+            <ChatPanel
+              messages={messages}
+              status={status}
+              onSend={ask}
+              onRetry={again}
+              draft={draft || undefined}
+              onEnquiring={setEnquiring}
+            />
           </motion.div>
         )}
       </AnimatePresence>

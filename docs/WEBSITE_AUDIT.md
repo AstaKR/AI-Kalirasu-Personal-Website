@@ -147,10 +147,10 @@ framer-motion is replaced by GSAP, **one package is removed** (`framer-motion`).
 
 | Phase | Work | Needs from you |
 |---|---|---|
-| 1 | Content corrections (§3) | Answers to the questions in §3 |
+| 1 | Content corrections (§3). **99%+ relabelled as OTTO retail uptime: done 2026-12-11.** Rest waits on answers | Answers to the questions in §3 |
 | 2 | 3 case-study pages + links from projects and expertise | Facts per project, which names may be shown, optional photos or diagrams |
 | 3 | ASTA product screenshots | 2–4 real screenshots per product |
-| 4 | AI: section context, "Start a project" flow, extra suggested questions | — |
+| 4 | AI: section context, "Start a project" flow, extra suggested questions. **Done 2026-12-11** | — |
 | 5 | Calmer visuals + speed (single animation library, desktop-only 3D) | — |
 | 6 | QA on a Vercel **preview**, then production only with your OK | Approval |
 

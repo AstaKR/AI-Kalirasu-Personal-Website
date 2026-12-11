@@ -43,7 +43,7 @@ export const profile = {
     { value: 10, suffix: "+", label: "Years in IT" },
     { value: 14, suffix: "", label: "Hospital branches managed" },
     { value: 85, suffix: "+", label: "Retail stores supported" },
-    { value: 99, suffix: "%+", label: "System availability" },
+    { value: 99, suffix: "%+", label: "Retail store uptime" },
   ],
   aboutHeading: "I keep every branch online, so the people inside can focus on patients and customers.",
   aboutFacts: [

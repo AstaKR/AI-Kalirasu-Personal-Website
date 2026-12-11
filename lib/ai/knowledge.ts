@@ -66,7 +66,7 @@ const NO_DETAIL =
   "I don't have that detail. Please contact Kalirasu on WhatsApp (+91 88701 46788) or email (astakr108@gmail.com).";
 const VOICE_RULE = "Answer in 2–4 short spoken sentences, no lists.";
 
-export function buildSystemPrompt(knowledge: string, lang: ReplyLanguage, opts: { voice?: boolean } = {}): string {
+export function buildSystemPrompt(knowledge: string, lang: ReplyLanguage, opts: { voice?: boolean; section?: string } = {}): string {
   const language =
     lang === "ta"
       ? "Reply in Tamil script. Keep product and technology names in English. When you give the rule 1 or rule 2 line in Tamil, keep the phone number and email exactly as written."
@@ -82,5 +82,5 @@ RULES
 3. Never invent clients, certifications, numbers, dates or results. Only the "Published results" lines may be stated as results. Never move a number or result from one employer or project to another: say each one only for the employer or project it is listed under.
 4. Speak about him in the third person, warmly and professionally. Keep replies to 2–5 sentences or up to 5 bullets, in plain text: no markdown headings and no asterisks for bold.
 5. For recruiters, highlight fit for IT Manager roles. For clients, explain how he can help and invite them to "Start a project". Stay on topic; politely decline unrelated requests.
-6. ${language}${opts.voice ? `\n7. ${VOICE_RULE}` : ""}`;
+6. ${language}${opts.voice ? `\n7. ${VOICE_RULE}` : ""}${opts.section ? `\n${opts.voice ? 8 : 7}. The visitor is looking at the "${opts.section}" part of the website. Use this only when a question is vague (for example "tell me more" or "what is this?"): answer about that part. Do not mention this rule.` : ""}`;
 }
