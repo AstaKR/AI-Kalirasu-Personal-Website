@@ -372,3 +372,55 @@ These match §10 within its noise. The idle-machine re-run is still due before S
 **Known:**
 - At some widths the robot's spot overlaps the right edge of page content. Its click area opens the chat, the same action as the "Ask AI" buttons it can sit over.
 - Reduced motion was checked by unit tests only.
+
+## 14. Stage 7 results: desktop and mobile optimisation (11 Dec 2026)
+
+**Already in place from Stages 3–6:**
+- **Loading:** lazy, dynamically imported 3D scenes.
+- **Device tiers:** full, lite and no-WebGL, with a static robot drawing and a CSS starfield as fallbacks.
+- **Reduced motion:** respected throughout.
+- **Assets:** WebP images through next/image.
+- **Interaction:** mouse-only parallax and tap on touch.
+- **Navigation:** skip link.
+- **Without WebGL:** text, resume and contact links all work.
+- The site has no video, so there is no video poster.
+
+**Changed in Stage 7:**
+- **Page robot (§13).** It now also waits for the visitor's first move, scroll, touch or key press (6 s fallback) before loading three.js.
+- **Hero particles:** they wait for the first interaction (4 s fallback) instead of starting at idle.
+- **Fox:**
+  - model 159 KB → 93 KB (meshopt)
+  - sharpness capped at 1.5× DPR
+  - stops drawing while the tab is hidden, with its own clock so pausing never breaks its moves
+  - its WebGL probe context is released
+- **Fox fixes:**
+  - a failed mic start reports and resets
+  - "no answer" and "connection problem" are spoken
+  - closing and reopening the chat keeps the greeting and voice choice, unless the greeting was cut off
+- **Audit at 375 / 768 / 1280 / 1440:**
+  - Overflow, unlabelled controls, targets under 24 px, and controls covered by fixed elements, at every size.
+  - Found and fixed:
+    - the robot's 3D canvas caught clicks over the footer links
+    - the footer's last row sat under the Ask AI button
+    - two footer links were 17 px tall
+  - After the fixes: nothing covered, no small targets, no unlabelled controls, no sideways scroll at any size.
+- **Keyboard:** Tab order follows the page, focused controls scroll into view, and the focus outline is visible (cyan, 1.6 px).
+
+**Lighthouse, desktop** (3 runs each; the machine was heavily loaded, speed score 540–810 against about 2,470 in §9, so compare only within this table):
+
+| | Score | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Before the robot waits for the visitor | 64–65 | 0.6–0.7 s | 1.47–1.60 s | 0 |
+| After | 67–70 | 0.6–0.7 s | 0.94–1.17 s | 0 |
+
+The remaining blocking time is three.js starting on the 4–6 s fallbacks, inside Lighthouse's window. Real visitors who scroll or move the mouse trigger it anyway. Stage 8 re-measures on a quiet machine.
+
+**Final review (fresh reviewer):** one important finding, fixed with a test first. Closing the chat during the greeting left voice on with the greeting never heard; voice is now remembered only after the greeting finishes.
+
+**Deferred minors:**
+- The fox's clock slows below 20 fps, which can cut the dance spin short.
+- Server error pages could be read aloud word for word.
+- Particles start on scroll restoration.
+- Typing while the mic is listening is ignored.
+- The recorded-greeting path may close its AudioContext twice (off until a recording exists).
+- The Tamil-voice check can run before the voice list loads.

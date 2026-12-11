@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useMotionPrefs } from "@/components/motion/useMotionPrefs";
 import { openChat, useActiveSection } from "@/components/nav";
+import { onFirstInteraction } from "@/components/three/firstInteraction";
 import RobotDock from "./RobotDock";
 import { readHidden, robotAllowed, writeHidden } from "./robotMotion";
 
@@ -67,15 +68,21 @@ export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
   useEffect(() => {
     const hasIdle = typeof window.requestIdleCallback === "function";
     let handle = 0;
+    let waitForVisitor = () => {};
+    // After load, wait for the visitor to move, scroll, touch or press a key (or 6 s), then idle time,
+    // so three.js never competes with the first seconds of the page.
     const start = () => {
-      handle = hasIdle
-        ? window.requestIdleCallback(() => setReady(detectAllowed()), { timeout: 4000 })
-        : window.setTimeout(() => setReady(detectAllowed()), 800);
+      waitForVisitor = onFirstInteraction(window, () => {
+        handle = hasIdle
+          ? window.requestIdleCallback(() => setReady(detectAllowed()), { timeout: 4000 })
+          : window.setTimeout(() => setReady(detectAllowed()), 800);
+      }, 6000);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       window.removeEventListener("load", start);
+      waitForVisitor();
       if (!handle) return;
       if (hasIdle) window.cancelIdleCallback(handle);
       else window.clearTimeout(handle);

@@ -39,7 +39,8 @@ type Opts = { onHeard(text: string): void; onInterim(text: string): void };
 let remembered: Pick<TwinState, "greeted" | "voiceOn"> = { greeted: false, voiceOn: false };
 
 export function rememberTwin(state: TwinState): void {
-  remembered = { greeted: state.greeted, voiceOn: state.voiceOn };
+  // Voice stays on only once the greeting was heard; otherwise the visitor starts with "Talk to me" again.
+  remembered = { greeted: state.greeted, voiceOn: state.greeted && state.voiceOn };
 }
 
 /** The assistant's state when the chat opens: greeted and voice as last left, otherwise fresh. */

@@ -28,3 +28,11 @@ describe("greeting once per page load", () => {
     expect(restoredTwin()).toEqual(initialTwin);
   });
 });
+
+describe("chat closed during the greeting", () => {
+  it("does not remember voice-on for a greeting the visitor never heard", () => {
+    rememberTwin({ ...initialTwin, voiceOn: true, greeted: false, phase: "greeting" });
+    expect(restoredTwin()).toEqual(initialTwin);
+    rememberTwin(initialTwin);
+  });
+});
