@@ -43,8 +43,8 @@ features**, and **cutting weight** (three animation libraries, 3D on every devic
 | 4 | AI: floating UI, welcome, suggested questions, recruiter/client groups, WhatsApp handoff, mobile | ✅ | `components/chat/`. Suggestion groups: Recruiter, Technical, Projects, ASTA, Freelance |
 | 4 | AI: server-side key, validation, rate limit, size limits, refuses invented facts | ✅ | 1,000-character input, last 10 messages kept, 2,000-character answers, 1,200 output tokens, 20 requests per 10 minutes, daily cap, user-only roles |
 | 4 | AI: voice, Tamil, 3D fox avatar | ✅ | Beyond the blueprint |
-| 4 | AI: knows which section the visitor is reading | ❌ | Not built |
-| 4 | AI: project-enquiry collection | ❌ | Not built. Handoff is WhatsApp-only |
+| 4 | AI: knows which section the visitor is reading | ✅ | Added 2026-12-11 (`lib/chatSections.ts`) |
+| 4 | AI: project-enquiry collection | ✅ | Added 2026-12-11: form in the chat builds a WhatsApp or email message; nothing stored |
 | 4 | AI: stored leads with consent | ❌ | Deliberately not built: no database, no personal data kept |
 | 5 | Animations (reveals, counters, timeline, active nav, AI entrance, reduced motion) | ✅ | All present, reduced-motion aware |
 | 5 | 3D tilt on project cards, page-loading transition | ❌ | Not built. Low value, adds weight (§7) |
