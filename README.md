@@ -50,6 +50,14 @@ The chat panel opens with a 3D fox, Kalirasu's AI assistant. It looks around, tr
 
 **Model credit (keep it):** glTF sample "Fox". Model by PixelMannen (CC0). Rigging and animation by tomkranis (CC BY 4.0). glTF conversion by AsoboStudio and scurest (CC BY 4.0). The panel shows this under **Credits**.
 
+## Page robot
+
+A small 3D robot stands above the **Ask AI** button and reacts as visitors scroll: it waves at the top, nods at About, Experience and Services, gives a thumbs-up at Projects and Products, jumps at Hire and Contact, and dances after 25 s of no section change. Clicking it opens the chat; its × hides it (remembered in `localStorage` as `robot-hidden`).
+
+- Code: `components/robot/` (`robotMotion.ts` pure logic, `RobotDock.tsx` controls, `RobotScene.tsx` 3D, `PageRobot.tsx` wiring).
+- Loads after the page has loaded and the browser is idle; skipped without WebGL, with data saver, or on devices reporting ≤ 2 GB memory. Stands still for reduced motion; pauses while the chat is open or the tab is hidden.
+- Model: `public/robot/robot.glb`, "RobotExpressive" by Tomás Laulhé (Quaternius), CC0, with morph targets by Don McCurdy; trimmed to 8 clips and meshopt-compressed (464 KB → 215 KB).
+
 ## Tests
 ```
 npx vitest run

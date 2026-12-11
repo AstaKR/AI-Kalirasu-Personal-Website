@@ -9,6 +9,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ChatPanel from "./ChatPanel";
 import { useChat } from "./useChat";
+import PageRobot from "@/components/robot/PageRobot";
 
 // The digital twin loads only when the panel opens.
 const TwinDock = dynamic(() => import("@/components/twin/TwinDock"), {
@@ -93,6 +94,7 @@ export default function ChatWidget() {
 
   return (
     <>
+      <PageRobot chatOpen={open} />
       <motion.button
         // Starts with the visible text ("Ask AI" / "Close") so voice-control users can say it (WCAG 2.5.3).
         aria-label={open ? "Close AI chat" : "Ask AI Kalirasu"}
