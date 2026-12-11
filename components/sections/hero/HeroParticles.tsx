@@ -4,12 +4,13 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useMotionPrefs } from "@/components/motion/useMotionPrefs";
 import { useCapability } from "@/components/three/capability";
+import { onFirstInteraction } from "@/components/three/firstInteraction";
 
 const ParticleField = dynamic(() => import("@/components/three/ParticleField"), { ssr: false });
 
 /**
  * WebGL particles for capable desktops only (full tier, motion allowed). Loads after the page
- * has finished loading and the browser is idle, and pauses while the hero is off-screen.
+ * has finished loading and the visitor first moves, scrolls or presses a key (or 4 s pass), and pauses while the hero is off-screen.
  * Everyone else keeps the CSS starfield underneath.
  */
 export default function HeroParticles() {
@@ -25,8 +26,12 @@ export default function HeroParticles() {
     if (!wanted || !el) return;
     const hasIdle = typeof window.requestIdleCallback === "function";
     let handle = 0;
+    let waitForVisitor = () => {};
+    // After load, wait for the visitor to move, scroll or press a key (or 4 s), then for idle time.
     const start = () => {
-      handle = hasIdle ? window.requestIdleCallback(() => setReady(true), { timeout: 3000 }) : window.setTimeout(() => setReady(true), 500);
+      waitForVisitor = onFirstInteraction(window, () => {
+        handle = hasIdle ? window.requestIdleCallback(() => setReady(true), { timeout: 3000 }) : window.setTimeout(() => setReady(true), 500);
+      }, 4000);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -34,6 +39,7 @@ export default function HeroParticles() {
     io.observe(el);
     return () => {
       window.removeEventListener("load", start);
+      waitForVisitor();
       io.disconnect();
       if (!handle) return;
       if (hasIdle) window.cancelIdleCallback(handle);

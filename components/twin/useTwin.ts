@@ -35,8 +35,22 @@ export type TwinBridge = {
 
 type Opts = { onHeard(text: string): void; onInterim(text: string): void };
 
+// Survives the chat panel closing and reopening, but not a page reload.
+let remembered: Pick<TwinState, "greeted" | "voiceOn"> = { greeted: false, voiceOn: false };
+
+export function rememberTwin(state: TwinState): void {
+  remembered = { greeted: state.greeted, voiceOn: state.voiceOn };
+}
+
+/** The assistant's state when the chat opens: greeted and voice as last left, otherwise fresh. */
+export function restoredTwin(): TwinState {
+  return { ...initialTwin, ...remembered };
+}
+
 export function useTwin(opts: Opts) {
-  const [state, dispatch] = useReducer(twinReducer, initialTwin);
+  const [state, dispatch] = useReducer(twinReducer, undefined, restoredTwin);
+  // Closing the chat unmounts the assistant; remember the greeting and voice choice for this page load.
+  useEffect(() => rememberTwin(state), [state]);
   const [caption, setCaption] = useState<string>();
   const [listenerSupported] = useState(() => typeof window !== "undefined" && canListen());
 

@@ -6,7 +6,7 @@
 // (CC BY 4.0), glTF conversion by AsoboStudio and scurest (CC BY 4.0).
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Component, Suspense, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as THREE from "three";
 import { foxPose, type FoxClip, type FoxMode } from "./foxMotion";
 
@@ -22,16 +22,26 @@ type Rig = {
   clip: FoxClip | null;
   mode: FoxMode;
   modeAt: number;
+  /** Own clock: the renderer's clock restarts whenever drawing pauses. */
+  t: number;
 };
 
 function webglOk(): boolean {
   if (typeof document === "undefined") return true;
   try {
-    return !!document.createElement("canvas").getContext("webgl");
+    const gl = document.createElement("canvas").getContext("webgl");
+    // Release the probe context straight away; browsers allow only a few at once.
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
   } catch {
     return false;
   }
 }
+
+const subscribeVisible = (cb: () => void) => {
+  document.addEventListener("visibilitychange", cb);
+  return () => document.removeEventListener("visibilitychange", cb);
+};
 
 function FoxModel({
   mode,
@@ -46,7 +56,7 @@ function FoxModel({
   const group = useRef<THREE.Group>(null);
   const rig = useRef<Rig | null>(null);
 
-  useFrame((state, dt) => {
+  useFrame((_, dt) => {
     if (!rig.current) {
       const mixer = new THREE.AnimationMixer(scene);
       rig.current = {
@@ -60,11 +70,13 @@ function FoxModel({
           .filter((o) => !!o),
         clip: null,
         mode,
-        modeAt: state.clock.elapsedTime,
+        modeAt: 0,
+        t: 0,
       };
     }
     const r = rig.current;
-    const now = state.clock.elapsedTime;
+    r.t += Math.min(dt, 0.05);
+    const now = r.t;
     if (r.mode !== mode) {
       r.mode = mode;
       r.modeAt = now;
@@ -130,6 +142,8 @@ type Props = {
 
 export default function Fox3D({ mode, talk, height, reduced }: Props) {
   const [ok] = useState(webglOk);
+  // Stop drawing while the tab is in the background.
+  const tabHidden = useSyncExternalStore(subscribeVisible, () => document.hidden, () => false);
   const label = "Animated 3D fox, Kalirasu's AI assistant";
 
   const poster = (
@@ -152,8 +166,8 @@ export default function Fox3D({ mode, talk, height, reduced }: Props) {
         style={{ height }}
       >
         <Canvas
-          frameloop={reduced ? "demand" : "always"}
-          dpr={[1, 2]}
+          frameloop={tabHidden ? "never" : reduced ? "demand" : "always"}
+          dpr={[1, 1.5]}
           gl={{ alpha: true, antialias: true }}
           camera={{ fov: 26, position: [0, 0.7, 2.75] }}
           onCreated={({ camera }) => camera.lookAt(0, 0.4, 0)}

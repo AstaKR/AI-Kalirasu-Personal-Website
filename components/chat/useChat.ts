@@ -102,7 +102,10 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
         if (!live()) return;
         if (interrupted) failText = INTERRUPTED_TEXT;
         if (interrupted) apply({ type: "fail", text: answer.trim() ? `${answer.trimEnd()}\n\n${INTERRUPTED_TEXT}` : INTERRUPTED_TEXT });
-        else if (!answer.trim()) apply({ type: "fail", text: "The AI didn't send an answer. Please try again." });
+        else if (!answer.trim()) {
+          failText = "The AI didn't send an answer. Please try again.";
+          apply({ type: "fail", text: failText });
+        }
         else {
           ok = true;
           apply({ type: "done" });
@@ -110,7 +113,8 @@ export function useChat(endpoint = "/api/chat", hooks: ChatHooks = {}) {
       }
     } catch {
       if (!live() || controller.signal.aborted) return;
-      apply({ type: "fail", text: "Connection problem. Please try again." });
+      failText = "Connection problem. Please try again.";
+      apply({ type: "fail", text: failText });
     } finally {
       if (live()) hooksRef.current.onSettled?.(ok, ok ? undefined : failText);
     }

@@ -57,7 +57,14 @@ export function createListener(lang: "en-IN" | "ta-IN", win: WindowLike = window
         if (finalText.trim()) onFinal(finalText.trim());
         onEnd?.();
       };
-      r.start();
+      try {
+        r.start();
+      } catch {
+        // e.g. already started, or the browser refused: say so and return the button to idle.
+        if (rec === r) rec = null;
+        onError(listenError("start"));
+        onEnd?.();
+      }
     },
     stop() {
       rec?.stop();
