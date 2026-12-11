@@ -325,3 +325,27 @@ These match §10 within its noise. The idle-machine re-run is still due before S
 - **Re-check, 3 questions × 2 runs:** 5 of 6 are clean. One recruiter-fit answer still blurred it ("retail and healthcare … with 99%+ availability"). This is a known residual risk.
 - **Limit:** the free Groq tier allows about 7,000–8,000 tokens a minute, roughly 3 questions a minute site-wide.
 - **Provider order:** stays the default. With no `HF_TOKEN`, Groq is the only provider. Run this test again for Hugging Face once its token is added.
+
+## 12. Talking fox assistant: results (11 Dec 2026)
+
+**What shipped (branch only, not deployed):**
+- **The fox:** a full-body 3D fox in the chat panel (glTF sample Fox; credits in the panel). It looks around, trots in on **Talk to me**, nods while speaking, tilts its head while listening, and dances after spoken answers and on **Dance**.
+- **Voice:** browser voice, spoken sentence by sentence while the answer streams.
+- **Mic:** browser speech recognition, with an English / தமிழ் switch.
+- **Persona:** speaks about Kalirasu as his assistant.
+- **Cost:** nothing new; the same Groq brain.
+- **Change of direction:** the photo "digital twin" was built first and replaced at Kalirasu's request.
+
+**Checks:**
+- **Tests:** 192/192 pass; type check and lint are clean; production build passes.
+- **Browser (production build):** the fox draws with no console errors; the greeting walk-in, Dance (leap, full spin, landing) and a spoken two-sentence answer all work.
+- **Layout:** the stage goes compact once a chat exists. At 375 px the stage is 204 px and messages get 356 px, with no sideways overflow.
+- **Load:** the fox code (87 KB) and model (159 KB) are not in the first page load; they download only when the chat opens. Lighthouse was not re-run: the machine was too heavily loaded for fair numbers (Stage 8 re-runs it).
+
+**Live test, voice mode** (Groq `openai/gpt-oss-120b`, 10 questions, 26 s apart):
+- **All 10 answered:** HTTP 200 in 1–5 s.
+- **English (5):** grounded, short and spoken-style, in the third person; the clinic question invites the visitor to WhatsApp/email.
+- **Tamil (3):** answered in Tamil script, product names in English. One mixed in the English refusal line for a detail it lacked, and one wrote "Kalirasu" in Tamil letters.
+  - A first run looked broken: Tamil questions were refused in English. Cause: the test script garbled Tamil on the Windows command line. Re-sent from UTF-8 files, they answer correctly.
+- **Traps (2):** salary and an invented AWS certification were both refused with the contact line.
+- **Residual risk (known since §11):** one English answer again placed "99%+ availability" beside the 14 hospital branches; 99%+ comes from the retail job. Mitigations: prompt rule 3 plus employer tagging. Fixing it fully would mean removing the figure from the key-numbers line.

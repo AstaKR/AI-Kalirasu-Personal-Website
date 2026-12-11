@@ -35,6 +35,21 @@ The chat needs at least one key. Both stay on the server (only `lib/ai/config.ts
 
 If Hugging Face is slow (no first word in 8 seconds) or fails, the same question goes to Groq. A reply that breaks off halfway is shown as interrupted, with a Retry button.
 
+## Talking fox assistant
+
+The chat panel opens with a 3D fox, Kalirasu's AI assistant. It looks around, trots in when a visitor clicks **Talk to me**, nods while it speaks, tilts its head while it listens, and dances after each spoken answer (and on the **Dance** button). It costs nothing to run:
+
+- **Voice:** the visitor's browser reads the answers aloud with its built-in voice, sentence by sentence as the answer streams in. Tamil answers are spoken where the device has a Tamil voice; otherwise they show as text.
+- **Mic:** **Speak** uses the browser's free speech recognition (Chrome, Edge, Safari; hidden elsewhere). Typing always works.
+- **Brain:** the same `/api/chat` as the text chat. When the voice is on, the request carries `mode: "voice"` and the answers are 2–4 short spoken sentences.
+- **Loading:** none of it loads until the chat panel opens.
+
+**Greeting in your own voice:** record 10–20 seconds on your phone, save it as `public/twin/greeting-en.m4a`, then set `twinAudio.greeting` to `"/twin/greeting-en.m4a"` in `components/twin/config.ts`. Until then the browser voice reads the greeting text.
+
+**Moves** are in `components/twin/fox/foxMotion.ts` (one pure function per mode; tested in `tests/foxMotion.test.ts`). Under reduced motion the fox stands still and the Dance button is hidden. Without WebGL, `public/twin/fox-poster.webp` is shown.
+
+**Model credit (keep it):** glTF sample "Fox". Model by PixelMannen (CC0). Rigging and animation by tomkranis (CC BY 4.0). glTF conversion by AsoboStudio and scurest (CC BY 4.0). The panel shows this under **Credits**.
+
 ## Tests
 ```
 npx vitest run
