@@ -21,6 +21,11 @@ export default function HeroInteractions() {
     if (!root || !plate || reducedMotion) return;
     const cleanups: (() => void)[] = [];
 
+    // Pause the hero's looping CSS animations while it is out of view.
+    const io = new IntersectionObserver(([e]) => root.toggleAttribute("data-offscreen", !e.isIntersecting));
+    io.observe(root);
+    cleanups.push(() => io.disconnect());
+
     // Tap / click ripple along the energy ring (all devices).
     const ripple = root.querySelector<SVGElement>(".hero-ring-ripple");
     let rippleTimer = 0;
