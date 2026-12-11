@@ -30,7 +30,6 @@ function detectAllowed(): boolean {
   }
   return allowed;
 }
-const never = () => () => {};
 
 const PHONE = "(max-width: 639px)";
 const subscribePhone = (cb: () => void) => {
@@ -53,23 +52,25 @@ const storage = () => {
 
 /** The robot that lives above the chat button and reacts as the visitor scrolls. */
 export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
-  const ok = useSyncExternalStore(never, detectAllowed, () => false);
   const phone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE).matches, () => false);
   const tabHidden = useSyncExternalStore(subscribeVisible, () => document.hidden, () => false);
   const { reducedMotion } = useMotionPrefs();
   const section = useActiveSection(SECTIONS);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // Move keyboard focus to the other toggle after hide/show, so it is never dropped.
+  const [toggled, setToggled] = useState(false);
   const [hidden, setHidden] = useState(() => typeof window !== "undefined" && readHidden(storage()));
 
-  // Appear only after the page has loaded and the browser is idle, so first paint is untouched.
+  // Check the device and appear only after the page has loaded and the browser is idle,
+  // so first paint and hydration are untouched.
   useEffect(() => {
-    if (!ok) return;
     const hasIdle = typeof window.requestIdleCallback === "function";
     let handle = 0;
     const start = () => {
       handle = hasIdle
-        ? window.requestIdleCallback(() => setReady(true), { timeout: 4000 })
-        : window.setTimeout(() => setReady(true), 800);
+        ? window.requestIdleCallback(() => setReady(detectAllowed()), { timeout: 4000 })
+        : window.setTimeout(() => setReady(detectAllowed()), 800);
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
@@ -79,23 +80,25 @@ export default function PageRobot({ chatOpen }: { chatOpen: boolean }) {
       if (hasIdle) window.cancelIdleCallback(handle);
       else window.clearTimeout(handle);
     };
-  }, [ok]);
+  }, []);
 
-  if (!ok || !ready) return null;
+  if (!ready || failed) return null;
   const setHiddenSaved = (v: boolean) => {
     writeHidden(storage(), v);
     setHidden(v);
+    setToggled(true);
   };
   return (
     <RobotDock
       hidden={hidden}
       chatOpen={chatOpen}
       phone={phone}
+      focusToggle={toggled}
       onOpen={() => openChat()}
       onHide={() => setHiddenSaved(true)}
       onShow={() => setHiddenSaved(false)}
     >
-      <RobotScene section={section} reduced={reducedMotion} paused={chatOpen || tabHidden} />
+      <RobotScene section={section} reduced={reducedMotion} paused={chatOpen || tabHidden} onError={() => setFailed(true)} />
     </RobotDock>
   );
 }

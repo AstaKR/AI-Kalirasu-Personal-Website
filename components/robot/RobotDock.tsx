@@ -1,5 +1,5 @@
 import { Bot, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type Props = {
   /** The visitor chose to hide the robot. */
@@ -7,6 +7,8 @@ type Props = {
   /** The chat panel covers this corner, so the robot steps out of view (but stays loaded). */
   chatOpen: boolean;
   phone: boolean;
+  /** After a hide/show click, put keyboard focus on the toggle that replaced the clicked one. */
+  focusToggle?: boolean;
   onOpen: () => void;
   onHide: () => void;
   onShow: () => void;
@@ -17,11 +19,16 @@ type Props = {
 export const DOCK_SIZE = { desktop: { w: 200, h: 170 }, phone: { w: 120, h: 104 } };
 
 /** The robot's spot just above the "Ask AI" button, with its open-chat and hide controls. */
-export default function RobotDock({ hidden, chatOpen, phone, onOpen, onHide, onShow, children }: Props) {
+export default function RobotDock({ hidden, chatOpen, phone, focusToggle = false, onOpen, onHide, onShow, children }: Props) {
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (focusToggle) toggle.current?.focus();
+  }, [hidden, focusToggle]);
   if (hidden) {
     return (
       <button
         type="button"
+        ref={toggle}
         aria-label="Show robot"
         title="Show robot"
         onClick={onShow}
@@ -36,7 +43,7 @@ export default function RobotDock({ hidden, chatOpen, phone, onOpen, onHide, onS
   return (
     <div
       hidden={chatOpen}
-      className="group pointer-events-none fixed bottom-[76px] right-1 z-40 sm:right-3"
+      className="pointer-events-none fixed bottom-[76px] right-1 z-40 sm:right-3"
       style={{ width: size.w, height: size.h }}
     >
       {/* The scene is decoration; the button over it is what keyboards and screen readers use. */}
@@ -47,14 +54,15 @@ export default function RobotDock({ hidden, chatOpen, phone, onOpen, onHide, onS
         type="button"
         aria-label="Open the AI chat"
         onClick={onOpen}
-        className="pointer-events-auto absolute bottom-0 left-1/2 h-[85%] w-1/2 -translate-x-1/2 cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+        className="group pointer-events-auto absolute bottom-0 left-1/2 h-[85%] w-1/2 -translate-x-1/2 cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
       >
-        <span className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0A142E]/90 px-2.5 py-1 text-xs font-semibold text-cyan-100 opacity-0 shadow-lg ring-1 ring-cyan-400/40 transition group-hover:opacity-100 group-focus-within:opacity-100">
+        <span className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#0A142E]/90 px-2.5 py-1 text-xs font-semibold text-cyan-100 opacity-0 shadow-lg ring-1 ring-cyan-400/40 transition group-hover:opacity-100 group-focus-visible:opacity-100">
           Ask me
         </span>
       </button>
       <button
         type="button"
+        ref={toggle}
         aria-label="Hide robot"
         title="Hide robot"
         onClick={onHide}

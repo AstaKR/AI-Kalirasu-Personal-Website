@@ -103,3 +103,53 @@ export function writeHidden(storage: Store | null, hidden: boolean): void {
     // Private mode or blocked storage: the choice lasts for this visit only.
   }
 }
+
+/** Longest step the robot's own clock takes in one frame, so a long gap never jumps ahead. */
+const MAX_STEP = 0.05;
+
+/**
+ * The robot's running state with its own clock (the renderer's clock restarts whenever drawing
+ * pauses). Call tick() every drawn frame and hold() whenever drawing pauses.
+ */
+export function createRobotBrain(startSection: string) {
+  let t = 0;
+  let plan: RobotPlan | null = null;
+  let current = startSection;
+  let lastActivity = 0;
+  let danced = false;
+  let held = false;
+  return {
+    /** Drawing paused (chat open, tab hidden): on return, catch up with the page silently. */
+    hold() {
+      held = true;
+    },
+    tick(dt: number, section: string, reduced: boolean): RobotPose {
+      t += Math.min(Math.max(dt, 0), MAX_STEP);
+      if (held || reduced) {
+        // Sections passed while paused or while standing still get no reaction.
+        held = false;
+        if (section !== current) {
+          current = section;
+          lastActivity = t;
+          danced = false;
+        }
+        if (reduced) {
+          plan = null;
+          lastActivity = t;
+          return poseAt(null, t);
+        }
+      }
+      const pose = poseAt(plan, t);
+      if (section !== current) {
+        current = section;
+        plan = planFor(section, pose.x, t);
+        lastActivity = t;
+        danced = false;
+      } else if (pose.done && !danced && shouldDance(lastActivity, t)) {
+        plan = planFor("dance", pose.x, t);
+        danced = true;
+      }
+      return poseAt(plan, t);
+    },
+  };
+}

@@ -4,9 +4,9 @@
 // facial morph targets by Don McCurdy. Trimmed to 8 clips and meshopt-compressed.
 import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Component, Suspense, useRef, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useRef, type ReactNode } from "react";
 import * as THREE from "three";
-import { SPOT, planFor, poseAt, shouldDance, type RobotClip, type RobotPlan } from "./robotMotion";
+import { createRobotBrain, SPOT, type RobotClip } from "./robotMotion";
 
 export const ROBOT_URL = "/robot/robot.glb";
 /** Robot height in scene units after scaling. */
@@ -16,19 +16,28 @@ type Rig = {
   mixer: THREE.AnimationMixer;
   actions: Partial<Record<RobotClip, THREE.AnimationAction>>;
   clip: RobotClip | null;
-  plan: RobotPlan | null;
-  section: string;
-  lastActivity: number;
+  brain: ReturnType<typeof createRobotBrain>;
 };
 
-function RobotModel({ section, reduced }: { section: string; reduced: boolean }) {
+function RobotModel({ section, reduced, paused }: { section: string; reduced: boolean; paused: boolean }) {
   const { scene, animations } = useGLTF(ROBOT_URL);
   const group = useRef<THREE.Group>(null);
   const fit = useRef<THREE.Group>(null);
   const rig = useRef<Rig | null>(null);
 
-  useFrame((state, dt) => {
-    const now = state.clock.elapsedTime;
+  // Drawing stops while paused; the brain then catches up silently when it resumes.
+  useEffect(() => {
+    if (paused) rig.current?.brain.hold();
+  }, [paused]);
+  useEffect(
+    () => () => {
+      rig.current?.mixer.stopAllAction();
+      rig.current?.mixer.uncacheRoot(scene);
+    },
+    [scene],
+  );
+
+  useFrame((_, dt) => {
     if (!rig.current) {
       // Scale the model to HEIGHT and stand it on the floor (on the wrapper, not the shared model).
       const f = fit.current;
@@ -46,29 +55,20 @@ function RobotModel({ section, reduced }: { section: string; reduced: boolean })
         mixer,
         actions: Object.fromEntries(animations.map((c) => [c.name, mixer.clipAction(c)])),
         clip: null,
-        plan: null,
         // Arrive quietly: the section on screen when the robot appears gets no reaction.
-        section,
-        lastActivity: now,
+        brain: createRobotBrain(section),
       };
     }
     const r = rig.current;
-    if (!reduced) {
-      if (section !== r.section) {
-        r.section = section;
-        r.plan = planFor(section, poseAt(r.plan, now).x, now);
-        r.lastActivity = now;
-      } else if (poseAt(r.plan, now).done && shouldDance(r.lastActivity, now)) {
-        r.plan = planFor("dance", poseAt(r.plan, now).x, now);
-        r.lastActivity = now;
-      }
-    }
-    const p = poseAt(reduced ? null : r.plan, now);
+    const p = r.brain.tick(dt, section, reduced);
     if (r.clip !== p.clip) {
       const next = r.actions[p.clip];
       const prev = r.clip ? r.actions[r.clip] : undefined;
       next?.reset().play();
-      if (prev && next) prev.crossFadeTo(next, reduced ? 0 : 0.3, false);
+      if (prev && next) {
+        if (reduced) prev.stop();
+        else prev.crossFadeTo(next, 0.3, false);
+      }
       r.clip = p.clip;
     }
     r.mixer.update(reduced ? 0 : Math.min(dt, 0.05));
@@ -91,24 +91,25 @@ function RobotModel({ section, reduced }: { section: string; reduced: boolean })
 }
 
 /** If the model or WebGL fails, the robot just isn't there; the page carries on. */
-class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class Quiet extends Component<{ onError?: () => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   componentDidCatch(error: unknown) {
     console.warn("page robot: 3D view failed, hiding it", error);
+    this.props.onError?.();
   }
   render() {
     return this.state.failed ? null : this.props.children;
   }
 }
 
-type Props = { section: string; reduced: boolean; paused: boolean };
+type Props = { section: string; reduced: boolean; paused: boolean; onError?: () => void };
 
-export default function RobotScene({ section, reduced, paused }: Props) {
+export default function RobotScene({ section, reduced, paused, onError }: Props) {
   return (
-    <Quiet>
+    <Quiet onError={onError}>
       <Canvas
         frameloop={paused ? "never" : reduced ? "demand" : "always"}
         dpr={[1, 1.75]}
@@ -120,7 +121,7 @@ export default function RobotScene({ section, reduced, paused }: Props) {
         <directionalLight position={[2, 3, 2.5]} intensity={1.8} />
         <directionalLight position={[-2.5, 1.5, -1.5]} intensity={1.4} color="#19B6FF" />
         <Suspense fallback={null}>
-          <RobotModel section={section} reduced={reduced} />
+          <RobotModel section={section} reduced={reduced} paused={paused} />
         </Suspense>
       </Canvas>
     </Quiet>

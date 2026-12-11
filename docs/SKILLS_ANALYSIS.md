@@ -349,3 +349,26 @@ These match §10 within its noise. The idle-machine re-run is still due before S
   - A first run looked broken: Tamil questions were refused in English. Cause: the test script garbled Tamil on the Windows command line. Re-sent from UTF-8 files, they answer correctly.
 - **Traps (2):** salary and an invented AWS certification were both refused with the contact line.
 - **Residual risk (known since §11):** one English answer again placed "99%+ availability" beside the 14 hospital branches; 99%+ comes from the retail job. Mitigations: prompt rule 3 plus employer tagging. Fixing it fully would mean removing the figure from the key-numbers line.
+
+## 13. Page robot: results (11 Dec 2026)
+
+**What shipped (branch only, not deployed):** a 3D robot ("RobotExpressive", CC0) stands above the Ask AI button and reacts to each section as the visitor scrolls (wave, nod, thumbs-up, jump, one dance after 25 s idle). Clicking it opens the chat; × hides it (remembered).
+- **Model:** trimmed to 8 clips and meshopt-compressed, 464 KB → 215 KB.
+- **Load:** the 3D code and model are not in the first page load; the device check and loading start only after `load` and idle.
+
+**Checks:**
+- 219/219 tests; type check and lint clean; production build passes.
+- **Browser:** 375 px (dock 120×104), 768, 1280 and 1440 px: correct placement, no horizontal overflow, no console errors.
+- Chat open hides the robot and pauses drawing; on close it returns idle without replaying sections scrolled past. Hide/show keeps keyboard focus.
+
+**Final review (fresh reviewer):** one critical and five important findings, all fixed with tests first:
+- The renderer's clock restarts after each pause, which would leave the robot walking on the spot. It now keeps its own clock.
+- It danced every 25 s; now it dances once per section.
+- It replayed sections passed while paused; now it doesn't.
+- A failed model left invisible buttons; now the robot is removed.
+- Focus was lost on hide/show; it now moves to the other button.
+- The WebGL probe ran during hydration; it now runs after load.
+
+**Known:**
+- At some widths the robot's spot overlaps the right edge of page content. Its click area opens the chat, the same action as the "Ask AI" buttons it can sit over.
+- Reduced motion was checked by unit tests only.
