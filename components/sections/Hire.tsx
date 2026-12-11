@@ -4,6 +4,8 @@ import { AskButton } from "@/components/design/AskButton";
 import { MagneticButton } from "@/components/design/MagneticButton";
 import { Reveal } from "@/components/motion/Reveal";
 import { emailLink, profile, whatsappLink } from "@/lib/profile";
+import { socialLinks } from "@/lib/social";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export const TAGLINE = "Beyond IT. Beyond Boundaries.";
 
@@ -71,6 +73,7 @@ export function Contact() {
           </Button>
           <AskButton size="lg">Ask AI Kalirasu</AskButton>
         </div>
+        <SocialLinks links={socialLinks()} className="mt-8" />
         <div className="mt-20 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-mist sm:flex-row sm:pr-44">
           <span>
             © 2026 {profile.name} · {profile.location}

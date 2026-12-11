@@ -3,6 +3,7 @@ import { Manrope, Sora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { introBootScript } from "@/lib/heroIntro";
 import { personJsonLd, toJsonLdScript } from "@/lib/jsonld";
+import { socialLinks } from "@/lib/social";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: toJsonLdScript(personJsonLd(siteUrl)) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLdScript(personJsonLd(siteUrl, socialLinks())) }}
         />
         <noscript>
           <style>{"[data-reveal],[data-reveal-words] .rw,.section-seam{opacity:1!important;transform:none!important}[data-project-tabs]{display:none!important}[data-project-panel][hidden]{display:block!important}[data-skill-detail][hidden]{display:block!important}"}</style>

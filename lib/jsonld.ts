@@ -1,7 +1,8 @@
 import { profile } from "./profile";
+import type { SocialLink } from "./social";
 
 /** schema.org Person data for search engines, built only from facts in lib/profile.ts. */
-export function personJsonLd(siteUrl: string) {
+export function personJsonLd(siteUrl: string, social: SocialLink[] = []) {
   const [city, region, country] = profile.location.split(",").map((s) => s.trim());
   const current = profile.experience.filter((e) => e.period.includes("Present"));
   const employer = current.find((e) => e.role !== "Founder");
@@ -21,7 +22,7 @@ export function personJsonLd(siteUrl: string) {
     ...(founded && {
       founder: { "@type": "Organization", name: founded.company, url: profile.contact.website },
     }),
-    sameAs: [profile.contact.website],
+    sameAs: [profile.contact.website, ...social.map((s) => s.url)],
   };
 }
 

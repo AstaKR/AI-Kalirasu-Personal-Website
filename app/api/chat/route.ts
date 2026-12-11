@@ -5,11 +5,12 @@ import { detectLanguage } from "@/lib/ai/language";
 import { profile } from "@/lib/profile";
 import { projects } from "@/lib/projects";
 import { sectionLabel } from "@/lib/chatSections";
+import { socialKnowledge, socialLinks } from "@/lib/social";
 
 // Runs on the Node.js runtime (the default; cacheComponents forbids the "runtime" segment option).
 export const maxDuration = 30;
 
-const KNOWLEDGE = buildKnowledge(profile, projects);
+const KNOWLEDGE = [buildKnowledge(profile, projects), socialKnowledge(socialLinks())].filter(Boolean).join("\n");
 const limit = createRateLimiter(20, 10 * 60 * 1000);
 const breaker = createBreaker();
 let dailyCap: ReturnType<typeof createDailyCap> | undefined;

@@ -67,3 +67,19 @@ come from.
   connects either in a few minutes. After switching, add the new address in Search Console.
 - **Short case studies.** One page per real project you are allowed to describe: problem, what you
   did, result. Use only results you can stand behind. These pages bring the most enquiries.
+
+## Social profiles (LinkedIn, Instagram, Facebook, YouTube)
+
+The site shows an icon for each profile you set, in the contact footer. The links are also added to
+Google's profile data (`sameAs`), and the AI chat can share them. Nothing shows until a link is set.
+
+1. Vercel → your project → **Settings → Environment Variables → Add**.
+2. Add any of these (type: Plain text, environment: Production), with the full profile link as the value:
+   - `SOCIAL_LINKEDIN_URL`, for example `https://www.linkedin.com/in/your-name`
+   - `SOCIAL_INSTAGRAM_URL`
+   - `SOCIAL_FACEBOOK_URL`
+   - `SOCIAL_YOUTUBE_URL`, for example `https://www.youtube.com/@your-channel`
+3. **Deployments → latest → ⋯ → Redeploy.** The links appear after the redeploy finishes.
+
+A link that doesn't point to that platform's own site (for example a typo or another domain) is
+ignored, so it can never send visitors to the wrong place.
