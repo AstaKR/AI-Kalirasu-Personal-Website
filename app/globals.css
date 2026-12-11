@@ -337,3 +337,9 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 .anim-fade-in { animation: fade-in 200ms ease-out both; }
 .anim-slide-in { animation: slide-in 350ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-dot { animation: dot-pulse 1s ease-in-out infinite; }
+
+/* SVG globe in the operations panel: meridians turn, front hubs pulse. */
+@keyframes globe-turn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@keyframes globe-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.globe-meridian { transform-box: fill-box; transform-origin: center; animation: globe-turn 12s linear infinite; }
+.globe-hub { animation: globe-pulse 2.4s ease-in-out infinite; }

@@ -4,7 +4,8 @@ import { HardDrive, Monitor, Network, SendHorizontal, Sparkles } from "lucide-re
 import { useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { openChat } from "@/components/nav";
-import { Scene } from "@/components/three/Lazy3D";
+import RobotStatic from "@/components/three/RobotStatic";
+import GlobeSvg from "./GlobeSvg";
 import { profile } from "@/lib/profile";
 import { SkillObjects } from "./SkillObjects";
 
@@ -39,7 +40,7 @@ function AskPanel() {
         <div className="absolute left-1/2 top-[38%] h-80 w-80 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.3),transparent)]" />
       </div>
       <div className="relative h-[230px] w-full max-w-[320px]" aria-hidden="true">
-        <Scene kind="robot" />
+        <RobotStatic />
       </div>
       <h2 className="relative font-display text-2xl font-bold text-snow text-glow sm:text-3xl">Ask AI Kalirasu</h2>
       <p className="relative mt-2 max-w-sm text-sm text-snow/80">
@@ -97,7 +98,7 @@ function OpsView() {
         Operations view
       </PanelTitle>
       <div className="relative h-[190px] overflow-hidden rounded-2xl border border-cyan/10 bg-bg/50" aria-hidden="true">
-        <Scene kind="globe" />
+        <GlobeSvg />
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         {status.map(({ icon: Ic, label, value, note }) => (

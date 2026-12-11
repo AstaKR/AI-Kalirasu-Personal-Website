@@ -29,11 +29,8 @@ describe("brand tokens", () => {
     expect(contrastRatio(token("snow"), token("blue"))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("only blurs glass on desktop (no backdrop-filter outside the fine-pointer media query)", () => {
-    const desktop = /@media \(min-width: 768px\) and \(pointer: fine\) \{[\s\S]*?\n\}/g;
-    const blocks = css.match(desktop) ?? [];
-    expect(blocks.join("")).toContain("backdrop-filter");
-    expect(css.replace(desktop, "")).not.toMatch(/backdrop-filter/);
+  it("never blurs behind glass panels (too costly to paint; the header blur lives in Navbar)", () => {
+    expect(css).not.toMatch(/backdrop-filter/);
   });
 });
 
