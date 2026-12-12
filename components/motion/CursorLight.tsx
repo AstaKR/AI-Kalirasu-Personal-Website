@@ -35,7 +35,7 @@ export function CursorLight() {
     <div
       ref={el}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-0 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(25,182,255,0.10),transparent_60%)] will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-0 h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(255,154,77,0.10),transparent_60%)] will-change-transform"
       style={{ transform: "translate3d(-600px, -600px, 0)" }}
     />
   );

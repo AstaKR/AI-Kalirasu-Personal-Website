@@ -12,7 +12,7 @@ const head = Sora({ variable: "--font-head", subsets: ["latin"], weight: ["400",
 
 export { metadata } from "@/lib/siteMeta";
 
-export const viewport: Viewport = { themeColor: "#050B18" };
+export const viewport: Viewport = { themeColor: "#0B0820" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

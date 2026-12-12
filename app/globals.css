@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (brief palette) ---------- */
+/* ---------- Design tokens (sunset palette, docs/DESIGN_SYSTEM.md) ---------- */
 @theme inline {
-  --color-bg: #050B18;
-  --color-navy: #0A142E;
-  --color-blue: #1565FF;
-  --color-cyan: #19B6FF;
-  --color-snow: #F5F8FF;
-  --color-mist: #9DB0D3;
+  --color-bg: #0B0820;
+  --color-navy: #16112E;
+  --color-blue: #7C3AED;
+  --color-cyan: #FF9A4D;
+  --color-snow: #F7F4FF;
+  --color-mist: #B7AED6;
   --color-ok: #34D399;
+  --color-raised: #241A45;
+  --color-pink: #FF6FA8;
+  --color-violet: #A78BFA;
   --font-sans: var(--font-body);
   --font-display: var(--font-head);
 }
 
 html {
-  background: #050B18;
-  color: #F5F8FF;
+  background: #0B0820;
+  color: #F7F4FF;
 }
 
 body {
@@ -23,14 +26,15 @@ body {
   font-size: clamp(1rem, 0.2vw + 0.95rem, 1.0625rem);
   line-height: 1.65;
   background:
-    radial-gradient(1100px 620px at 78% 8%, rgba(21, 101, 255, 0.26), transparent 60%),
-    radial-gradient(800px 500px at 8% 35%, rgba(25, 182, 255, 0.09), transparent 60%),
-    radial-gradient(900px 600px at 50% 110%, rgba(21, 101, 255, 0.16), transparent 60%),
-    #050B18;
+    radial-gradient(1100px 620px at 70% 4%, rgba(124, 58, 237, 0.30), transparent 62%),
+    radial-gradient(900px 520px at 12% 30%, rgba(255, 111, 168, 0.10), transparent 60%),
+    radial-gradient(1200px 520px at 45% 62%, rgba(255, 154, 77, 0.10), transparent 65%),
+    radial-gradient(900px 600px at 50% 110%, rgba(124, 58, 237, 0.20), transparent 60%),
+    #0B0820;
   overflow-x: hidden;
 }
 
-::selection { background: rgba(25, 182, 255, 0.35); }
+::selection { background: rgba(255, 154, 77, 0.35); }
 
 .font-display { font-family: var(--font-head), var(--font-body), sans-serif; }
 
@@ -79,19 +83,19 @@ body {
 @layer components {
   /* ---------- Glass (no blur by default; blur is desktop-only below) ---------- */
   .glass {
-    background: linear-gradient(160deg, rgba(16, 40, 86, 0.72), rgba(10, 20, 46, 0.86));
-    border: 1px solid rgba(25, 182, 255, 0.22);
+    background: linear-gradient(160deg, rgba(36, 26, 69, 0.72), rgba(22, 17, 46, 0.86));
+    border: 1px solid rgba(255, 154, 77, 0.22);
     box-shadow:
-      inset 0 1px 0 rgba(160, 220, 255, 0.12),
-      0 20px 60px -25px rgba(25, 182, 255, 0.35);
+      inset 0 1px 0 rgba(255, 210, 180, 0.12),
+      0 20px 60px -25px rgba(255, 154, 77, 0.35);
   }
   .glass-tile {
     transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
   }
   @media (hover: hover) {
     .glass-tile:hover {
-      border-color: rgba(25, 182, 255, 0.55);
-      box-shadow: 0 0 32px -10px rgba(25, 182, 255, 0.6);
+      border-color: rgba(255, 154, 77, 0.55);
+      box-shadow: 0 0 32px -10px rgba(255, 154, 77, 0.6);
       transform: translateY(-2px);
     }
   }
@@ -113,24 +117,32 @@ body {
   .btn-md { min-height: 44px; padding-inline: 1.25rem; font-size: 0.9375rem; }
   .btn-lg { min-height: 52px; padding-inline: 1.5rem; font-size: 1rem; }
   .btn-primary {
-    background: linear-gradient(180deg, #1565FF, #0F52D6);
-    color: #F5F8FF;
-    border: 1px solid rgba(120, 190, 255, 0.6);
-    box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.25), 0 8px 30px -6px rgba(21, 101, 255, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    background: linear-gradient(180deg, #7C3AED, #6D28D9);
+    color: #F7F4FF;
+    border: 1px solid rgba(196, 168, 255, 0.6);
+    box-shadow: 0 0 0 1px rgba(255, 154, 77, 0.25), 0 8px 30px -6px rgba(124, 58, 237, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
-  @media (hover: hover) { .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(25, 182, 255, 0.5), 0 10px 40px -4px rgba(25, 182, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28); } }
+  @media (hover: hover) { .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 154, 77, 0.5), 0 10px 40px -4px rgba(255, 154, 77, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28); } }
+  /* Sunset call to action: bright gradient with deep plum text (contrast-tested). */
+  .btn-sunset {
+    background: linear-gradient(100deg, #FFA24D, #FF6F91);
+    color: #1A0B1F;
+    border: 1px solid rgba(255, 210, 180, 0.6);
+    box-shadow: 0 8px 30px -8px rgba(255, 120, 90, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  @media (hover: hover) { .btn-sunset:hover { transform: translateY(-1px); box-shadow: 0 12px 40px -6px rgba(255, 120, 90, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.35); } }
   .btn-secondary {
-    background: rgba(5, 11, 24, 0.6);
-    color: #F5F8FF;
-    border: 1px solid rgba(245, 248, 255, 0.5);
+    background: rgba(11, 8, 32, 0.6);
+    color: #F7F4FF;
+    border: 1px solid rgba(247, 244, 255, 0.5);
   }
-  @media (hover: hover) { .btn-secondary:hover { border-color: #19B6FF; color: #19B6FF; box-shadow: 0 0 24px -8px rgba(25, 182, 255, 0.8); } }
+  @media (hover: hover) { .btn-secondary:hover { border-color: #FF9A4D; color: #FF9A4D; box-shadow: 0 0 24px -8px rgba(255, 154, 77, 0.8); } }
   .btn-ghost {
     background: transparent;
-    color: #19B6FF;
+    color: #FF9A4D;
     border: 1px solid transparent;
   }
-  @media (hover: hover) { .btn-ghost:hover { color: #F5F8FF; background: rgba(25, 182, 255, 0.08); } }
+  @media (hover: hover) { .btn-ghost:hover { color: #F7F4FF; background: rgba(255, 154, 77, 0.08); } }
 }
 
 /* ---------- Desktop-only effects (wide screen + mouse) ---------- */
@@ -138,12 +150,12 @@ body {
   @layer components {
     /* No backdrop blur: on 30 panels it cost noticeable paint time for little visible effect. */
     .glass {
-      background: linear-gradient(160deg, rgba(16, 40, 86, 0.62), rgba(10, 20, 46, 0.78));
+      background: linear-gradient(160deg, rgba(36, 26, 69, 0.62), rgba(22, 17, 46, 0.78));
     }
   }
 }
 
-.text-glow { text-shadow: 0 0 24px rgba(25, 182, 255, 0.55); }
+.text-glow { text-shadow: 0 0 24px rgba(255, 154, 77, 0.55); }
 /* Stars live on an oversized ::before layer that moves with transform (GPU-composited),
    instead of animating background-position, which repaints the whole hero every frame. */
 .starfield { overflow: hidden; }
@@ -153,13 +165,13 @@ body {
   inset: -600px 0 0 -600px;
   will-change: transform;
   background-image:
-    radial-gradient(1.5px 1.5px at 12% 22%, rgba(140, 220, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 32% 68%, rgba(140, 220, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 58% 14%, rgba(140, 220, 255, 0.8), transparent),
-    radial-gradient(1px 1px at 74% 52%, rgba(140, 220, 255, 0.6), transparent),
-    radial-gradient(2px 2px at 88% 30%, rgba(25, 182, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 46% 88%, rgba(140, 220, 255, 0.6), transparent),
-    radial-gradient(1.5px 1.5px at 6% 80%, rgba(25, 182, 255, 0.8), transparent);
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 196, 150, 0.9), transparent),
+    radial-gradient(1px 1px at 32% 68%, rgba(255, 196, 150, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 58% 14%, rgba(255, 196, 150, 0.8), transparent),
+    radial-gradient(1px 1px at 74% 52%, rgba(255, 196, 150, 0.6), transparent),
+    radial-gradient(2px 2px at 88% 30%, rgba(255, 154, 77, 0.9), transparent),
+    radial-gradient(1px 1px at 46% 88%, rgba(255, 196, 150, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 6% 80%, rgba(255, 154, 77, 0.8), transparent);
   background-size: 600px 600px;
 }
 /* Moving exactly one tile (600px) on each axis makes the loop seamless. */
@@ -182,14 +194,14 @@ body {
 @media (hover: hover) {
   .glass-tile::after, [data-glow]::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(25, 182, 255, 0.18), transparent 70%);
+    background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 154, 77, 0.18), transparent 70%);
     opacity: 0; transition: opacity 250ms ease;
   }
   [data-glow-on]::after { opacity: 1; }
 }
 
 
-:focus-visible { outline: 2px solid #19B6FF; outline-offset: 3px; border-radius: 10px; }
+:focus-visible { outline: 2px solid #FF9A4D; outline-offset: 3px; border-radius: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -215,7 +227,7 @@ body {
 .section-seam-wrap { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: center; pointer-events: none; }
 .section-seam {
   display: block; height: 1px; width: 60%;
-  background: linear-gradient(90deg, transparent, rgba(25, 182, 255, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 154, 77, 0.55), transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .rw { transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0s); }
@@ -236,16 +248,16 @@ section[id] { scroll-margin-top: 72px; }
   [data-pinned] .pin-labels { position: relative; flex: 1; }
   [data-pinned] .pin-label {
     position: absolute; inset: 0; display: flex; align-items: center;
-    font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 2.6vw + 0.5rem, 3.25rem); line-height: 1.05; color: #F5F8FF;
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 2.6vw + 0.5rem, 3.25rem); line-height: 1.05; color: #F7F4FF;
     opacity: 0; transform: translateY(12px); transition: opacity 450ms ease, transform 450ms ease;
   }
   [data-pinned] .pin-label[data-on] { opacity: 1; transform: none; }
   [data-pinned] .pin-rail { position: relative; width: 2px; background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
-  [data-pinned] .pin-fill { position: absolute; inset: 0; transform-origin: top; transform: scaleY(0); background: linear-gradient(#19B6FF, #1565FF); box-shadow: 0 0 12px #19B6FF; }
-  [data-pinned] .pin-dot { position: absolute; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 9999px; background: #0A142E; border: 1px solid rgba(25, 182, 255, 0.7); }
+  [data-pinned] .pin-fill { position: absolute; inset: 0; transform-origin: top; transform: scaleY(0); background: linear-gradient(#FF9A4D, #7C3AED); box-shadow: 0 0 12px #FF9A4D; }
+  [data-pinned] .pin-dot { position: absolute; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 9999px; background: #16112E; border: 1px solid rgba(255, 154, 77, 0.7); }
   [data-pinned] .pin-glow {
     display: block; position: absolute; inset: -10% -5%; z-index: -1; pointer-events: none;
-    background: radial-gradient(600px 360px at 65% 50%, rgba(21, 101, 255, 0.22), transparent 70%);
+    background: radial-gradient(600px 360px at 65% 50%, rgba(124, 58, 237, 0.22), transparent 70%);
   }
   [data-pinned] .timeline-line { display: none; }
   [data-pinned] [data-pin-stage] ol { display: grid; }
@@ -288,10 +300,10 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
   min-height: 44px; padding: 0.6rem 1rem; border-radius: 1rem; text-align: left;
   white-space: nowrap; scroll-snap-align: start; cursor: pointer;
 }
-.project-tab[aria-selected="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 22px -8px #19B6FF; }
-.project-tab[aria-selected="true"] > span:first-child { color: #19B6FF; }
+.project-tab[aria-selected="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 22px -8px #FF9A4D; }
+.project-tab[aria-selected="true"] > span:first-child { color: #FF9A4D; }
 .project-panel { scroll-margin-top: 88px; }
-.project-h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #19B6FF; }
+.project-h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #FF9A4D; }
 @media (min-width: 1024px) {
   .project-switcher { grid-template-columns: 260px minmax(0, 1fr); align-items: start; }
   .project-tabs { flex-direction: column; overflow: visible; padding-bottom: 0; }
@@ -306,17 +318,17 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 .skill-orb {
   display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 9999px;
   background: radial-gradient(circle, rgb(25 182 255 / 0.22), transparent 70%);
-  box-shadow: 0 0 18px -6px #19B6FF;
+  box-shadow: 0 0 18px -6px #FF9A4D;
 }
-.skill-object[aria-pressed="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 24px -8px #19B6FF; }
+.skill-object[aria-pressed="true"] { border-color: rgb(25 182 255 / 0.6); box-shadow: 0 0 24px -8px #FF9A4D; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   [data-tilt] { transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 180ms ease-out; }
   [data-tilt]:hover { transition-duration: 60ms; }
 }
 .service-orb { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
-.service-panel:focus-within .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #19B6FF; }
+.service-panel:focus-within .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #FF9A4D; }
 @media (hover: hover) {
-  .service-panel:hover .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #19B6FF; }
+  .service-panel:hover .service-orb { transform: scale(1.08); box-shadow: 0 0 28px -4px #FF9A4D; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-orb { transition: none; }
@@ -340,3 +352,12 @@ html[data-intro="pending"] [data-hero-step="ctas"] .btn {
 @keyframes globe-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 .globe-meridian { transform-box: fill-box; transform-origin: center; animation: globe-turn 12s linear infinite; }
 .globe-hub { animation: globe-pulse 2.4s ease-in-out infinite; }
+
+/* ---------- Sunset redesign ---------- */
+.text-sunset {
+  background: linear-gradient(95deg, #FFA24D 10%, #FF6FA8 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (forced-colors: active) { .text-sunset { color: CanvasText; background: none; } }
+/* Mountain silhouettes: pure SVG, drawn once, no animation. */
+.mountains { pointer-events: none; position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: auto; }

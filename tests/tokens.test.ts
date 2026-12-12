@@ -12,13 +12,13 @@ function token(name: string): string {
 }
 
 describe("brand tokens", () => {
-  it("match the brief palette exactly", () => {
-    expect(token("bg")).toBe("#050B18");
-    expect(token("navy")).toBe("#0A142E");
-    expect(token("blue")).toBe("#1565FF");
-    expect(token("cyan")).toBe("#19B6FF");
-    expect(token("snow")).toBe("#F5F8FF");
-    expect(token("mist")).toBe("#9DB0D3");
+  it("match the sunset palette", () => {
+    expect(token("bg")).toBe("#0B0820");
+    expect(token("navy")).toBe("#16112E");
+    expect(token("blue")).toBe("#7C3AED");
+    expect(token("cyan")).toBe("#FF9A4D");
+    expect(token("snow")).toBe("#F7F4FF");
+    expect(token("mist")).toBe("#B7AED6");
     expect(token("ok")).toBe("#34D399");
   });
 

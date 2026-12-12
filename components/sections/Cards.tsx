@@ -19,7 +19,7 @@ export function Services() {
           <li key={c.title}>
             <Reveal delay={(i % 3) * 0.1} className="h-full">
               <GlassTile className="service-panel flex h-full flex-col rounded-2xl p-6">
-                <div className="service-orb mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/25 bg-blue/15 text-cyan shadow-[0_0_20px_-6px_#19B6FF]">
+                <div className="service-orb mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/25 bg-blue/15 text-cyan shadow-[0_0_20px_-6px_#FF9A4D]">
                   <Icon name={c.icon} className="h-6 w-6" />
                 </div>
                 <h3 className="text-h3 text-snow">{c.title}</h3>

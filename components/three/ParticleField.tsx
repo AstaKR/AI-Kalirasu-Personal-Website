@@ -38,7 +38,7 @@ function Points() {
 
   return (
     <points ref={ref} geometry={geometry}>
-      <pointsMaterial color="#19B6FF" size={0.035} sizeAttenuation transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <pointsMaterial color="#FF9A4D" size={0.035} sizeAttenuation transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import LogoMark from "@/components/brand/LogoMark";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useScrollFrame } from "@/components/motion/useScrollFrame";
 import { pageProgress } from "@/lib/scrollMath";
@@ -40,32 +41,31 @@ export default function Navbar() {
       <div ref={bar} style={{ transform: "scaleX(0)" }} className="absolute bottom-0 left-0 h-px w-full origin-left transition-transform duration-150 ease-out bg-gradient-to-r from-cyan via-blue to-cyan" />
       <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1500px] items-center gap-4 px-4 lg:px-6">
         {/* No aria-label: the accessible name must contain the visible text (WCAG 2.5.3). */}
-        <a href="#top" className="relative shrink-0 py-2 pr-10">
-          <span className="block font-display text-2xl font-bold leading-none text-snow">
-            Kalirasu <span className="text-cyan text-glow">K</span>
+        <a href="#top" className="flex shrink-0 items-center gap-2.5 py-2">
+          <LogoMark className="h-10 w-10" />
+          <span>
+            <span className="block font-display text-xl font-bold leading-none tracking-wide text-snow">
+              AI KALIRASU
+            </span>
+            <span className="mt-1 block text-xs text-mist">IT Leader · Tech Architect · Founder</span>
           </span>
-          <span className="mt-1 block text-xs text-mist">IT Manager | Healthcare IT</span>
           <span className="sr-only">, back to top</span>
-          <svg aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-0 hidden h-6 w-[calc(100%+40px)] sm:block" viewBox="0 0 300 24" preserveAspectRatio="none">
-            <path d="M0 22 H250 L298 1" fill="none" stroke="#19B6FF" strokeWidth="1.5" opacity="0.8" />
-          </svg>
         </a>
 
-        <ul className="mx-auto hidden items-center gap-1 xl:flex">
-          {navItems.map(({ id, label, icon: Ic }) => {
+        <ul className="mx-auto hidden items-center gap-0.5 xl:flex">
+          {navItems.map(({ id, label }) => {
             const isActive = active === id;
             return (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`flex min-h-11 items-center gap-2 rounded-xl border px-4 text-[15px] transition-colors duration-200 ${
+                  className={`flex min-h-11 items-center rounded-full border px-4 text-[15px] transition-colors duration-200 ${
                     isActive
-                      ? "border-cyan/60 bg-blue/15 text-snow shadow-[0_0_20px_-6px_#19B6FF]"
+                      ? "border-cyan/70 bg-cyan/10 text-snow shadow-[0_0_20px_-6px_#FF9A4D]"
                       : "border-transparent text-snow/80 hover:text-cyan"
                   }`}
                 >
-                  <Ic className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" />
                   {label}
                 </a>
               </li>
@@ -74,11 +74,11 @@ export default function Navbar() {
         </ul>
 
         <Button
-          onClick={() => openChat()}
-          icon={<AskIcon className="h-5 w-5" aria-hidden="true" />}
-          className="ml-auto hidden sm:inline-flex xl:ml-0"
+          href="#contact"
+          iconRight={<ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+          className="ml-auto hidden !rounded-full sm:inline-flex xl:ml-0"
         >
-          Ask AI Kalirasu
+          Let’s Connect
         </Button>
 
         <MobileMenu open={open} setOpen={setOpen} />
@@ -161,10 +161,11 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
             aria-label="Menu"
             className="anim-fade-in fixed inset-0 z-[70] flex flex-col bg-bg px-6 pb-8 pt-4 xl:hidden"
           >
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_400px_at_80%_0%,rgba(21,101,255,0.25),transparent_70%)]" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_400px_at_80%_0%,rgba(124,58,237,0.25),transparent_70%)]" />
             <div className="relative flex h-14 items-center justify-between">
-              <span className="font-display text-xl font-bold text-snow">
-                Kalirasu <span className="text-cyan">K</span>
+              <span className="flex items-center gap-2 font-display text-xl font-bold text-snow">
+                <LogoMark className="h-8 w-8" />
+                AI KALIRASU
               </span>
               <button
                 type="button"
@@ -192,6 +193,9 @@ function MobileMenu({ open, setOpen }: { open: boolean; setOpen: (v: boolean) =>
             </ul>
 
             <div className="relative mt-auto">
+              <Button href="#contact" variant="sunset" size="lg" onClick={close} className="mb-3 w-full !rounded-full">
+                Let’s Connect
+              </Button>
               <div className="grid grid-cols-2 gap-3">
                 <Button
                   size="lg"

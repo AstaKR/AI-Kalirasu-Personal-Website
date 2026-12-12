@@ -13,6 +13,25 @@ This system **evolves** the current site. It keeps its colours (already within a
 brief's), fonts and components, and fixes what the audit found: glow overload, too much glass,
 mixed motion systems, and a cramped chat on short screens.
 
+> **Update, 2026-12-12: sunset palette.** The site now follows the owner’s sunset reference design
+> (branch `redesign/sunset`). Token names are unchanged; their values are:
+>
+> | Token | Hex | Role | Contrast on `bg` |
+> |---|---|---|---|
+> | `bg` | `#0B0820` | Deep purple-navy page | — |
+> | `navy` | `#16112E` | Cards | — |
+> | `raised` | `#241A45` | Hover, inputs, tiles | — |
+> | `snow` | `#F7F4FF` | Text | 18.1 |
+> | `mist` | `#B7AED6` | Secondary text | 9.4 |
+> | `cyan` (accent) | `#FF9A4D` | Sunset orange: links, eyebrows, icons | 9.3 |
+> | `pink` | `#FF6FA8` | Second accent | 7.6 |
+> | `violet` | `#A78BFA` | "In development" badges | 7.2 |
+> | `blue` (fill) | `#7C3AED` | Violet primary button; white text 5.7 | never as text |
+>
+> New: `.btn-sunset` (orange→pink gradient, deep plum text, ≥ 4.5:1), `.text-sunset` gradient
+> headings, static SVG mountain silhouettes. The header has 7 links, as in the reference. Rules on
+> glow, motion, mobile and 3D below are unchanged. Where a hex below differs, this table wins.
+
 ---
 
 ## 1. Color tokens

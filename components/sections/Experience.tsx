@@ -22,7 +22,7 @@ export default function Experience() {
                 <li key={e.company} className={`relative pl-12 md:w-1/2 md:pl-0 ${left ? "md:pr-12" : "md:ml-auto md:pl-12"}`}>
                   <span
                     aria-hidden="true"
-                    className={`absolute left-4 top-6 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_20px_#19B6FF] ${left ? "md:left-full" : "md:left-0"}`}
+                    className={`absolute left-4 top-6 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-cyan shadow-[0_0_20px_#FF9A4D] ${left ? "md:left-full" : "md:left-0"}`}
                   />
                   <Reveal>
                     <GlassPanel as="article" className="rounded-2xl p-6">

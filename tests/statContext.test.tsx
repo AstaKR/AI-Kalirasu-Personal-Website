@@ -8,9 +8,9 @@ import { projects } from "../lib/projects";
 
 // 99%+ was measured across OTTO's 85+ retail stores. It must never read as a general or hospital claim.
 describe("99%+ uptime always says where it comes from", () => {
-  it("stats row labels it as OTTO retail uptime", () => {
+  it("stats row no longer shows the uptime figure at all", () => {
     const html = renderToStaticMarkup(<Stats />);
-    expect(html).toContain("Retail uptime (OTTO)");
+    expect(html).not.toContain("99%");
     expect(html).not.toMatch(/>Availability</);
   });
   it("operations panel ties it to OTTO's retail stores", () => {
