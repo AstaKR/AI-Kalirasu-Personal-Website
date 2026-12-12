@@ -177,11 +177,11 @@ export default function Fox3D({ mode, talk, height, reduced }: Props) {
           <directionalLight
             position={[-2.5, 1.5, -1.5]}
             intensity={1.4}
-            color="#19B6FF"
+            color="#FF9A4D"
           />
           <mesh rotation-x={-Math.PI / 2} position-y={0.002}>
             <ringGeometry args={[0.62, 0.7, 64]} />
-            <meshBasicMaterial color="#19B6FF" transparent opacity={0.45} />
+            <meshBasicMaterial color="#FF9A4D" transparent opacity={0.45} />
           </mesh>
           <Suspense fallback={null}>
             <FoxModel mode={mode} talk={talk} reduced={reduced} />

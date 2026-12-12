@@ -137,7 +137,7 @@ export default function ChatWidget() {
             role="dialog"
             aria-label="Chat with Kalirasu's AI assistant"
             data-lenis-prevent
-            className="anim-panel-in glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[86svh] flex-col overflow-hidden rounded-3xl !bg-[#0A142E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
+            className="anim-panel-in glass fixed bottom-24 left-3 right-3 z-50 flex max-h-[86svh] flex-col overflow-hidden rounded-3xl !bg-[#16112E]/95 sm:left-auto sm:right-5 sm:w-[410px]"
           >
             <div className="flex items-center gap-3 border-b border-cyan/15 px-5 py-3">
               <div className="min-w-0 flex-1">

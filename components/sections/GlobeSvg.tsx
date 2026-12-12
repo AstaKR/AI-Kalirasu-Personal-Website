@@ -22,13 +22,13 @@ export default function GlobeSvg() {
     <svg viewBox="0 0 200 190" className="h-full w-full" aria-hidden="true">
       <defs>
         <radialGradient id="globe-fill" cx="40%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#19B6FF" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#1565FF" stopOpacity="0.04" />
+          <stop offset="0%" stopColor="#FF9A4D" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.04" />
         </radialGradient>
       </defs>
-      <circle cx={CX} cy={CY} r={R} fill="url(#globe-fill)" stroke="#19B6FF" strokeOpacity="0.45" />
+      <circle cx={CX} cy={CY} r={R} fill="url(#globe-fill)" stroke="#FF9A4D" strokeOpacity="0.45" />
       {latitudes.map((l) => (
-        <ellipse key={l} cx={CX} cy={round(CY + l * R)} rx={round(Math.sqrt(1 - l * l) * R)} ry={round(Math.sqrt(1 - l * l) * R * 0.18)} fill="none" stroke="#19B6FF" strokeOpacity="0.18" />
+        <ellipse key={l} cx={CX} cy={round(CY + l * R)} rx={round(Math.sqrt(1 - l * l) * R)} ry={round(Math.sqrt(1 - l * l) * R * 0.18)} fill="none" stroke="#FF9A4D" strokeOpacity="0.18" />
       ))}
       {meridians.map((m) => (
         <ellipse
@@ -40,13 +40,13 @@ export default function GlobeSvg() {
           rx={R}
           ry={R}
           fill="none"
-          stroke="#19B6FF"
+          stroke="#FF9A4D"
           strokeOpacity="0.28"
         />
       ))}
-      <polyline points={hubs.map((h) => `${h.x},${h.y}`).join(" ")} fill="none" stroke="#1565FF" strokeOpacity="0.35" strokeDasharray="3 4" />
+      <polyline points={hubs.map((h) => `${h.x},${h.y}`).join(" ")} fill="none" stroke="#7C3AED" strokeOpacity="0.35" strokeDasharray="3 4" />
       {hubs.map((h, i) => (
-        <circle key={i} data-hub cx={h.x} cy={h.y} r={h.front ? 3 : 2} fill="#19B6FF" opacity={h.front ? 0.95 : 0.4} className={h.front ? "globe-hub" : undefined} style={{ animationDelay: `${(i % 5) * 0.4}s` }} />
+        <circle key={i} data-hub cx={h.x} cy={h.y} r={h.front ? 3 : 2} fill="#FF9A4D" opacity={h.front ? 0.95 : 0.4} className={h.front ? "globe-hub" : undefined} style={{ animationDelay: `${(i % 5) * 0.4}s` }} />
       ))}
     </svg>
   );

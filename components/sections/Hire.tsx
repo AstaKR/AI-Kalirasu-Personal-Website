@@ -51,7 +51,7 @@ export function Contact() {
     <footer id="contact" className="relative overflow-hidden pt-24 pb-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(21,101,255,0.22),transparent)]"
+        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[900px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(124,58,237,0.22),transparent)]"
       />
       <div className="container-x relative text-center">
         <Reveal>

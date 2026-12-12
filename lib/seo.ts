@@ -81,3 +81,22 @@ export function breadcrumbJsonLd(siteUrl: string, p: ServicePage) {
     ],
   };
 }
+
+/** LevelUp Systems products as SoftwareApplication entries (no prices or ratings: none are published). */
+export function productsJsonLd(siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": profile.products.map((p) => ({
+      "@type": "SoftwareApplication",
+      name: p.name,
+      description: p.description,
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: p.category,
+      operatingSystem: "Web",
+      url: p.link ?? `${siteUrl}/#products`,
+      creativeWorkStatus: p.status,
+      publisher: { "@type": "Organization", name: "LevelUp Systems", url: profile.contact.website },
+      author: { "@type": "Person", name: profile.name, url: siteUrl },
+    })),
+  };
+}

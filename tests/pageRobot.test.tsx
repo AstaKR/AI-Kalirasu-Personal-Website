@@ -63,8 +63,8 @@ describe("project tabs", () => {
 describe("header fits at every width", () => {
   it("full link row only from 1280 px; the menu button covers everything narrower", () => {
     const src = readFileSync("components/Navbar.tsx", "utf8");
-    expect(src).toContain('className="mx-auto hidden items-center gap-1 xl:flex"');
-    expect(src).toContain('className="ml-auto hidden sm:inline-flex xl:ml-0"');
+    expect(src).toContain('className="mx-auto hidden items-center gap-0.5 xl:flex"');
+    expect(src).toContain('className="ml-auto hidden !rounded-full sm:inline-flex xl:ml-0"');
     expect(src).not.toMatch(/lg:hidden|lg:flex|lg:ml-0/);
   });
 });

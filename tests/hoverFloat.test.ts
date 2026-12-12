@@ -42,8 +42,7 @@ describe("floating panels", () => {
     const dur = Number(css.match(/\.float-soft\s*{[^}]*animation:\s*float-soft\s+(\d+(?:\.\d+)?)s/)![1]);
     expect(dur).toBeGreaterThanOrEqual(5);
   });
-  it("panels and hero badges use it", () => {
-    expect(read("components/sections/Panels.tsx")).toContain("float-soft");
+  it("hero badges use it (the showcase cards stay still, per the design system)", () => {
     expect(read("components/sections/hero/HeroPlate.tsx")).toContain("float-soft");
   });
   it("Panels no longer renders a framer entrance that hides content in the server HTML", () => {

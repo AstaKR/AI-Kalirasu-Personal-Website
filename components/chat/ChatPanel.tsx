@@ -87,7 +87,7 @@ export default function ChatPanel({ messages, status, onSend, onRetry, draft, on
             <div
               className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 leading-relaxed ${
                 m.role === "user"
-                  ? "bg-gradient-to-b from-[#2b8cff] to-[#1260d6] text-white"
+                  ? "bg-gradient-to-b from-[#C2410C] to-[#BE185D] text-white"
                   : m.error
                     ? "border border-amber-400/30 bg-amber-400/10 text-amber-100"
                     : "border border-cyan/10 bg-white/5 text-snow/90"

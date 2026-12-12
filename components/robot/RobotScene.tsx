@@ -120,7 +120,7 @@ export default function RobotScene({ section, reduced, paused, onError }: Props)
       >
         <ambientLight intensity={1.1} />
         <directionalLight position={[2, 3, 2.5]} intensity={1.8} />
-        <directionalLight position={[-2.5, 1.5, -1.5]} intensity={1.4} color="#19B6FF" />
+        <directionalLight position={[-2.5, 1.5, -1.5]} intensity={1.4} color="#FF9A4D" />
         <Suspense fallback={null}>
           <RobotModel section={section} reduced={reduced} paused={paused} />
         </Suspense>

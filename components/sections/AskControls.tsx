@@ -15,7 +15,7 @@ export default function AskControls({ chips }: { chips: string[] }) {
           openChat(q.trim() || undefined);
           setQ("");
         }}
-        className="relative mt-4 flex w-full max-w-md items-center gap-2 rounded-full border border-cyan/60 bg-bg/70 py-1.5 pl-4 pr-1.5 shadow-[0_0_30px_-8px_#19B6FF] focus-within:border-cyan"
+        className="relative mt-4 flex w-full max-w-md items-center gap-2 rounded-full border border-cyan/60 bg-bg/70 py-1.5 pl-4 pr-1.5 shadow-[0_0_30px_-8px_#FF9A4D] focus-within:border-cyan"
       >
         <Sparkles className="h-5 w-5 shrink-0 text-cyan" aria-hidden="true" />
         <label htmlFor="ask-inline" className="sr-only">Ask the AI a question about Kalirasu</label>

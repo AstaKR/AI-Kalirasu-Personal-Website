@@ -30,7 +30,7 @@ export default function About() {
                 alt={profile.name}
                 width={64}
                 height={64}
-                className="h-16 w-16 rounded-full border-2 border-cyan/60 object-cover shadow-[0_0_20px_-4px_#19B6FF]"
+                className="h-16 w-16 rounded-full border-2 border-cyan/60 object-cover shadow-[0_0_20px_-4px_#FF9A4D]"
               />
               <div>
                 <p className="font-display text-lg font-semibold text-snow">{profile.name}</p>

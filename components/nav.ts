@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Bot, BriefcaseBusiness, FolderKanban, Home, Layers, Mail, User, type LucideIcon,
+  Bot, BriefcaseBusiness, FolderKanban, Home, Layers, Package, User, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -12,8 +12,9 @@ export const navItems: NavItem[] = [
   { id: "about", label: "About", icon: User },
   { id: "experience", label: "Experience", icon: BriefcaseBusiness },
   { id: "projects", label: "Projects", icon: FolderKanban },
+  { id: "products", label: "Products", icon: Package },
   { id: "services", label: "Services", icon: Layers },
-  { id: "contact", label: "Contact", icon: Mail },
+  { id: "ai-kalirasu", label: "AI Kalirasu", icon: Bot },
 ];
 
 export const AskIcon = Bot;

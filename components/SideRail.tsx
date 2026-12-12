@@ -35,7 +35,7 @@ export default function SideRail() {
               isActive ? "text-cyan" : "text-snow/70 hover:text-cyan"
             }`}
           >
-            {isActive && <span className="absolute inset-1 rounded-xl bg-cyan/10 shadow-[0_0_18px_-4px_#19B6FF]" />}
+            {isActive && <span className="absolute inset-1 rounded-xl bg-cyan/10 shadow-[0_0_18px_-4px_#FF9A4D]" />}
             <Ic className="relative h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
             <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-lg bg-navy px-2.5 py-1 text-xs text-snow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               {label}

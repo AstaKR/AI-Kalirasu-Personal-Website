@@ -8,16 +8,17 @@ import { profile } from "@/lib/profile";
 const css = readFileSync(join(__dirname, "..", "app", "globals.css"), "utf8");
 const out = renderToStaticMarkup(<Hero />);
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+const text = (s: string) => decode(s.replace(/<[^>]+>/g, "")).replace(/\u00a0/g, " ").replace(/\s+/g, " ");
 
 describe("Hero server markup", () => {
   it("has exactly one h1, the approved copy and the three actions", () => {
     expect(out.match(/<h1[\s>]/g)?.length).toBe(1);
-    expect(decode(out)).toContain(profile.heroHeadline);
-    expect(decode(out)).toContain(profile.heroSubtitle);
-    expect(out).toContain('href="#about"');
+    expect(text(out)).toContain("I Build Technology That Keeps Businesses Moving.");
+    for (const f of ["IT Leadership", "Healthcare Technology", "Enterprise Infrastructure", "AI & Software"]) expect(text(out)).toContain(f);
+    expect(out).toContain('href="#projects"');
     expect(out).toMatch(new RegExp(`href="${profile.contact.resume}"[^>]*download|download[^>]*href="${profile.contact.resume}"`));
     expect(out).toContain("Ask AI Kalirasu");
-    expect(out).toContain("Explore My World");
+    expect(out).toContain("Explore My Work");
     expect(out).toContain("Download Resume");
   });
 
@@ -25,7 +26,7 @@ describe("Hero server markup", () => {
     for (const t of ["14 hospital branches", "Sophos firewall + VPN", "Synology NAS backup", "Open to full-time, part-time and freelance work"]) {
       expect(out).toContain(t);
     }
-    expect(out).toContain("Leading IT operations, infrastructure, security and digital systems across multi-location healthcare and retail environments.");
+    expect(out).toContain("I lead technology operations and build practical digital solutions for healthcare, retail and growing businesses.");
   });
 
   it("never hides anything with inline styles (hidden states come only from html[data-intro=pending] CSS)", () => {
@@ -48,9 +49,10 @@ describe("Hero intro CSS", () => {
 });
 
 describe("hero name text", () => {
-  it("reads 'Kalirasu K' once for crawlers and copy-paste", () => {
-    const h1 = out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, "");
-    expect(h1.replace(/\s+/g, " ").trim()).toBe("Kalirasu K");
+  it("names Kalirasu K above the headline for crawlers and copy-paste", () => {
+    expect(text(out)).toContain("Kalirasu K · IT Manager & Founder");
+    const h1 = text(out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]).trim();
+    expect(h1).toBe("I Build Technology That Keeps Businesses Moving.");
   });
 });
 

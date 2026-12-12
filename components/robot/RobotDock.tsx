@@ -53,7 +53,7 @@ export default function RobotDock({ hidden, chatOpen, focusToggle = false, onHid
         aria-label="Hide robot"
         title="Hide robot"
         onClick={onHide}
-        className="pointer-events-auto absolute right-1 top-1 grid h-7 w-7 cursor-pointer place-items-center rounded-full bg-[#0A142E]/80 text-slate-300 opacity-60 ring-1 ring-white/15 transition hover:text-white hover:opacity-100 focus-visible:opacity-100"
+        className="pointer-events-auto absolute right-1 top-1 grid h-7 w-7 cursor-pointer place-items-center rounded-full bg-[#16112E]/80 text-slate-300 opacity-60 ring-1 ring-white/15 transition hover:text-white hover:opacity-100 focus-visible:opacity-100"
       >
         <X className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
