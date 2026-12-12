@@ -1,5 +1,6 @@
 "use client";
 
+import { ASK_PARAM, askFromSearch } from "@/lib/askLink";
 import { lockScroll, unlockScroll } from "@/components/motion/engine/scroll";
 import { syncLock } from "@/lib/motion";
 import type { TwinBridge } from "@/components/twin/useTwin";
@@ -80,6 +81,16 @@ export default function ChatWidget() {
     window.addEventListener("open-chat", handler);
     return () => window.removeEventListener("open-chat", handler);
   }, [ask, remember]);
+
+  // A service page links here with ?ask=…: open the chat with that question once, then tidy the address.
+  useEffect(() => {
+    const q = askFromSearch(window.location.search);
+    if (!q) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete(ASK_PARAM);
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    window.dispatchEvent(new CustomEvent("open-chat", { detail: { question: q } }));
+  }, []);
 
   // On phones the panel covers the screen, so the page behind it stops scrolling. The lock
   // follows the breakpoint while open (rotating or widening the window releases it).

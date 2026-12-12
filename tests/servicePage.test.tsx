@@ -29,7 +29,7 @@ describe("service page", () => {
 
   it("shows the service, the matching experience and ways to get in touch", async () => {
     const html = renderToStaticMarkup(await ServicePageView(params("nas-backup-disaster-recovery")));
-    expect(html).toMatch(/<h1[^>]*>NAS Backup &amp; Disaster Recovery in Chennai<\/h1>/);
+    expect(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, "")).toBe("NAS Backup &amp; Disaster Recovery in Chennai");
     expect(html).toContain("Synology NAS, RAID, scheduled backups");
     expect(html).toContain("Servers &amp; Storage");
     expect(html).toContain("https://wa.me/918870146788?text=");
@@ -38,7 +38,7 @@ describe("service page", () => {
     // links to the other services, not to itself
     expect(html).toContain('href="/services/firewall-vpn"');
     expect(html).not.toContain('href="/services/nas-backup-disaster-recovery"');
-    expect((html.match(/application\/ld\+json/g) || []).length).toBe(2);
+    expect((html.match(/application\/ld\+json/g) || []).length).toBe(3); // service, breadcrumb, FAQ
   });
 
   it("the home page service cards link to their pages", () => {

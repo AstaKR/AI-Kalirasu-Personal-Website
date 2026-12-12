@@ -1,4 +1,5 @@
 import { profile, type Card } from "./profile";
+import { serviceDetails } from "./serviceDetails";
 
 /** Which expertise area backs each service, so a service page can show the matching experience. */
 const RELATED: Record<string, string> = {
@@ -97,6 +98,19 @@ export function productsJsonLd(siteUrl: string) {
       creativeWorkStatus: p.status,
       publisher: { "@type": "Organization", name: "LevelUp Systems", url: profile.contact.website },
       author: { "@type": "Person", name: profile.name, url: siteUrl },
+    })),
+  };
+}
+
+/** The common questions on a service page, for search engines. */
+export function faqJsonLd(p: ServicePage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: serviceDetails(p.icon).faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
 }
