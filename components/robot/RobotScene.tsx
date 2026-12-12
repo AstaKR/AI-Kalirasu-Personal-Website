@@ -6,18 +6,14 @@ import { useGLTF } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useRef, type ReactNode } from "react";
 import * as THREE from "three";
+import { createRig, releaseRig, type RigCore } from "./rig";
 import { createRobotBrain, SPOT, type RobotClip } from "./robotMotion";
 
 export const ROBOT_URL = "/robot/robot.glb";
 /** Robot height in scene units after scaling. */
 const HEIGHT = 1;
 
-type Rig = {
-  mixer: THREE.AnimationMixer;
-  actions: Partial<Record<RobotClip, THREE.AnimationAction>>;
-  clip: RobotClip | null;
-  brain: ReturnType<typeof createRobotBrain>;
-};
+type Rig = RigCore & { clip: RobotClip | null; brain: ReturnType<typeof createRobotBrain> };
 
 function RobotModel({ section, reduced, paused }: { section: string; reduced: boolean; paused: boolean }) {
   const { scene, animations } = useGLTF(ROBOT_URL);
@@ -30,10 +26,8 @@ function RobotModel({ section, reduced, paused }: { section: string; reduced: bo
     if (paused) rig.current?.brain.hold();
   }, [paused]);
   useEffect(
-    () => () => {
-      rig.current?.mixer.stopAllAction();
-      rig.current?.mixer.uncacheRoot(scene);
-    },
+    // Drop the rig as well, so the next frame builds fresh actions (React runs this once on mount in development).
+    () => () => releaseRig(rig, scene),
     [scene],
   );
 
@@ -50,10 +44,8 @@ function RobotModel({ section, reduced, paused }: { section: string; reduced: bo
         f.scale.setScalar(HEIGHT / h);
         f.position.y = (-box.min.y * HEIGHT) / h;
       }
-      const mixer = new THREE.AnimationMixer(scene);
       rig.current = {
-        mixer,
-        actions: Object.fromEntries(animations.map((c) => [c.name, mixer.clipAction(c)])),
+        ...createRig(scene, animations),
         clip: null,
         // Arrive quietly: the section on screen when the robot appears gets no reaction.
         brain: createRobotBrain(section),
