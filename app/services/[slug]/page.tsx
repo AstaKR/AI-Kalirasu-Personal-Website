@@ -11,6 +11,9 @@ import { share } from "@/lib/siteMeta";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// The whole page depends on the slug, so navigations wait for it (the pages are prerendered, so briefly).
+export const instant = false;
+
 export async function generateStaticParams() {
   return servicePages().map((p) => ({ slug: p.slug }));
 }
